@@ -1,6 +1,6 @@
 # 验收证据索引（开发中，不是发布通过报告）
 
-基线：[任务书 v0.2](../dsh-adaptive-compaction-taskbook-v0.2.md) 已于 2026-12-19 获批准并**向前生效**；DSH `0.3.0-rc.2`，MATLAB R2024a。历史 [v0.1](../dsh-adaptive-compaction-taskbook.md) 与全部旧结果保留原判据。当前开发包仍为 `0.1.0-dev.3`。**状态：v0.2 分层需求口径已生效；需求方已批准准备阶段 A，[A 冻结协议草案](v0.2/stage-a-protocol-draft.md)未锁定，阶段 C 未启动；P1-Code 待独立复验；P1-Perf 是历史基线；P1 整体未签收；P2/P3 未获授权；P7 禁止默认、shadow、active；profile 未修改。** 变异门已是审计后工具检出率 `(K+T_m)/664 ≥95%`，当前只有原始 `630 Killed + 31 Timeout + 3 Survived`，复跑取证后分数待定；外部可信时间凭证未取得。MATLAB R2024a 历史执行正常完成，未达 v0.1 目标不是执行失败。旧版 `0.1.0-dev.1` / `794f1b1`、`0.1.0-dev.2` / `57b23e8` 只归档。
+基线：[任务书 v0.2](../dsh-adaptive-compaction-taskbook-v0.2.md) 已于 2026-12-19 获批准并**向前生效**；DSH `0.3.0-rc.2`，MATLAB R2024a。历史 [v0.1](../dsh-adaptive-compaction-taskbook.md) 与全部旧结果保留原判据。当前开发包仍为 `0.1.0-dev.3`。**状态：v0.2 分层需求口径已生效；需求方已批准阶段 A，锁文件 [V02-A-LOCK-001](v0.2/stage-a-lock.md) 生效，阶段 C 获准在锁内探索，结果见[探索记录](v0.2/stage-c-exploration.md)；P1-Code 待独立复验；P1-Perf 是历史基线；P1 整体未签收；P2/P3 未获授权；P7 禁止默认、shadow、active；profile 未修改。** 变异门已是审计后工具检出率 `(K+T_m)/664 ≥95%`，当前只有原始 `630 Killed + 31 Timeout + 3 Survived`，复跑取证后分数待定；外部可信时间凭证未取得。MATLAB R2024a 历史执行正常完成，未达 v0.1 目标不是执行失败。旧版 `0.1.0-dev.1` / `794f1b1`、`0.1.0-dev.2` / `57b23e8` 只归档。
 
 ## 1. 里程碑门
 
@@ -10,13 +10,13 @@
 | P0 后端路线 ADR + 实机探针 | 完成，有限留档 | `docs/adr/ADR-0001-backend-reuse.md`；`docs/probes/p0-result.json`：`activated:true, configAuto:false`。独立审批只同意有限可行性归档，不代表集成通过 |
 | P0 policy-spec v1 冻结 | 完成 | `docs/policy-spec-v1.md`；参数指纹 `c6f540ce76772e4e` |
 | 任务书 v0.2 需求签批 | **已批准，向前生效** | [签批任务书](../dsh-adaptive-compaction-taskbook-v0.2.md)：小任务成本/平均活跃为 Pareto 目标；摘要频率、高需求打断/阈值/保留/成本为候选准入护栏；运行安全、代码正确性为硬约束；P1-Code/P1-Perf/P2-Entry 分开 |
-| 阶段 A 冻结口径 | **草案待签，未锁定；C 未启动** | [阶段 A 冻结协议草案](v0.2/stage-a-protocol-draft.md)列 A-01～A-08：种子隔离、配方汇总、P/X编号、变异复跑、动态夹具、预算停止规则。需求方未签前不运行 C 调参或新实验 |
+| 阶段 A 冻结口径 | **已签批锁定 `V02-A-LOCK-001`** | [锁文件](v0.2/stage-a-lock.md)记录 A-01～A-08 及全部建议值获批，[草案原文](v0.2/stage-a-protocol-draft.md)作为已锁底稿不再改写；C 只能在锁内运行 |
 | P1 纯策略 TDD | 实现与测试完成，签收待独立复验 | `test/policy` **47 个测试全过**；命令 `npm test`。第二轮审批指出其环境无法执行到断言阶段，因此该数字仅为作者环境记录，不冒充独立复验结论。dev.3 新增小数 W 对 evaluate/settle 的无副作用断言与账本溢出断言；另提供干净工作区复现脚本及原始日志 |
 | P1 覆盖率 ≥95% | 作者环境与干净目录通过，待独立复验 | `npm run coverage`：statements/lines/functions/branches 全部 **100%**（754/754 lines/statements、36/36 functions、270/270 branches）；`docs/probes/coverage-summary.json` 为归档摘要，`cleanroom-391deb059e4e-*` 为从提交导出到工作区外干净目录的复现原始日志 |
 | P1-Code 变异测试 | **口径已签：审计后工具检出率 ≥95%；结果待独立复跑，未签收** | v0.2 定义 `N=664`，`K` 为最终 Killed，`T_m` 为隔离确认由变异导致的不终止，`T_i` 未决不获检出信用，审计分 `(K+T_m)/N`；`K/N` 单列。历史原始：630 Killed、31 Timeout、3 Survived；原始 detected 661/664=99.55%，严格 Killed/N=630/664=94.88%。按新门至少631检出。独立复验者须隔离复跑31 timeout并逐项审查 survivor；现有3项作者等价解释尚未获签认。仍须由 A-05 锁定并实际完成取证，不能预报审计通过。证据 `docs/probes/mutation-full-summary.json`、`mutation-dev3-timeouts.json`、`stryker-full-dev3.log` |
 | P1-Perf / v1 MATLAB 历史标定 | **按 v0.1 原硬门失败：执行正常，模型结果未达标；v0.2 不改写历史** | `docs/SIMULATION_REPORT.md`、`simulation/output/results.json`：R2024a 正常 exit 0 并产出结果。默认策略小任务成本只降0.26%、活跃只降1.12%、摘要增15.22%；两轮204候选无一同时达标。P7为探索性、整体未过旧门，禁止默认/shadow/active。v0.2 下这些数据仍是历史失败基线；新候选按已签分层护栏评审，尚待A锁定后探索 |
 | P1 整体 / P2-Entry | **未签收、未表决** | P1-Code 等独立B，P1-Perf 单独审阅；P2-Entry 另行决定，须有冻结候选规格、适用护栏结论和隔离验证方案 |
-| 阶段 C 探索研究 | **未启动** | v0.2 已给方向性批准，但须等阶段 A 口径锁定；尚无 v0.2 新候选、Pareto、X-family 或动态夹具正式结果 |
+| 阶段 C 探索研究 | **已获准在锁内探索；结果不是确认** | [阶段 C 探索记录](v0.2/stage-c-exploration.md)；只报告探索性证据，有限未达标不外推不可达；不自动进入 D/default |
 | P2 shadow | 未获授权、未开始 | v0.2 明确不授权；无投影、无日志写入、无 client pill |
 | P3 active | 未获授权、未开始 | 无 active 引擎文件，无安装或 profile 修改 |
 | P4 发布 | 不满足 | 仅源码/策略库开发包，不是可安装插件发行版 |
@@ -78,4 +78,4 @@
 - 覆盖率与 Stryker 是作者环境重跑证据，独立审批需要在其可运行环境复验；见 [第二轮审批响应](reviews/2026-12-19-second-approval-response.md)。
 - 变异计分口径已由 v0.2 签为审计后工具检出率 ≥95%，但31个 timeout 尚未逐项复跑、survivor 等价说明尚未获独立认可、独立环境 B 未完成；当前不能声称 P1-Code 通过。
 - 需求等级已批准为 v0.2 分层门，RFC §0 已记录决定；历史 v1 结果保留原判据，任何新候选须等阶段 A 锁文件并接受签署后的护栏，不得口头豁免或倒写。
-- 阶段 A 仅提交草案；其种子、具体预算、动态夹具、X-family范围等尚待需求方签批。P2/P3/P4 未获授权/不满足，profile 未修改。任何将当前版本称为“自适应插件已完成/已安装/可用”的表述都与证据不符。
+- 阶段 A 已签批并锁定 `V02-A-LOCK-001`；阶段 C 探索范围受锁约束，阶段 D 的确认种子仍由独立保管者持有并须外部时间凭证、独立运行及另行批准。P2/P3/P4 未获授权/不满足，profile 未修改。任何将当前版本称为“自适应插件已完成/已安装/可用”的表述都与证据不符。
