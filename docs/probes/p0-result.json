@@ -1,0 +1,72 @@
+﻿{
+  "probe": "AC-P0-001",
+  "observedAt": "2026-12-19T01:12:35.196Z",
+  "packages": {
+    "@deepseek-ai/cordis": "4.2.0",
+    "@deepseek-ai/dsh-compaction": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-compaction-basic": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-token-meter": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-agent-loop": "0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-conversation": "0.3.0-rc.2"
+  },
+  "prototypeDescriptors": {
+    "compactIfNeeded": {
+      "enumerable": false,
+      "configurable": true,
+      "writable": true
+    },
+    "compactRegion": {
+      "enumerable": false,
+      "configurable": true,
+      "writable": true
+    },
+    "compactNow": {
+      "enumerable": false,
+      "configurable": true,
+      "writable": true
+    },
+    "summarize": {
+      "enumerable": false,
+      "configurable": true,
+      "writable": true
+    },
+    "compactPressure": {
+      "enumerable": false,
+      "configurable": true,
+      "writable": true
+    },
+    "regionDependencies": {
+      "enumerable": false,
+      "configurable": true,
+      "writable": true
+    }
+  },
+  "controlledSubclass": {
+    "injected": [
+      "llm",
+      "tokenMeter",
+      "sessions",
+      "sessionProjections"
+    ],
+    "activated": true,
+    "configAuto": false,
+    "members": {
+      "summarize": "function",
+      "compactRegion": "function",
+      "compactNow": "function"
+    },
+    "overrideReturned": null,
+    "inheritedManualWithoutSurfaceRange": null,
+    "measuredCalls": 1
+  },
+  "conclusion": {
+    "route": "1b-controlled-subclass",
+    "feasible": true,
+    "rationale": [
+      "auto:false activates the official engine without its automatic listeners.",
+      "compactIfNeeded and compactRegion are public virtual methods; compactNow and protected summarize are inherited.",
+      "Policy helpers compactPressure/regionDependencies are non-public and must NOT be called or patched.",
+      "The adaptive subclass must reimplement only the pressure trigger, range selection and automatic listeners using public tokenMeter/llm/pruner/session APIs, then delegate mutation to inherited compactRegion."
+    ]
+  }
+}
