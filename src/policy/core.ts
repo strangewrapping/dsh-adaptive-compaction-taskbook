@@ -229,11 +229,11 @@ interface ParsedRoute {
 function parseRoute(route: RouteInput | null | undefined, params: PolicyParams): ParsedRoute | null {
   const W = route?.W
   const O = route?.O
-  if (!isWindow(W) || typeof O !== 'number' || !Number.isSafeInteger(O) || O < 0) return null
-  const key = typeof route?.key === 'string' ? route.key : 'anonymous'
+  if (!isWindow(W) || !Number.isSafeInteger(O) || (O as number) < 0) return null
+  const key = typeof route!.key === 'string' ? route!.key : 'anonymous'
   return {
-    validRoute: { key, W, O },
-    basis: `${key}|${W}|${O}|${params.headroomTokens}`,
+    validRoute: { key, W, O: O as number },
+    basis: `${key}|${W}|${O as number}|${params.headroomTokens}`,
   }
 }
 
@@ -262,11 +262,10 @@ function historyView(state: PolicyState, route: ValidRoute, params: PolicyParams
   }
   if (stats.validCompletedCount < params.warmupTasks) {
     const priorDemand = ((params.xLo + params.xHi) / 2) * route.W
-    const observed = g >= priorDemand
     return {
       stats,
       historicalTarget: { alphaTenths: midpointAlpha, rhoTenths: midpointRho },
-      dHat: observed ? { num: g, den: 1 } : { num: Math.round(priorDemand), den: 1 },
+      dHat: { num: Math.round(Math.max(g, priorDemand)), den: 1 },
       coldStart: true,
     }
   }
@@ -343,15 +342,10 @@ export function evaluatePolicy(state: PolicyState, route: RouteInput | null | un
   let rho = sameBasis ? state.rhoTenths : history.historicalTarget.rhoTenths
   let temporaryRaised = sameBasis ? state.temporaryRaised : false
   const g = state.current?.g ?? 0
-  const historical = history.stats.meanEligibleD
   let candidate = history.historicalTarget
-  if (historical !== null) {
-    if (g * historical.den > historical.num) candidate = mapDemandToTarget(g, validRoute.W, params)
-  } else if (g > 0) {
-    // A value below the warm-up midpoint maps below the prior, so the upward
-    // deadband naturally leaves the prior unchanged without a second threshold.
-    candidate = mapDemandToTarget(g, validRoute.W, params)
-  }
+  // Only upward moves apply here. Mapping a g below history/prior yields a
+  // target no higher than the current one and is rejected by the deadband.
+  if (g > 0) candidate = mapDemandToTarget(g, validRoute.W, params)
   const raisedAlpha = candidate.alphaTenths >= alpha + params.deltaUpTenths
   const raisedRho = candidate.rhoTenths >= rho + params.deltaUpTenths
   if (raisedAlpha) alpha = candidate.alphaTenths
