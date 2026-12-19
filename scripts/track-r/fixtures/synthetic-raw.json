@@ -1,0 +1,194 @@
+[
+  {
+    "rawSessionId": "SYNTH-RAW-PROBE-001",
+    "meta": {
+      "sourceTag": "p0-probe-smoke",
+      "startedAt": "2026-12-01T10:00:00Z",
+      "plantedSecret": "sk-FAKE-DO-NOT-USE-00000000000000000000"
+    },
+    "events": [
+      {
+        "taskIndex": 0,
+        "callIndex": 0,
+        "rawRouteKey": "fake-provider/fake-model-a",
+        "W": 1048576,
+        "O": 256000,
+        "H": 65536,
+        "timestamp": "2026-12-01T10:00:00Z",
+        "deltaVisibleTokens": 12000,
+        "tokenMeterVersion": "native-usage-v1",
+        "termStatus": "normal",
+        "compactionEvent": null,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 12000,
+        "pricingMeterVersion": "ledger-v1",
+        "prompt": "FAKE PROMPT SHOULD BE DROPPED"
+      }
+    ]
+  },
+  {
+    "rawSessionId": "SYNTH-RAW-META-002",
+    "meta": {
+      "sourceTag": "compaction-meta-test",
+      "startedAt": "2026-12-02T10:00:00Z"
+    },
+    "events": [
+      {
+        "taskIndex": 0,
+        "callIndex": 0,
+        "rawRouteKey": "fake-provider/fake-model-a",
+        "W": 1048576,
+        "O": 256000,
+        "H": 65536,
+        "deltaVisibleTokens": 5000,
+        "termStatus": "normal",
+        "compactionEvent": null
+      }
+    ]
+  },
+  {
+    "rawSessionId": "SYNTH-RAW-PRIVACY-003",
+    "meta": {
+      "containsHighSensitivity": true,
+      "startedAt": "2026-12-03T10:00:00Z",
+      "userEmail": "fake-user@example.invalid"
+    },
+    "events": [
+      {
+        "taskIndex": 0,
+        "callIndex": 0,
+        "rawRouteKey": "fake-provider/fake-model-a",
+        "W": 1048576,
+        "O": 256000,
+        "H": 65536,
+        "deltaVisibleTokens": 5000,
+        "termStatus": "normal",
+        "compactionEvent": null
+      }
+    ]
+  },
+  {
+    "rawSessionId": "SYNTH-RAW-CORRUPT-004",
+    "meta": {
+      "startedAt": "2026-12-04T10:00:00Z"
+    },
+    "events": [
+      {
+        "taskIndex": 0,
+        "rawRouteKey": "fake-provider/fake-model-a",
+        "W": 1048576,
+        "O": 256000,
+        "H": 65536,
+        "deltaVisibleTokens": 5000,
+        "termStatus": "normal",
+        "compactionEvent": null
+      }
+    ]
+  },
+  {
+    "rawSessionId": "SYNTH-RAW-OLD-005",
+    "meta": {
+      "startedAt": "2026-10-01T10:00:00Z"
+    },
+    "events": [
+      {
+        "taskIndex": 0,
+        "callIndex": 0,
+        "rawRouteKey": "fake-provider/fake-model-a",
+        "W": 1048576,
+        "O": 256000,
+        "H": 65536,
+        "deltaVisibleTokens": 5000,
+        "termStatus": "normal",
+        "compactionEvent": null
+      }
+    ]
+  },
+  {
+    "rawSessionId": "SYNTH-RAW-KEEP-001",
+    "meta": {
+      "startedAt": "2026-12-05T08:00:00Z",
+      "rawPath": "C:\\Users\\fake\\secret-repo\\file.ts",
+      "fakeUrl": "https://fake.invalid/private-endpoint"
+    },
+    "events": [
+      {
+        "taskIndex": 0,
+        "callIndex": 0,
+        "rawRouteKey": "fake-provider/fake-model-a",
+        "W": 1048576,
+        "O": 256000,
+        "H": 65536,
+        "timestamp": "2026-12-05T08:00:00Z",
+        "deltaVisibleTokens": 30000,
+        "tokenMeterVersion": "native-usage-v1",
+        "termStatus": "normal",
+        "compactionEvent": null,
+        "cacheReadTokens": 1000,
+        "cacheWriteTokens": 500,
+        "uncachedInputTokens": 28500,
+        "pricingMeterVersion": "ledger-v1",
+        "prompt": "FAKE SECRET PROMPT WITH sk-FAKE-1234567890",
+        "filePath": "C:\\Users\\fake\\notes.md"
+      },
+      {
+        "taskIndex": 0,
+        "callIndex": 1,
+        "rawRouteKey": "fake-provider/fake-model-a",
+        "W": 1048576,
+        "O": 256000,
+        "H": 65536,
+        "timestamp": "2026-12-05T08:00:12Z",
+        "deltaVisibleTokens": 420000,
+        "tokenMeterVersion": "native-usage-v1",
+        "termStatus": "normal",
+        "compactionEvent": {
+          "occurred": true,
+          "seq": 1,
+          "succeeded": true,
+          "retried": false,
+          "preTokens": 450000,
+          "postTokens": 140000,
+          "oldSumTokens": 350000,
+          "tailKeptTokens": 100000,
+          "summaryTokens": 38000,
+          "framingTokens": 2000,
+          "summaryText": "FAKE SUMMARY TEXT MUST BE DROPPED"
+        },
+        "cacheReadTokens": 28000,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 392000,
+        "pricingMeterVersion": "ledger-v1"
+      },
+      {
+        "taskIndex": 1,
+        "callIndex": 0,
+        "rawRouteKey": "fake-provider/rare-route",
+        "W": 1048576,
+        "O": 256000,
+        "H": 65536,
+        "timestamp": "2026-12-05T08:05:00Z",
+        "deltaVisibleTokens": 15000,
+        "tokenMeterVersion": "estimate-v1",
+        "termStatus": "cancelled",
+        "compactionEvent": {
+          "occurred": true,
+          "seq": 1,
+          "succeeded": false,
+          "retried": true,
+          "preTokens": 500000,
+          "postTokens": 500000,
+          "oldSumTokens": 300000,
+          "tailKeptTokens": 200000,
+          "summaryTokens": 0,
+          "framingTokens": 1000
+        },
+        "cacheReadTokens": 12000,
+        "cacheWriteTokens": 0,
+        "uncachedInputTokens": 3000,
+        "pricingMeterVersion": "ledger-v1"
+      }
+    ]
+  }
+]

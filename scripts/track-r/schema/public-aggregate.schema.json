@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/dsh-adaptive-compaction/track-r-public-aggregate-v1.schema.json",
+  "title": "Track R Public Aggregate Report (v1)",
+  "description": "Only aggregate summaries with <5 primary+secondary cell suppression may leave B-Zone into public A-Zone Git. Zero single-session rows, timelines, pseudonyms, or private paths.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "lockId",
+    "splitLabel",
+    "policyEngine",
+    "policyFingerprint",
+    "minCellSize",
+    "suppressionRule",
+    "privacyStatement",
+    "windowMeta",
+    "coverageGate",
+    "exclusionCounts",
+    "compactionSummary",
+    "policyComparison",
+    "highDemandInterruptionAttribution",
+    "exitBranch"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "track-r-public-aggregate-v1" },
+    "lockId": { "const": "V03-R-LOCK-001" },
+    "splitLabel": { "type": "string", "enum": ["calib", "holdout", "synthetic-fixture"] },
+    "policyEngine": { "type": "string", "minLength": 1 },
+    "policyFingerprint": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+    "minCellSize": { "type": "integer", "minimum": 5 },
+    "suppressionRule": { "const": "primary_and_secondary_below_5" },
+    "privacyStatement": {
+      "const": "直接载荷排除通过；残余风险评估（L1–L4）在已检查 Schema、样本及假定辅助信息范围内未发现可利用的重识别路径。"
+    },
+    "windowMeta": { "type": "object" },
+    "coverageGate": { "type": "object" },
+    "exclusionCounts": { "type": "object" },
+    "compactionSummary": { "type": "object" },
+    "policyComparison": { "type": "object" },
+    "highDemandInterruptionAttribution": { "type": "object" },
+    "exitBranch": { "type": "object" },
+    "notes": { "type": "array", "items": { "type": "string" } }
+  }
+}

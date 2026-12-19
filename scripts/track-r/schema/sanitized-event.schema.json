@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/dsh-adaptive-compaction/track-r-sanitized-event-v1.schema.json",
+  "title": "Track R Sanitized Session Event (v1)",
+  "description": "Strict allowlist schema for B-Zone offline sanitized session-level numeric traces. Never commit real instances of this schema to public Git or send them to cloud models.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "sessionPseudoId",
+    "routeBucket",
+    "W",
+    "O",
+    "H",
+    "taskIndex",
+    "callIndex",
+    "tsDeltaBucket",
+    "deltaVisibleTokens",
+    "tokenMeterVersion",
+    "termStatus",
+    "compactionEvent",
+    "cacheReadTokens",
+    "cacheWriteTokens",
+    "uncachedInputTokens",
+    "pricingMeterVersion"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "track-r-sanitized-v1"
+    },
+    "sessionPseudoId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "HMAC-SHA256 hex digest using C-Zone isolated key."
+    },
+    "routeBucket": {
+      "type": "string",
+      "pattern": "^(rb_[0-9]{2,4}|other)$",
+      "description": "Anonymized route bucket; rare routes (<minRouteCount sessions) merged into 'other'."
+    },
+    "W": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "O": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "H": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "taskIndex": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "callIndex": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tsDeltaBucket": {
+      "type": "string",
+      "enum": ["0s", "1-5s", "6-30s", "31-120s", "121-600s", "601-3600s", ">3600s", "na"]
+    },
+    "deltaVisibleTokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tokenMeterVersion": {
+      "type": "string",
+      "enum": ["native-usage-v1", "estimate-v1", "unknown"]
+    },
+    "termStatus": {
+      "type": "string",
+      "enum": ["normal", "cancelled", "failed"]
+    },
+    "compactionEvent": {
+      "anyOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "occurred",
+            "seq",
+            "succeeded",
+            "retried",
+            "preTokens",
+            "postTokens",
+            "oldSumTokens",
+            "tailKeptTokens",
+            "summaryTokens",
+            "framingTokens"
+          ],
+          "properties": {
+            "occurred": { "type": "boolean" },
+            "seq": { "type": "integer", "minimum": 1 },
+            "succeeded": { "type": "boolean" },
+            "retried": { "type": "boolean" },
+            "preTokens": { "type": "integer", "minimum": 0 },
+            "postTokens": { "type": "integer", "minimum": 0 },
+            "oldSumTokens": { "type": "integer", "minimum": 0 },
+            "tailKeptTokens": { "type": "integer", "minimum": 0 },
+            "summaryTokens": { "type": "integer", "minimum": 0 },
+            "framingTokens": { "type": "integer", "minimum": 0 }
+          }
+        }
+      ]
+    },
+    "cacheReadTokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cacheWriteTokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "uncachedInputTokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pricingMeterVersion": {
+      "type": "string",
+      "enum": ["ledger-v1", "unknown"]
+    }
+  }
+}
