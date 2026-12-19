@@ -193,6 +193,14 @@ test('hardening: route key normalization and invalid-route evaluation leave stat
 
 test('hardening: median of even samples is the average of the two middle values', () => {
   const params = resolvePolicyParams({ gminAbs: 0, windowFloorRatio: 0, theta: 0.5 })
+  // Insertion must locate the sorted position, not rely on nondecreasing arrivals.
+  let ordered = createInitialState()
+  for (const [index, D] of [100_000, 300_000, 200_000, 10_000].entries()) {
+    ordered = recordDemand(beginTask(ordered, `order-${index}`), D, { modelCalls: 1 })
+    ordered = settleTask(ordered, DESKTOP_ROUTE, 'completed', params).state
+    const expected = ordered.records.map(r => r.D).sort((a, b) => a - b)
+    assert.deepEqual(ordered.sortedValidD, expected)
+  }
   // First 100k qualifies; second 40k is above avg(70k)*0.5=35k but below max(100k)*0.5=50k.
   let state = recordDemand(beginTask(createInitialState(), 'median-1'), 100_000, { modelCalls: 1 })
   state = settleTask(state, DESKTOP_ROUTE, 'completed', params).state
