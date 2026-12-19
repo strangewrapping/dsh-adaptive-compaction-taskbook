@@ -2,7 +2,7 @@
 
 AC-TASKBOOK-001 的实现工作区。**任务书 v0.2 已于 2026-12-19 获需求方批准并向前生效**：[v0.2 签批文本](dsh-adaptive-compaction-taskbook-v0.2.md)。新实验与候选采用分层门：小任务成本、平均活跃上下文是 Pareto 优化目标；摘要频率、高需求打断、高需求阈值/保留预算、高需求成本是候选准入护栏；运行安全与代码正确性是硬约束。v0.1 的 v1/P7 失败与探索结果保留原判据，不改写。
 
-当前开发包仍是 **0.1.0-dev.3**。**正式锁 [V02-A-LOCK-002](docs/v0.2/stage-a-lock-002.md) 已生效；作者侧 C2 事件归因已执行并命中预声明证伪门，当前转 B：归档暂停，等待真实脱敏会话回放。** MATLAB R2024a 完成192个诊断run（official/D1/F3-057 × Sdev × 两场景 × P01–P08），记录26,880条任务结局、679个D1 candidate-only任务、19,135条逐决策事件。D1高需求仅P07净超出2、P08净超出17；所有高需求扰动的候选独有首次摘要均发生在 `Tbase=T_ref=727,040` 且 `Pbefore≥T_ref`，实际可作用数A=0；命中`∀p∈H:A_p=0`立即停，PTPP候选实际运行0/10，无Sval/确认/D。详见[阶段C2事件归因](docs/v0.2/stage-c2-event-attribution.md)、[原始结果哈希](simulation/v0.2-c2/results/sha256sums.txt)。此前阶段C：576指纹中108通过P01、追加P02–P08后0全护栏通过；独立审批重算47项历史哈希全匹配（只证完整性）。P1-Code仍待独立复验；变异门`(K+T_m)/664≥95%`，原始630 Killed/31 Timeout/3 Survived，审计分待取证。P1整体未签收，P2/P3未授权，F3-057/F1-209/P7禁止默认/shadow/active；未安装、profile未改。历史记录见[阶段C](docs/v0.2/stage-c-exploration.md)、[审批归档](docs/reviews/2026-12-19-independent-stage-c-review.md)、[再核对决议](docs/reviews/2026-12-19-stage-c-regate-and-option-a-resolution.md)。旧版dev.1/dev.2只归档。
+当前开发包仍是 **0.1.0-dev.3**。**正式锁 [V02-A-LOCK-002](docs/v0.2/stage-a-lock-002.md) 已生效；作者侧 C2 事件归因命中预声明证伪门，独立 C2 复核已重算10/10哈希、原始CSV全量复算0不一致并同意转 B：归档暂停，等待真实脱敏会话回放。** MATLAB R2024a完成192个诊断run，记录26,880任务结局、679个D1 candidate-only任务、19,135条逐决策事件。D1高需求仅P07净超出2、P08净超出17；所有高需求候选独有首次摘要均`Tbase=T_ref=727,040`且`Pbefore≥T_ref`，可作用A=0；命中`∀p∈H:A_p=0`立即停。固定10个PTPP候选**0/10已评估**（未运行，不记性能失败或通过），无Sval/确认/D。独立复核未重跑MATLAB，不证明计算本身或模型无偏；仍待独立复验者核对运行记录/复跑。详见[作者C2报告](docs/v0.2/stage-c2-event-attribution.md)、[独立C2复核归档](docs/reviews/2026-12-19-stage-c2-independent-audit-and-archive-report.md)、[原始哈希清单](simulation/v0.2-c2/results/sha256sums.txt)。此前阶段C：576指纹中108通过P01、追加后0全护栏通过；47项历史哈希独立重算匹配（只证完整性）。P1-Code仍待独立B；变异门`(K+T_m)/664≥95%`，原始630Killed/31Timeout/3Survived审计分待取证。P1整体未签收，P2/P3未授权，F3-057/F1-209/P7禁默认/shadow/active；未安装、profile未改。旧版dev.1/dev.2只归档。
 
 ## 现在能运行什么
 
@@ -28,7 +28,7 @@ MATLAB R2024a 仿真位于 [simulation/adaptive_compaction_sim.m](simulation/ada
 | 阶段 A 冻结口径 | **已签批锁定 `V02-A-LOCK-001`** | [锁文件](docs/v0.2/stage-a-lock.md)、[已锁草案](docs/v0.2/stage-a-protocol-draft.md)：A-01～A-08 及全部建议值获批；开发/验证/确认隔离、配对汇总、`P01–P08`、81个`X`、变异审计、`DY-01`、600指纹预算与停止规则 |
 | 阶段 B 独立复验 | 待独立复验者执行并签署 | 作者只提供包、源码、哈希和复现材料；作者自测与干净目录日志不独立 |
 | 阶段 C 探索研究 | **同意停C；47项实体哈希已独立重算全部匹配；需求方选A仅编制新锁提案** | [阶段 C 探索记录](docs/v0.2/stage-c-exploration.md)、[审批归档](docs/reviews/2026-12-19-independent-stage-c-review.md)、[再核对决议](docs/reviews/2026-12-19-stage-c-regate-and-option-a-resolution.md)：576指纹，108 base-pass→P02–P08全失败；`Sval`0、无确认；哈希匹配只证完整性，不证计算正确/不替代MATLAB重跑或B |
-| C2 PTPP事件归因 / B暂停 | **作者侧完成；机制假说未获支持，0/10候选运行，转B等待真实回放** | [事件归因报告](docs/v0.2/stage-c2-event-attribution.md)、[C2实验器](simulation/v0.2-c2/README.md)、[原始哈希清单](simulation/v0.2-c2/results/sha256sums.txt)：D1高需求H={P07,P08}，净超出2/17，可作用A均0；332个高需求candidate-only首摘要Tbase全为727,040且Pbefore≥Tref。小任务存在可作用点但不属目标门，不改目标续扫。待独立评审核对 |
+| C2 PTPP事件归因 / B暂停 | **独立复核完成，同意转B；PTPP候选0/10已评估，未运行** | [作者报告](docs/v0.2/stage-c2-event-attribution.md)、[独立复核归档](docs/reviews/2026-12-19-stage-c2-independent-audit-and-archive-report.md)、[C2实验器](simulation/v0.2-c2/README.md)、[哈希清单](simulation/v0.2-c2/results/sha256sums.txt)：10/10哈希重算匹配；192run/26880任务/679 candidate-only/19135事件CSV独立复算一致；H={P07,P08}净超出2/17、A均0；独立报告补全压力分位及7171预摘要决策点。小任务可作用但不属目标门。复核未重跑MATLAB，不证计算本身/模型无偏；待独立复验者核对运行记录或复跑。 |
 | P2 shadow / P3 active | 未获授权、未开始 | v0.2 明确不授权；P7 禁止默认/shadow/active，profile 未修改 |
 | P4 发布 | 不满足发布门 | 仅开发基线，不是可安装插件发行版 |
 

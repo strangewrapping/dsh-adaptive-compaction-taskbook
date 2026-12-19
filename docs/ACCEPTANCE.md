@@ -1,6 +1,6 @@
 # 验收证据索引（开发中，不是发布通过报告）
 
-基线：[任务书 v0.2](../dsh-adaptive-compaction-taskbook-v0.2.md)；DSH `0.3.0-rc.2`，MATLAB R2024a；当前包 `0.1.0-dev.3`。**状态：`V02-A-LOCK-001` 阶段C停C；`V02-A-LOCK-002` 的作者侧C2事件归因已完成并命中证伪门：D1高需求官方超额H={P07,P08}，可作用数均0，立即转B归档暂停等待真实脱敏回放；PTPP候选运行0/10，未运行Sval/确认/D。** C2结果待独立评审核对，原始证据见[事件归因](v0.2/stage-c2-event-attribution.md)、[哈希清单](../simulation/v0.2-c2/results/sha256sums.txt)。P1-Code待独立B；变异门`(K+T_m)/664≥95%`，原始630K/31Timeout/3Survived审计分待定；P1整体未签收；P2/P3未授权；F3-057/F1-209/P7禁默认/shadow/active；profile未改；历史不改写。详见[阶段C](v0.2/stage-c-exploration.md)、[审批归档](reviews/2026-12-19-independent-stage-c-review.md)、[再核对决议](reviews/2026-12-19-stage-c-regate-and-option-a-resolution.md)。
+基线：[任务书 v0.2](../dsh-adaptive-compaction-taskbook-v0.2.md)；DSH `0.3.0-rc.2`，MATLAB R2024a；当前包 `0.1.0-dev.3`。**状态：`V02-A-LOCK-001` 阶段C停C；`V02-A-LOCK-002` 的作者侧C2事件归因已完成并命中证伪门：D1高需求官方超额H={P07,P08}，可作用数均0，立即转B归档暂停等待真实脱敏回放；PTPP候选实际运行0/10（未评估，不是性能失败或通过），未运行Sval/确认/D。独立C2复核已重算10项C2哈希全部匹配、原始CSV全量复算0不一致并同意转B；该复核未重跑MATLAB，不证明计算本身或模型无偏，仍待独立复验者核对运行记录或复跑。** 原始证据见[作者C2记录](v0.2/stage-c2-event-attribution.md)、[独立C2复核归档](reviews/2026-12-19-stage-c2-independent-audit-and-archive-report.md)、[哈希清单](../simulation/v0.2-c2/results/sha256sums.txt)。P1-Code待独立B；变异门`(K+T_m)/664≥95%`，原始630K/31Timeout/3Survived审计分待定；P1整体未签收；P2/P3未授权；F3-057/F1-209/P7禁默认/shadow/active；profile未改；历史不改写。详见[阶段C](v0.2/stage-c-exploration.md)、[审批归档](reviews/2026-12-19-independent-stage-c-review.md)、[再核对决议](reviews/2026-12-19-stage-c-regate-and-option-a-resolution.md)。
 
 ## 1. 里程碑门
 
@@ -17,7 +17,7 @@
 | P1-Perf / v1 MATLAB 历史标定 | **按 v0.1 原硬门失败：执行正常，模型结果未达标；v0.2 不改写历史** | `docs/SIMULATION_REPORT.md`、`simulation/output/results.json`：R2024a 正常 exit 0 并产出结果。默认策略小任务成本只降0.26%、活跃只降1.12%、摘要增15.22%；两轮204候选无一同时达标。P7为探索性、整体未过旧门，禁止默认/shadow/active。v0.2 下这些数据仍是历史失败基线；新候选按已签分层护栏评审，尚待A锁定后探索 |
 | P1 整体 / P2-Entry | **未签收、未表决** | P1-Code 等独立B，P1-Perf 单独审阅；P2-Entry 另行决定，须有冻结候选规格、适用护栏结论和隔离验证方案 |
 | 阶段 C 探索研究 | **停C已获同意；哈希完整性已独立重算47/47匹配** | [阶段 C 探索记录](v0.2/stage-c-exploration.md)、[再核对决议](reviews/2026-12-19-stage-c-regate-and-option-a-resolution.md)；576指纹、P01通过108、追加P02–P08全通过0；Sval0、无确认；81X仅报告；哈希匹配只证完整性，不证计算正确/不替代MATLAB重跑或B |
-| C2 PTPP事件归因 → B | **作者侧完成；命中预声明证伪门；未运行PTPP候选** | [阶段C2记录](v0.2/stage-c2-event-attribution.md)、[实现/复现说明](../simulation/v0.2-c2/README.md)、[原始结果](../simulation/v0.2-c2/results/c2_meta.json)：192诊断run、26880任务、679 candidate-only、19135事件；高需求H={P07,P08}净超出2/17、A均0；332个高需求candidate-only首摘要Tbase全727040且Pbefore≥Tref。按锁立即B等待真实回放，0/10新指纹，未Sval/D；待独立评审核对 |
+| C2 PTPP事件归因 → B | **独立复核完成：10/10哈希匹配、CSV复算0不一致，同意转B；未运行PTPP候选** | [作者C2记录](v0.2/stage-c2-event-attribution.md)、[独立复核报告](reviews/2026-12-19-stage-c2-independent-audit-and-archive-report.md)、[实现/复现说明](../simulation/v0.2-c2/README.md)、[原始门结果](../simulation/v0.2-c2/results/c2_meta.json)：192诊断run、26880任务、679 candidate-only、19135事件；高需求H={P07,P08}净超出2/17、A均0；独立报告补全压力分位及7171预摘要决策点Tbase<Tref为0。PTPP候选0/10已评估（未评估，不记性能失败/通过）；未Sval/D；复核未重跑MATLAB，不证计算本身或模型无偏 |
 | P2 shadow | 未获授权、未开始 | v0.2 明确不授权；无投影、无日志写入、无 client pill |
 | P3 active | 未获授权、未开始 | 无 active 引擎文件，无安装或 profile 修改 |
 | P4 发布 | 不满足 | 仅源码/策略库开发包，不是可安装插件发行版 |
@@ -74,7 +74,7 @@
 
 ## 6. 当前不能签收的原因
 
-- MATLAB 历史模型结果未达 v0.1 目标门，不能用代码修复或变异分数抵销；R2024a 执行本身正常。v0.2 阶段 C 已完成的576指纹探索0个全护栏通过，F3-057/F1-209/P7仍不具候选资格；PTPP新锁尚未批准，未启动C2。
+- MATLAB 历史模型结果未达 v0.1 目标门，不能用代码修复或变异分数抵销；R2024a 执行本身正常。v0.2 阶段 C 已完成576指纹0全护栏通过；阶段 C2 作者侧事件归因已获独立复核同意转 B：高需求H={P07,P08}可作用均0，PTPP候选0/10已评估（未运行，不是性能失败/通过）。F3-057/F1-209/P7仍不具候选资格；等待真实脱敏会话回放，不改目标续扫；P1/P2/P3/D/profile状态不变。
 - P1 纯策略两轮独立审批均未签收：首轮 Blocker 修复后第二轮发现 `isWindow` 的 `&&→||` survivor 会让正小数 W 通过核心解析并可能改变策略状态；dev.3 已改为 `Number.isSafeInteger(value) && value>0` 并新增状态无副作用回归，等待独立复验。
 - 覆盖率与 Stryker 是作者环境重跑证据，独立审批需要在其可运行环境复验；见 [第二轮审批响应](reviews/2026-12-19-second-approval-response.md)。
 - 变异计分口径已由 v0.2 签为审计后工具检出率 ≥95%，但31个 timeout 尚未逐项复跑、survivor 等价说明尚未获独立认可、独立环境 B 未完成；当前不能声称 P1-Code 通过。
