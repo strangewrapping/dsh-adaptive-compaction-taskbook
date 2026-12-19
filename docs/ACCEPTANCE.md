@@ -1,6 +1,6 @@
 # 验收证据索引（开发中，不是发布通过报告）
 
-基线：AC-TASKBOOK-001 v0.1；DSH `0.3.0-rc.2`；本机 MATLAB R2024a。当前版本 `0.1.0-dev.3`，**状态：dev.3 代码整改证据可进入复验归档，P1 整体不签收；P2/P3 不启动；P7 不得进入默认、shadow 或 active；profile 未修改**。变异计分口径与独立环境复验仍待决；严格断言杀死口径 94.88%<95%、外部可信时间凭证未取得。MATLAB R2024a 执行正常完成，失败指合成模型标定结果未达目标，不是 MATLAB 执行失败。需求等级正式决议见 [RFC-0001 §0](rfc/RFC-0001-policy-spec-v2.md#0-正式需求等级决议待需求方签批)，实质口径未选定前 v1 硬门不变。旧版 `0.1.0-dev.1` / `794f1b1`、`0.1.0-dev.2` / `57b23e8` 只归档。
+基线：[任务书 v0.2](../dsh-adaptive-compaction-taskbook-v0.2.md) 已于 2026-12-19 获批准并**向前生效**；DSH `0.3.0-rc.2`，MATLAB R2024a。历史 [v0.1](../dsh-adaptive-compaction-taskbook.md) 与全部旧结果保留原判据。当前开发包仍为 `0.1.0-dev.3`。**状态：v0.2 分层需求口径已生效；需求方已批准准备阶段 A，[A 冻结协议草案](v0.2/stage-a-protocol-draft.md)未锁定，阶段 C 未启动；P1-Code 待独立复验；P1-Perf 是历史基线；P1 整体未签收；P2/P3 未获授权；P7 禁止默认、shadow、active；profile 未修改。** 变异门已是审计后工具检出率 `(K+T_m)/664 ≥95%`，当前只有原始 `630 Killed + 31 Timeout + 3 Survived`，复跑取证后分数待定；外部可信时间凭证未取得。MATLAB R2024a 历史执行正常完成，未达 v0.1 目标不是执行失败。旧版 `0.1.0-dev.1` / `794f1b1`、`0.1.0-dev.2` / `57b23e8` 只归档。
 
 ## 1. 里程碑门
 
@@ -9,12 +9,16 @@
 | P0 包骨架、兼容声明、许可证 | 完成 | `package.json`：`engines.dsh ^0.3.0-rc.2`、MIT、无安装脚本；`THIRD_PARTY_NOTICES.md` |
 | P0 后端路线 ADR + 实机探针 | 完成，有限留档 | `docs/adr/ADR-0001-backend-reuse.md`；`docs/probes/p0-result.json`：`activated:true, configAuto:false`。独立审批只同意有限可行性归档，不代表集成通过 |
 | P0 policy-spec v1 冻结 | 完成 | `docs/policy-spec-v1.md`；参数指纹 `c6f540ce76772e4e` |
+| 任务书 v0.2 需求签批 | **已批准，向前生效** | [签批任务书](../dsh-adaptive-compaction-taskbook-v0.2.md)：小任务成本/平均活跃为 Pareto 目标；摘要频率、高需求打断/阈值/保留/成本为候选准入护栏；运行安全、代码正确性为硬约束；P1-Code/P1-Perf/P2-Entry 分开 |
+| 阶段 A 冻结口径 | **草案待签，未锁定；C 未启动** | [阶段 A 冻结协议草案](v0.2/stage-a-protocol-draft.md)列 A-01～A-08：种子隔离、配方汇总、P/X编号、变异复跑、动态夹具、预算停止规则。需求方未签前不运行 C 调参或新实验 |
 | P1 纯策略 TDD | 实现与测试完成，签收待独立复验 | `test/policy` **47 个测试全过**；命令 `npm test`。第二轮审批指出其环境无法执行到断言阶段，因此该数字仅为作者环境记录，不冒充独立复验结论。dev.3 新增小数 W 对 evaluate/settle 的无副作用断言与账本溢出断言；另提供干净工作区复现脚本及原始日志 |
 | P1 覆盖率 ≥95% | 作者环境与干净目录通过，待独立复验 | `npm run coverage`：statements/lines/functions/branches 全部 **100%**（754/754 lines/statements、36/36 functions、270/270 branches）；`docs/probes/coverage-summary.json` 为归档摘要，`cleanroom-391deb059e4e-*` 为从提交导出到工作区外干净目录的复现原始日志 |
-| P1 变异测试 | **严格口径未通过；待需求方明确门槛** | 最终 dev.3：664 mutants 全计入分母，**630 assertion-killed（94.88%<95%）、31 timeout（全在 core，仅工具 detected，不等同杀死）、3 survived**；mapping/route/spec 断言杀死率100%，core 327/361=90.58% 断言杀死、另有31 timeout、3 survived。Stryker 原始 detected 分数99.55%仅透明报告。31 timeout 中非循环区错误名/数组/错误信息等12个不合理解释为死循环，疑含环境超时；insertSorted 区19个需单独复跑分类，未排除任何 mutant。残余3个虽解释为边界等价，也仍计入 survived。证据 `docs/probes/mutation-full-summary.json`、`mutation-dev3-timeouts.json`、`stryker-full-dev3.log` |
-| P1 MATLAB 数模标定 | **硬门未通过：执行正常，模型结果未达标** | `docs/SIMULATION_REPORT.md`、`simulation/output/results.json`：R2024a 正常 exit 0 并产出结果，不是执行崩溃或许可失败。默认策略小任务成本仅降 0.26%、活跃仅降 1.12%、摘要数增 15.22%；冻结映射下锚点 108 点 + 滞回 96 点共 204 个候选 0 个通过。该否定结论仅限当前合成模型、v1 映射和已扫描参数域，不证明理论不可达。未冻结的变更请求探针 P7 在作者事后命名的确认种子上小任务均值改善，但整体仍失败：高需求打断高 0.48pp、扰动下摘要护栏与部分高需求打断不稳健；仓库无第三方时间戳证明预注册，仍非通过解，禁止默认/shadow/active |
-| P2 shadow | 未开始（被 P1 门阻止） | 无投影、无日志写入、无 client pill |
-| P3 active | 未开始 | 无 active 引擎文件，无 profile 安装/替换 |
+| P1-Code 变异测试 | **口径已签：审计后工具检出率 ≥95%；结果待独立复跑，未签收** | v0.2 定义 `N=664`，`K` 为最终 Killed，`T_m` 为隔离确认由变异导致的不终止，`T_i` 未决不获检出信用，审计分 `(K+T_m)/N`；`K/N` 单列。历史原始：630 Killed、31 Timeout、3 Survived；原始 detected 661/664=99.55%，严格 Killed/N=630/664=94.88%。按新门至少631检出。独立复验者须隔离复跑31 timeout并逐项审查 survivor；现有3项作者等价解释尚未获签认。仍须由 A-05 锁定并实际完成取证，不能预报审计通过。证据 `docs/probes/mutation-full-summary.json`、`mutation-dev3-timeouts.json`、`stryker-full-dev3.log` |
+| P1-Perf / v1 MATLAB 历史标定 | **按 v0.1 原硬门失败：执行正常，模型结果未达标；v0.2 不改写历史** | `docs/SIMULATION_REPORT.md`、`simulation/output/results.json`：R2024a 正常 exit 0 并产出结果。默认策略小任务成本只降0.26%、活跃只降1.12%、摘要增15.22%；两轮204候选无一同时达标。P7为探索性、整体未过旧门，禁止默认/shadow/active。v0.2 下这些数据仍是历史失败基线；新候选按已签分层护栏评审，尚待A锁定后探索 |
+| P1 整体 / P2-Entry | **未签收、未表决** | P1-Code 等独立B，P1-Perf 单独审阅；P2-Entry 另行决定，须有冻结候选规格、适用护栏结论和隔离验证方案 |
+| 阶段 C 探索研究 | **未启动** | v0.2 已给方向性批准，但须等阶段 A 口径锁定；尚无 v0.2 新候选、Pareto、X-family 或动态夹具正式结果 |
+| P2 shadow | 未获授权、未开始 | v0.2 明确不授权；无投影、无日志写入、无 client pill |
+| P3 active | 未获授权、未开始 | 无 active 引擎文件，无安装或 profile 修改 |
 | P4 发布 | 不满足 | 仅源码/策略库开发包，不是可安装插件发行版 |
 
 ## 2. 任务书 §8.1 纯策略用例映射
@@ -69,9 +73,9 @@
 
 ## 6. 当前不能签收的原因
 
-- MATLAB 标定模型结果未达硬门，不能用代码修复或变异分数抵销；R2024a 执行本身正常。
+- MATLAB 历史模型结果未达 v0.1 目标门，不能用代码修复或变异分数抵销；R2024a 执行本身正常。v0.2 新候选的护栏判定尚未开始，旧 P7 仍不通过。
 - P1 纯策略两轮独立审批均未签收：首轮 Blocker 修复后第二轮发现 `isWindow` 的 `&&→||` survivor 会让正小数 W 通过核心解析并可能改变策略状态；dev.3 已改为 `Number.isSafeInteger(value) && value>0` 并新增状态无副作用回归，等待独立复验。
 - 覆盖率与 Stryker 是作者环境重跑证据，独立审批需要在其可运行环境复验；见 [第二轮审批响应](reviews/2026-12-19-second-approval-response.md)。
-- 变异计分口径（Stryker detected 还是严格 assertion-killed）和独立可运行环境复验尚未由需求方/审批方完成；当前严格口径未通过。
-- 正式需求等级口径尚未选定，RFC §0 目前是待签决议；选定前 v1 成本、活跃上下文、摘要次数、打断比例仍是硬门，保留为失败基线，不得降级为软目标后宣称通过。
-- P2/P3/P4 未开始，profile 未修改。任何将当前版本称为“自适应插件已完成/已安装/可用”的表述都与证据不符。
+- 变异计分口径已由 v0.2 签为审计后工具检出率 ≥95%，但31个 timeout 尚未逐项复跑、survivor 等价说明尚未获独立认可、独立环境 B 未完成；当前不能声称 P1-Code 通过。
+- 需求等级已批准为 v0.2 分层门，RFC §0 已记录决定；历史 v1 结果保留原判据，任何新候选须等阶段 A 锁文件并接受签署后的护栏，不得口头豁免或倒写。
+- 阶段 A 仅提交草案；其种子、具体预算、动态夹具、X-family范围等尚待需求方签批。P2/P3/P4 未获授权/不满足，profile 未修改。任何将当前版本称为“自适应插件已完成/已安装/可用”的表述都与证据不符。
