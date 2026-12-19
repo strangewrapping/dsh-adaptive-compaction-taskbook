@@ -1,0 +1,48 @@
+{
+  "stage": "C2-event-attribution-author-side",
+  "lock": "V02-A-LOCK-002",
+  "matlabVersion": "24.1.0.2537033 (R2024a)",
+  "elapsedSec": 48.2381074,
+  "runs": 192,
+  "taskRows": 26880,
+  "eventRows": 19135,
+  "candidateOnlyTasks": 679,
+  "pids": [
+    "P01",
+    "P02",
+    "P03",
+    "P04",
+    "P05",
+    "P06",
+    "P07",
+    "P08"
+  ],
+  "qGrid": [
+    0.75,
+    0.8,
+    0.84,
+    0.87,
+    0.9,
+    0.92,
+    0.94,
+    0.96,
+    0.98,
+    0.99
+  ],
+  "Tref": 727040,
+  "Tprot": 727040,
+  "H_highDemandPids": [
+    "P07",
+    "P08"
+  ],
+  "H_netExcess": [
+    2,
+    17
+  ],
+  "H_addressable": [
+    0,
+    0
+  ],
+  "mechanismFalsified": true,
+  "gateReason": "All high-demand official-excess perturb have addressable candidate-only count zero."
+}

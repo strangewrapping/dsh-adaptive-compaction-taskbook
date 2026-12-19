@@ -2,7 +2,7 @@
 
 AC-TASKBOOK-001 的实现工作区。**任务书 v0.2 已于 2026-12-19 获需求方批准并向前生效**：[v0.2 签批文本](dsh-adaptive-compaction-taskbook-v0.2.md)。新实验与候选采用分层门：小任务成本、平均活跃上下文是 Pareto 优化目标；摘要频率、高需求打断、高需求阈值/保留预算、高需求成本是候选准入护栏；运行安全与代码正确性是硬约束。v0.1 的 v1/P7 失败与探索结果保留原判据，不改写。
 
-当前开发包仍是 **0.1.0-dev.3**。阶段 A 锁 [V02-A-LOCK-001](docs/v0.2/stage-a-lock.md) 保留；**新锁 [V02-A-LOCK-002](docs/v0.2/stage-a-lock-002.md) 已按独立审批“修改后批准”意见修订并正式生成，授权一次窄范围 PTPP C2 事件归因及固定10档探索**。修订采用纯任务内临时覆盖语义X、三种终止只清latch不写D1持久状态、逐决策点反事实回放定义可作用事件、按 `H={p:E_p>0}` 上可作用数全零才证伪、保护决策逐点计入高档保留，10候选全量评估，Sdev全护栏0立即转B。PTPP提案与草案哈希锁在正式锁内；当前尚无C2结果。此前阶段C：576指纹中108个通过 Sdev P01，追加P02–P08后0全护栏通过；Sval/确认/D未运行。独立审批已重算47项实体哈希全部匹配（只证完整性，不替代MATLAB重跑/阶段B）。P1-Code仍待独立复验；变异门为 `(K+T_m)/664≥95%`，原始630 Killed/31 Timeout/3 Survived，审计分待取证。P1整体未签收，P2/P3未授权，F3-057/F1-209/P7禁止默认/shadow/active；未安装、profile未改。详见[阶段C记录](docs/v0.2/stage-c-exploration.md)、[审批归档](docs/reviews/2026-12-19-independent-stage-c-review.md)、[再核对决议](docs/reviews/2026-12-19-stage-c-regate-and-option-a-resolution.md)。旧版dev.1/dev.2只归档。
+当前开发包仍是 **0.1.0-dev.3**。**正式锁 [V02-A-LOCK-002](docs/v0.2/stage-a-lock-002.md) 已生效；作者侧 C2 事件归因已执行并命中预声明证伪门，当前转 B：归档暂停，等待真实脱敏会话回放。** MATLAB R2024a 完成192个诊断run（official/D1/F3-057 × Sdev × 两场景 × P01–P08），记录26,880条任务结局、679个D1 candidate-only任务、19,135条逐决策事件。D1高需求仅P07净超出2、P08净超出17；所有高需求扰动的候选独有首次摘要均发生在 `Tbase=T_ref=727,040` 且 `Pbefore≥T_ref`，实际可作用数A=0；命中`∀p∈H:A_p=0`立即停，PTPP候选实际运行0/10，无Sval/确认/D。详见[阶段C2事件归因](docs/v0.2/stage-c2-event-attribution.md)、[原始结果哈希](simulation/v0.2-c2/results/sha256sums.txt)。此前阶段C：576指纹中108通过P01、追加P02–P08后0全护栏通过；独立审批重算47项历史哈希全匹配（只证完整性）。P1-Code仍待独立复验；变异门`(K+T_m)/664≥95%`，原始630 Killed/31 Timeout/3 Survived，审计分待取证。P1整体未签收，P2/P3未授权，F3-057/F1-209/P7禁止默认/shadow/active；未安装、profile未改。历史记录见[阶段C](docs/v0.2/stage-c-exploration.md)、[审批归档](docs/reviews/2026-12-19-independent-stage-c-review.md)、[再核对决议](docs/reviews/2026-12-19-stage-c-regate-and-option-a-resolution.md)。旧版dev.1/dev.2只归档。
 
 ## 现在能运行什么
 
@@ -28,7 +28,7 @@ MATLAB R2024a 仿真位于 [simulation/adaptive_compaction_sim.m](simulation/ada
 | 阶段 A 冻结口径 | **已签批锁定 `V02-A-LOCK-001`** | [锁文件](docs/v0.2/stage-a-lock.md)、[已锁草案](docs/v0.2/stage-a-protocol-draft.md)：A-01～A-08 及全部建议值获批；开发/验证/确认隔离、配对汇总、`P01–P08`、81个`X`、变异审计、`DY-01`、600指纹预算与停止规则 |
 | 阶段 B 独立复验 | 待独立复验者执行并签署 | 作者只提供包、源码、哈希和复现材料；作者自测与干净目录日志不独立 |
 | 阶段 C 探索研究 | **同意停C；47项实体哈希已独立重算全部匹配；需求方选A仅编制新锁提案** | [阶段 C 探索记录](docs/v0.2/stage-c-exploration.md)、[审批归档](docs/reviews/2026-12-19-independent-stage-c-review.md)、[再核对决议](docs/reviews/2026-12-19-stage-c-regate-and-option-a-resolution.md)：576指纹，108 base-pass→P02–P08全失败；`Sval`0、无确认；哈希匹配只证完整性，不证计算正确/不替代MATLAB重跑或B |
-| 后续 A / V02-A-LOCK-002 | **已修订正式锁定；授权C2事件归因，结果待做** | [正式锁](docs/v0.2/stage-a-lock-002.md)、[PTPP修订版](docs/v0.2/mechanism-proposal-002.md)、[草案Rev.2](docs/v0.2/stage-a-lock-002-draft.md)：语义X纯任务内覆盖不改D1持久状态；单变量qOn十值、冻结D1、不改R/旧guard；实际触发机会回放+H集全零证伪门；保护点逐点高档R；固定10全量评估，Sdev全护栏0立即B |
+| C2 PTPP事件归因 / B暂停 | **作者侧完成；机制假说未获支持，0/10候选运行，转B等待真实回放** | [事件归因报告](docs/v0.2/stage-c2-event-attribution.md)、[C2实验器](simulation/v0.2-c2/README.md)、[原始哈希清单](simulation/v0.2-c2/results/sha256sums.txt)：D1高需求H={P07,P08}，净超出2/17，可作用A均0；332个高需求candidate-only首摘要Tbase全为727,040且Pbefore≥Tref。小任务存在可作用点但不属目标门，不改目标续扫。待独立评审核对 |
 | P2 shadow / P3 active | 未获授权、未开始 | v0.2 明确不授权；P7 禁止默认/shadow/active，profile 未修改 |
 | P4 发布 | 不满足发布门 | 仅开发基线，不是可安装插件发行版 |
 
@@ -46,8 +46,8 @@ MATLAB R2024a 仿真位于 [simulation/adaptive_compaction_sim.m](simulation/ada
 
 ## 下一步
 
-1. **执行锁内 C2：先写事件归因仪器并诊断。** 新锁已生效；只有归因证实至少一个官方超额扰动存在实际可作用 candidate-only 事件，才进入固定10档；若H集全零或10档全护栏0通过立即转B等待真实回放。
-2. **独立复验者推进阶段 B**：按 v0.2 在干净环境复跑 dev.3、隔离取证31个 timeout、最终 survivor 独立签署，并抽检阶段 C 清单关键原始文件哈希，再提交 P1-Code 表决。作者自测不替代；本轮47项重算匹配也不替代。
+1. **归档暂停：B。** 机制假说被作者侧事件归因证伪，PTPP十档未运行，不得换机制/改护栏/改目标续扫。等待真实脱敏会话回放等外部效度证据与独立评审对C2原始证据的核对；如需重启研究须新版本新锁。
+2. **独立复验者推进阶段 B**：按 v0.2 在干净环境复跑 dev.3、隔离取证31个 timeout、最终 survivor 独立签署，并抽检阶段C/C2关键原始文件哈希，再提交 P1-Code 表决。作者自测不替代；历史47项重算匹配也不替代。
 4. **D/E 另行门禁**：确认前冻结 manifest、由独立保管者持新确认种子并取得外部可信时间凭证，另获批准。P2/P3、安装、profile 仍禁止。
 
 当前证据边界：有限结果只说明给定合成模型、映射与搜索范围内未同时达标；不能宣称长期目标理论不可达，也不能把失败归为 MATLAB 执行失败或单纯测试问题。不得通过事后修改验收文字或换成 Python 仿真来“通过”。
