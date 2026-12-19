@@ -1,6 +1,6 @@
 # dsh-adaptive-compaction
 
-AC-TASKBOOK-001 的实现工作区。当前版本是 **0.1.0-dev.2：P0 有限可行性留档完成；P1 首轮审批不予签收，审批发现的策略核心缺陷已整改待复验；MATLAB 标定门仍未通过**。因此按任务书“未过门不进入下一阶段”，尚未注册 Host 服务、会话投影或 Client pill，也没有改动任何 DSH profile。旧版 `0.1.0-dev.1` 对应被审批的提交 `794f1b1`，仅作归档。
+AC-TASKBOOK-001 的实现工作区。当前版本是 **0.1.0-dev.3：P0 有限可行性留档；P1 两轮审批均未签收，dev.2 的 isWindow 非等价变异漏洞与过期文档已补修，等待独立环境复验；MATLAB 标定门仍未通过**。因此按任务书“未过门不进入下一阶段”，尚未注册 Host 服务、会话投影或 Client pill，也没有改动任何 DSH profile。旧版 `0.1.0-dev.1`（`794f1b1`）与 `0.1.0-dev.2`（`57b23e8`）只作归档。
 
 ## 现在能运行什么
 
@@ -21,7 +21,7 @@ MATLAB R2024a 仿真位于 [simulation/adaptive_compaction_sim.m](simulation/ada
 | 里程碑 | 状态 | 产物 / 证据 |
 |---|---|---|
 | P0 规格与探针 | 完成 | [ADR-0001](docs/adr/ADR-0001-backend-reuse.md)、[policy-spec v1](docs/policy-spec-v1.md)、[探针脚本](docs/probes/p0-probe.mjs)、[探针结果](docs/probes/p0-result.json) |
-| P1 纯策略核心 | 审批 Blocker 已整改，待独立复验；不得自行签收 | [源码](src/policy)、[测试](test/policy)、[整改记录](docs/reviews/2026-12-19-approval-remediation.md)、[覆盖率摘要](docs/probes/coverage-summary.json)。修复 R<T 守卫、BigInt floor/容量比较、settleTask 的 O 校验；全核 Stryker 97.30%（≥95% 门，19 个残余等价/冗余候选未杀，非 100%）|
+| P1 纯策略核心 | 两轮审批均未签收；dev.3 补修待独立复验 | [源码](src/policy)、[测试](test/policy)、[首轮整改](docs/reviews/2026-12-19-approval-remediation.md)、[第二轮响应](docs/reviews/2026-12-19-second-approval-response.md)、[覆盖率摘要](docs/probes/coverage-summary.json)。修复 `isWindow` 小数窗口状态污染，补强账本溢出测试；全核 Stryker 证据以最新 dev.3 报告为准 |
 | P1 MATLAB 标定 | **硬门失败** | [仿真报告](docs/SIMULATION_REPORT.md)：默认策略小任务场景成本只降 0.26%、活跃上下文只降 1.12%，摘要数反增 15.22%；锚点 108 点 + 滞回 96 点两轮标定均无一通过目标 1 |
 | P2 shadow 投影 / UI | 未开始 | P1 标定门未过；任务书禁止越门实现 |
 | P3 active 后端 | 未开始；未安装 | 需要 P2 证据及独立隔离环境；未触碰 desktop profile |

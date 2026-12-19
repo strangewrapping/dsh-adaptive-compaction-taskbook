@@ -74,6 +74,9 @@ test('approval blocker: settleTask rejects missing or invalid route.O without wr
   const base = recordDemand(beginTask(createInitialState(), 'pollution-probe'), 400_000, { modelCalls: 1 })
   const beforeStats = computeStats(base)
   for (const route of [
+    { W: 10.5, O: 12 },
+    { W: 0.5, O: 12 },
+    { W: Number.MAX_SAFE_INTEGER + 1, O: 12 },
     { W: DESKTOP_ROUTE.W },
     { W: DESKTOP_ROUTE.W, O: undefined },
     { W: DESKTOP_ROUTE.W, O: null },

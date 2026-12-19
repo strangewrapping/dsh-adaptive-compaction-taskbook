@@ -55,6 +55,12 @@ test('hardening: state error names and every public error message are stable con
     'settlement requires a valid current route window and output reservation', 'INVALID_DEMAND')
   exactError(() => beginTask({ ...createInitialState(), nextTaskId: Number.MAX_SAFE_INTEGER }), PolicyStateError, 'PolicyStateError',
     'nextTaskId exceeds Number.MAX_SAFE_INTEGER', 'INTEGER_OVERFLOW')
+  for (const key of ['uncachedInput', 'cacheRead', 'cacheWrite', 'output'] as const) {
+    const heavy = recordDemand(beginTask(createInitialState(), `heavy-${key}`), 0, { ledger: { [key]: Number.MAX_SAFE_INTEGER } })
+    exactError(() => recordDemand(heavy, 0, { ledger: { [key]: 1 } }), PolicyStateError, 'PolicyStateError',
+      `ledger.${key} exceeds Number.MAX_SAFE_INTEGER`, 'INTEGER_OVERFLOW')
+  }
+  assert.equal(computeStats(createInitialState()).ledgerMean, null)
 })
 
 test('hardening: ledger sums keep all four buckets separate and average by division', () => {
@@ -170,7 +176,11 @@ test('hardening: route key normalization and invalid-route evaluation leave stat
   assert.equal(from({ W: DESKTOP_ROUTE.W, O: DESKTOP_ROUTE.O }).basis, `${'anonymous'}|${DESKTOP_ROUTE.W}|${DESKTOP_ROUTE.O}|65536`)
   assert.equal(from({ key: 123, W: DESKTOP_ROUTE.W, O: DESKTOP_ROUTE.O }).basis, `${'anonymous'}|${DESKTOP_ROUTE.W}|${DESKTOP_ROUTE.O}|65536`)
   assert.equal(from({ key: 'named/route', W: DESKTOP_ROUTE.W, O: DESKTOP_ROUTE.O }).basis, `named/route|${DESKTOP_ROUTE.W}|${DESKTOP_ROUTE.O}|65536`)
-  for (const route of [{ W: 0, O: 12 }, { W: NaN, O: 12 }, { W: 'bad', O: 12 }, { W: DESKTOP_ROUTE.W, O: undefined }, null]) {
+  for (const route of [
+    { W: 0, O: 12 }, { W: -1, O: 12 }, { W: 10.5, O: 12 }, { W: 0.5, O: 12 },
+    { W: Number.MAX_SAFE_INTEGER + 1, O: 12 }, { W: NaN, O: 12 }, { W: 'bad', O: 12 },
+    { W: DESKTOP_ROUTE.W, O: undefined }, null,
+  ]) {
     const out = evaluatePolicy(initial, route as never)
     assert.equal(out.decision.status, 'unavailable')
     assert.equal(out.state.alphaTenths, initial.alphaTenths)

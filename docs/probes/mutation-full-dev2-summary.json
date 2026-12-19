@@ -1,0 +1,179 @@
+{
+  "tool": "StrykerJS 9.6.1",
+  "runner": "command: node scripts/run-tests.mjs test/policy",
+  "concurrency": 8,
+  "scope": [
+    "src/policy/core.ts",
+    "src/policy/mapping.ts",
+    "src/policy/route.ts",
+    "src/policy/spec.ts"
+  ],
+  "total": 705,
+  "killed": 661,
+  "timeout": 25,
+  "survived": 19,
+  "noCoverage": 0,
+  "errors": 0,
+  "score": 97.30496453900709,
+  "files": {
+    "src/policy/core.ts": {
+      "mutants": 386,
+      "killed": 347,
+      "timeout": 23,
+      "survived": 16
+    },
+    "src/policy/mapping.ts": {
+      "mutants": 78,
+      "killed": 78,
+      "timeout": 0,
+      "survived": 0
+    },
+    "src/policy/route.ts": {
+      "mutants": 103,
+      "killed": 100,
+      "timeout": 0,
+      "survived": 3
+    },
+    "src/policy/spec.ts": {
+      "mutants": 138,
+      "killed": 136,
+      "timeout": 2,
+      "survived": 0
+    }
+  },
+  "survivors": [
+    {
+      "file": "src/policy/core.ts",
+      "line": 183,
+      "column": 94,
+      "mutator": "StringLiteral",
+      "replacement": "\"\""
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 184,
+      "column": 98,
+      "mutator": "StringLiteral",
+      "replacement": "\"\""
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 185,
+      "column": 82,
+      "mutator": "StringLiteral",
+      "replacement": "\"\""
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 209,
+      "column": 17,
+      "mutator": "ConditionalExpression",
+      "replacement": "false"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 219,
+      "column": 10,
+      "mutator": "ConditionalExpression",
+      "replacement": "true"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 219,
+      "column": 10,
+      "mutator": "LogicalOperator",
+      "replacement": "typeof value === 'number' || Number.isSafeInteger(value)"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 219,
+      "column": 10,
+      "mutator": "ConditionalExpression",
+      "replacement": "true"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 231,
+      "column": 23,
+      "mutator": "ConditionalExpression",
+      "replacement": "false"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 232,
+      "column": 22,
+      "mutator": "OptionalChaining",
+      "replacement": "route.key"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 264,
+      "column": 22,
+      "mutator": "EqualityOperator",
+      "replacement": "g > priorDemand"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 347,
+      "column": 7,
+      "mutator": "ConditionalExpression",
+      "replacement": "false"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 348,
+      "column": 9,
+      "mutator": "ConditionalExpression",
+      "replacement": "true"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 348,
+      "column": 9,
+      "mutator": "EqualityOperator",
+      "replacement": "g * historical.den >= historical.num"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 349,
+      "column": 14,
+      "mutator": "ConditionalExpression",
+      "replacement": "true"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 349,
+      "column": 14,
+      "mutator": "EqualityOperator",
+      "replacement": "g >= 0"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 463,
+      "column": 7,
+      "mutator": "EqualityOperator",
+      "replacement": "target <= current"
+    },
+    {
+      "file": "src/policy/route.ts",
+      "line": 73,
+      "column": 7,
+      "mutator": "ConditionalExpression",
+      "replacement": "false"
+    },
+    {
+      "file": "src/policy/route.ts",
+      "line": 74,
+      "column": 56,
+      "mutator": "ConditionalExpression",
+      "replacement": "true"
+    },
+    {
+      "file": "src/policy/route.ts",
+      "line": 76,
+      "column": 7,
+      "mutator": "ConditionalExpression",
+      "replacement": "false"
+    }
+  ]
+}

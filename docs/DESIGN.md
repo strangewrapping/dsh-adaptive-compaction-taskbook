@@ -1,6 +1,6 @@
 # DESIGN：当前实现与目标架构的边界
 
-任务书的最终目标不变；本文只记录当前 0.1.0-dev.2 已落地什么、哪些还是设计。完整验收状态见 [ACCEPTANCE.md](ACCEPTANCE.md)。
+任务书的最终目标不变；本文只记录当前 0.1.0-dev.3 已落地什么、哪些还是设计。完整验收状态见 [ACCEPTANCE.md](ACCEPTANCE.md)。
 
 ## 已实现：`policy-core`
 

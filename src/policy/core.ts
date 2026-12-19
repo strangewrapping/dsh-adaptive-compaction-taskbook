@@ -216,7 +216,8 @@ export function computeStats(state: PolicyState): PolicyStats {
 }
 
 function isWindow(value: unknown): value is number {
-  return typeof value === 'number' && Number.isSafeInteger(value) && value > 0
+  // Number.isSafeInteger is already false for every non-number runtime value.
+  return Number.isSafeInteger(value) && (value as number) > 0
 }
 
 interface ParsedRoute {
