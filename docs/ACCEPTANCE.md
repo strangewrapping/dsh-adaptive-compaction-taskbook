@@ -1,6 +1,6 @@
 # 验收证据索引（开发中，不是发布通过报告）
 
-基线：[任务书 v0.2](../dsh-adaptive-compaction-taskbook-v0.2.md) 已于 2026-12-19 获批准并**向前生效**；DSH `0.3.0-rc.2`，MATLAB R2024a。历史 [v0.1](../dsh-adaptive-compaction-taskbook.md) 与全部旧结果保留原判据。当前开发包仍为 `0.1.0-dev.3`。**状态：v0.2 分层需求口径已生效；阶段 A 锁文件 [V02-A-LOCK-001](v0.2/stage-a-lock.md) 生效；作者侧阶段 C 探索完成，576个锁定网格指纹0个在 Sdev 全护栏通过，Sval未运行、无确认候选，按定义域穷尽停在C；独立审批已核对记录与图并同意停在C，但未重跑 MATLAB、未重算47项哈希、未关闭阶段B，见[探索记录](v0.2/stage-c-exploration.md)、[独立审批归档](reviews/2026-12-19-independent-stage-c-review.md)。需求方尚待决定 A 新版本新锁或 B 归档暂停。P1-Code 待独立复验；P1-Perf 是历史基线；P1 整体未签收；P2/P3 未获授权；P7 禁止默认、shadow、active；profile 未修改。** 变异门已是审计后工具检出率 `(K+T_m)/664 ≥95%`，当前只有原始 `630 Killed + 31 Timeout + 3 Survived`，复跑取证后分数待定；外部可信时间凭证未取得。MATLAB R2024a 历史执行正常完成，未达 v0.1 目标不是执行失败。旧版 `0.1.0-dev.1` / `794f1b1`、`0.1.0-dev.2` / `57b23e8` 只归档。
+基线：[任务书 v0.2](../dsh-adaptive-compaction-taskbook-v0.2.md) 已于 2026-12-19 获批准并**向前生效**；DSH `0.3.0-rc.2`，MATLAB R2024a。历史 [v0.1](../dsh-adaptive-compaction-taskbook.md) 与全部旧结果保留原判据。当前开发包仍为 `0.1.0-dev.3`。**状态：v0.2 分层需求口径已生效；阶段 A 锁 [V02-A-LOCK-001](v0.2/stage-a-lock.md) 生效；阶段 C 作者侧完成，576个指纹 Sdev 全护栏通过0，未运行 Sval/确认/D；独立审批重算47项实体哈希全部匹配并同意停C，未重跑 MATLAB、未关闭阶段B，见[探索记录](v0.2/stage-c-exploration.md)、[审批归档](reviews/2026-12-19-independent-stage-c-review.md)、[再核对决议](reviews/2026-12-19-stage-c-regate-and-option-a-resolution.md)。需求方选 A：仅限一次窄范围新机制，同时启动独立阶段B；尚未批准立即搜索。作者已提交[PTPP提案](v0.2/mechanism-proposal-002.md)与[V02-A-LOCK-002草案](v0.2/stage-a-lock-002-draft.md)，均未签、未写C2代码、未跑新MATLAB。P1-Code 待独立复验；P1-Perf 是历史基线；P1 整体未签收；P2/P3 未获授权；F3-057/F1-209/P7 禁止默认、shadow、active；profile 未修改。** 现行变异门为审计后工具检出率 `(K+T_m)/664 ≥95%`（旧95%覆盖率不能推成 assertion-killed 门），原始630 Killed/31 Timeout/3 Survived，审计分待复跑；外部可信时间凭证未取得。MATLAB R2024a 历史执行正常完成。旧版 `0.1.0-dev.1` / `794f1b1`、`0.1.0-dev.2` / `57b23e8` 只归档。
 
 ## 1. 里程碑门
 
@@ -13,10 +13,11 @@
 | 阶段 A 冻结口径 | **已签批锁定 `V02-A-LOCK-001`** | [锁文件](v0.2/stage-a-lock.md)记录 A-01～A-08 及全部建议值获批，[草案原文](v0.2/stage-a-protocol-draft.md)作为已锁底稿不再改写；C 只能在锁内运行 |
 | P1 纯策略 TDD | 实现与测试完成，签收待独立复验 | `test/policy` **47 个测试全过**；命令 `npm test`。第二轮审批指出其环境无法执行到断言阶段，因此该数字仅为作者环境记录，不冒充独立复验结论。dev.3 新增小数 W 对 evaluate/settle 的无副作用断言与账本溢出断言；另提供干净工作区复现脚本及原始日志 |
 | P1 覆盖率 ≥95% | 作者环境与干净目录通过，待独立复验 | `npm run coverage`：statements/lines/functions/branches 全部 **100%**（754/754 lines/statements、36/36 functions、270/270 branches）；`docs/probes/coverage-summary.json` 为归档摘要，`cleanroom-391deb059e4e-*` 为从提交导出到工作区外干净目录的复现原始日志 |
-| P1-Code 变异测试 | **口径已签：审计后工具检出率 ≥95%；结果待独立复跑，未签收** | v0.2 定义 `N=664`，`K` 为最终 Killed，`T_m` 为隔离确认由变异导致的不终止，`T_i` 未决不获检出信用，审计分 `(K+T_m)/N`；`K/N` 单列。历史原始：630 Killed、31 Timeout、3 Survived；原始 detected 661/664=99.55%，严格 Killed/N=630/664=94.88%。按新门至少631检出。独立复验者须隔离复跑31 timeout并逐项审查 survivor；现有3项作者等价解释尚未获签认。仍须由 A-05 锁定并实际完成取证，不能预报审计通过。证据 `docs/probes/mutation-full-summary.json`、`mutation-dev3-timeouts.json`、`stryker-full-dev3.log` |
+| P1-Code 变异测试 | **口径已签：审计后工具检出率 ≥95%；结果待独立复跑，未签收** | v0.2 定义 `N=664`，`K` 为最终 Killed，`T_m` 为隔离确认由变异导致的不终止，`T_i` 未决不获检出信用，审计分 `(K+T_m)/N`；`K/N` 单列。历史原始：630 Killed、31 Timeout、3 Survived；原始 detected 661/664=99.55%，严格 Killed/N=630/664=94.88%。按新门至少631检出。独立复验者须按已锁 A-05 隔离复跑31 timeout并逐项审查 survivor；现有3项作者等价解释尚未获签认，不能预报审计通过。证据 `docs/probes/mutation-full-summary.json`、`mutation-dev3-timeouts.json`、`stryker-full-dev3.log` |
 | P1-Perf / v1 MATLAB 历史标定 | **按 v0.1 原硬门失败：执行正常，模型结果未达标；v0.2 不改写历史** | `docs/SIMULATION_REPORT.md`、`simulation/output/results.json`：R2024a 正常 exit 0 并产出结果。默认策略小任务成本只降0.26%、活跃只降1.12%、摘要增15.22%；两轮204候选无一同时达标。P7为探索性、整体未过旧门，禁止默认/shadow/active。v0.2 下这些数据仍是历史失败基线；新候选按已签分层护栏评审，尚待A锁定后探索 |
 | P1 整体 / P2-Entry | **未签收、未表决** | P1-Code 等独立B，P1-Perf 单独审阅；P2-Entry 另行决定，须有冻结候选规格、适用护栏结论和隔离验证方案 |
-| 阶段 C 探索研究 | **独立审批同意停在C；需求方后续A/B待决** | [阶段 C 探索记录](v0.2/stage-c-exploration.md)、[独立审批归档](reviews/2026-12-19-independent-stage-c-review.md)；576指纹、P01通过108、追加P02–P08全通过0；Sval 0、无确认候选；81个X仅作者报告；独立审批仅核对文档/图/清单条数，未重跑/未重算哈希/未做B；不进入D/default |
+| 阶段 C 探索研究 | **停C已获同意；哈希完整性已独立重算47/47匹配** | [阶段 C 探索记录](v0.2/stage-c-exploration.md)、[再核对决议](reviews/2026-12-19-stage-c-regate-and-option-a-resolution.md)；576指纹、P01通过108、追加P02–P08全通过0；Sval0、无确认；81X仅报告；哈希匹配只证完整性，不证计算正确/不替代MATLAB重跑或B |
+| 后续 A / 新锁 | **仅提案；待需求方批准具体锁** | [PTPP](v0.2/mechanism-proposal-002.md)、[V02-A-LOCK-002草案](v0.2/stage-a-lock-002-draft.md)：单一实时高压触发保护性临时升档、冻结D1、qOn十值、不改R、不调旧guard、先事件归因、预算10指纹；Sdev全护栏0立即B；现未授权写C2代码或运行MATLAB |
 | P2 shadow | 未获授权、未开始 | v0.2 明确不授权；无投影、无日志写入、无 client pill |
 | P3 active | 未获授权、未开始 | 无 active 引擎文件，无安装或 profile 修改 |
 | P4 发布 | 不满足 | 仅源码/策略库开发包，不是可安装插件发行版 |
@@ -73,7 +74,7 @@
 
 ## 6. 当前不能签收的原因
 
-- MATLAB 历史模型结果未达 v0.1 目标门，不能用代码修复或变异分数抵销；R2024a 执行本身正常。v0.2 新候选的护栏判定尚未开始，旧 P7 仍不通过。
+- MATLAB 历史模型结果未达 v0.1 目标门，不能用代码修复或变异分数抵销；R2024a 执行本身正常。v0.2 阶段 C 已完成的576指纹探索0个全护栏通过，F3-057/F1-209/P7仍不具候选资格；PTPP新锁尚未批准，未启动C2。
 - P1 纯策略两轮独立审批均未签收：首轮 Blocker 修复后第二轮发现 `isWindow` 的 `&&→||` survivor 会让正小数 W 通过核心解析并可能改变策略状态；dev.3 已改为 `Number.isSafeInteger(value) && value>0` 并新增状态无副作用回归，等待独立复验。
 - 覆盖率与 Stryker 是作者环境重跑证据，独立审批需要在其可运行环境复验；见 [第二轮审批响应](reviews/2026-12-19-second-approval-response.md)。
 - 变异计分口径已由 v0.2 签为审计后工具检出率 ≥95%，但31个 timeout 尚未逐项复跑、survivor 等价说明尚未获独立认可、独立环境 B 未完成；当前不能声称 P1-Code 通过。
