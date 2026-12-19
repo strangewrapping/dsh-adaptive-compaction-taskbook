@@ -66,15 +66,20 @@ for gi = 1:numel(candidateGrid)
   row = struct('candidate', gi, 'xLo', p.xLo, 'xHi', p.xHi, ...
     'warmup', p.warmupTasks, 'theta', p.theta, 'windowFloorRatio', p.windowFloorRatio, ...
     'deltaUpTenths', p.deltaUpTenths, 'maxAlphaDownTenths', p.maxAlphaDownTenths, ...
-    'maxRhoDownTenths', p.maxRhoDownTenths, ...
+    'maxRhoDownTenths', p.maxRhoDownTenths, 'rhoStartU', NaN, 'rhoGainTenths', NaN, ...
     'smallCostRatio', small.adaptiveCost / small.officialCost, ...
     'smallActiveRatio', small.adaptiveActive / small.officialActive, ...
     'smallSummaryRatio', small.adaptiveSummaries / small.officialSummaries, ...
     'highCostRatio', high.adaptiveCost / high.officialCost, ...
     'highActiveRatio', high.adaptiveActive / high.officialActive, ...
     'highSummaryRatio', high.adaptiveSummaries / high.officialSummaries);
+  if isfield(p, 'rhoStartU'), row.rhoStartU = p.rhoStartU; row.rhoGainTenths = p.rhoGainTenths; end
   row.smallTargetPass = row.smallCostRatio <= 0.92 && row.smallActiveRatio <= 0.90 && row.smallSummaryRatio <= 1.10;
   row.highCostPass = row.highCostRatio <= 1.05;
+  row.highRetentionMean = high.adaptiveRetention;
+  row.highInterruptedRatio = high.adaptiveInterrupted;
+  row.highRetentionAndInterruptedPass = row.highRetentionMean >= 126812 && row.highRetentionMean <= 158515 && ...
+    row.highInterruptedRatio <= high.officialInterrupted + 1e-12;
   calRows{end+1, 1} = row; %#ok<AGROW>
 end
 calTbl = struct2table([calRows{:}]);
@@ -177,6 +182,181 @@ end
 fprintf('\n===== SENSITIVITY DIRECTION AUDIT =====\n');
 disp(sensAudit);
 
+% ---------- Change-request probe: validate promising decoupled-rho candidates ----------
+% These are NOT applied to TypeScript or to the default adaptive config above.
+% They test one reviewable proposal: keep alpha's monotone curve, shape rho's
+% lower-response region independently with rhoStartU/rhoGainTenths.
+proposalDefs = { ...
+  struct('label', 'P1_x36_s70_g70', 'xHi', 0.36, 'rhoStartU', 0.70, 'rhoGainTenths', 70), ...
+  struct('label', 'P2_x36_s78_g70', 'xHi', 0.36, 'rhoStartU', 0.78, 'rhoGainTenths', 70), ...
+  struct('label', 'P3_x36_s78_g80', 'xHi', 0.36, 'rhoStartU', 0.78, 'rhoGainTenths', 80), ...
+  struct('label', 'P4_x36_s70_g80', 'xHi', 0.36, 'rhoStartU', 0.70, 'rhoGainTenths', 80), ...
+  struct('label', 'P5_x34_s78_g80', 'xHi', 0.34, 'rhoStartU', 0.78, 'rhoGainTenths', 80), ...
+  struct('label', 'P6_x34_s78_g70', 'xHi', 0.34, 'rhoStartU', 0.78, 'rhoGainTenths', 70), ...
+  struct('label', 'P7_x35_s78_g70', 'xHi', 0.35, 'rhoStartU', 0.78, 'rhoGainTenths', 70), ...
+  struct('label', 'P8_x35_s78_g75', 'xHi', 0.35, 'rhoStartU', 0.78, 'rhoGainTenths', 75), ...
+  struct('label', 'P9_x35_s76_g80', 'xHi', 0.35, 'rhoStartU', 0.76, 'rhoGainTenths', 80), ...
+  struct('label', 'P10_x345_s78_g75', 'xHi', 0.345, 'rhoStartU', 0.78, 'rhoGainTenths', 75)};
+proposalRows = {}; proposalSensRows = {};
+for pi = 1:numel(proposalDefs)
+  def = proposalDefs{pi};
+  pProp = adaptiveParams;
+  pProp.xHi = def.xHi; pProp.rhoStartU = def.rhoStartU; pProp.rhoGainTenths = def.rhoGainTenths;
+  adCfg = configs(4); adCfg.params = pProp; adCfg.model = model;
+  offCfg = configs(1); offCfg.params = adaptiveParams; offCfg.model = model;
+  for si = 1:numel(scenarios)
+    scenario = scenarios{si};
+    offRows = []; adRows = [];
+    for seed = mainSeeds
+      tasks = makeTasks(scenario, 140, seed, 0.0, model);
+      ro = simulateOne(tasks, offCfg, model); ra = simulateOne(tasks, adCfg, model);
+      offRows = [offRows; ro]; adRows = [adRows; ra]; %#ok<AGROW>
+    end
+    proposalRows{end+1,1} = struct('label', def.label, 'scenario', scenario, ...
+      'xHi', def.xHi, 'rhoStartU', def.rhoStartU, 'rhoGainTenths', def.rhoGainTenths, ...
+      'costRatio', mean([adRows.totalCost]) / mean([offRows.totalCost]), ...
+      'activeRatio', mean([adRows.avgActiveTokens]) / mean([offRows.avgActiveTokens]), ...
+      'summaryRatio', mean([adRows.summaries]) / mean([offRows.summaries]), ...
+      'highThreshold', mean([adRows.meanHighModeThresholdRatio]), ...
+      'highRetention', mean([adRows.meanHighModeRetention]), ...
+      'interruptedAdaptive', mean([adRows.interruptedTaskRatio]), ...
+      'interruptedOfficial', mean([offRows.interruptedTaskRatio]), ...
+      'minCostRatioSeed', min([adRows.totalCost] ./ [offRows.totalCost]), ...
+      'maxCostRatioSeed', max([adRows.totalCost] ./ [offRows.totalCost])); %#ok<AGROW>
+    % Robustness perturbation for this candidate.
+    base = struct('carryWeight', 1.0, 'summaryWeight', 1.0, 'shock', 0.0, 'order', 'forward');
+    variants = {'base', base, 'carry_-20', setfieldLocal(base,'carryWeight',0.8), ...
+      'carry_+20', setfieldLocal(base,'carryWeight',1.2), ...
+      'summary_-20', setfieldLocal(base,'summaryWeight',0.8), ...
+      'summary_+20', setfieldLocal(base,'summaryWeight',1.2), ...
+      'demand_-25', setfieldLocal(base,'shock',-0.25), ...
+      'demand_+25', setfieldLocal(base,'shock',0.25), ...
+      'reverse_order', setfieldLocal(base,'order','reverse')};
+    for vi = 1:2:numel(variants)
+      label = variants{vi}; v = variants{vi+1};
+      shifted = applyVariant(makeTasks(scenario, 140, mainSeeds(1), 0.0, model), v.shock, v.order);
+      m = model; m.carryWeight = v.carryWeight; m.summaryWeight = v.summaryWeight;
+      oCfg = configs(1); oCfg.params = adaptiveParams; oCfg.model = m;
+      aCfg = configs(4); aCfg.params = pProp; aCfg.model = m;
+      ro = simulateOne(shifted, oCfg, m); ra = simulateOne(shifted, aCfg, m);
+      proposalSensRows{end+1,1} = struct('label', def.label, 'scenario', scenario, ...
+        'variant', label, 'costRatio', ra.totalCost / ro.totalCost, ...
+        'activeRatio', ra.avgActiveTokens / ro.avgActiveTokens, ...
+        'summaryRatio', ra.summaries / ro.summaries, ...
+        'interruptedAdaptive', ra.interruptedTaskRatio, ...
+        'interruptedOfficial', ro.interruptedTaskRatio); %#ok<AGROW>
+    end
+  end
+end
+proposalTbl = struct2table([proposalRows{:}]);
+writetable(proposalTbl, fullfile(outDir, 'proposal_results.csv'));
+proposalSensTbl = struct2table([proposalSensRows{:}]);
+writetable(proposalSensTbl, fullfile(outDir, 'proposal_sensitivity.csv'));
+fprintf('\n===== CHANGE-REQUEST PROBE (NOT APPLIED) =====\n');
+disp(proposalTbl);
+proposalAudit = struct();
+for pi = 1:numel(proposalDefs)
+  label = proposalDefs{pi}.label;
+  sm = proposalTbl(strcmp(proposalTbl.label,label) & strcmp(proposalTbl.scenario,'small_mixed'),:);
+  hi = proposalTbl(strcmp(proposalTbl.label,label) & strcmp(proposalTbl.scenario,'high_demand'),:);
+  ss = proposalSensTbl(strcmp(proposalSensTbl.label,label) & strcmp(proposalSensTbl.scenario,'small_mixed'),:);
+  hs = proposalSensTbl(strcmp(proposalSensTbl.label,label) & strcmp(proposalSensTbl.scenario,'high_demand'),:);
+  a = struct();
+  a.mainSmallPass = sm.costRatio <= 0.92 && sm.activeRatio <= 0.90 && sm.summaryRatio <= 1.10 + 1e-12;
+  a.mainHighPass = hi.highThreshold >= 0.693359375 - 1e-12 && hi.highRetention >= 126812 && ...
+    hi.highRetention <= 158515 && hi.interruptedAdaptive <= hi.interruptedOfficial + 1e-12 && hi.costRatio <= 1.05;
+  a.smallSensitivityAllDirections = all(ss.costRatio < 1 & ss.activeRatio < 1 & ss.summaryRatio <= 1.10 + 1e-12 & ...
+    ss.costRatio <= 0.92 & ss.activeRatio <= 0.90);
+  a.highSensitivityCostWithin5pct = all(hs.costRatio <= 1.05 + 1e-12);
+  a.smallCostRatio = sm.costRatio; a.smallActiveRatio = sm.activeRatio; a.smallSummaryRatio = sm.summaryRatio;
+  a.highCostRatio = hi.costRatio; a.highRetention = hi.highRetention; a.highInterrupted = hi.interruptedAdaptive;
+  proposalAudit.(label) = a;
+end
+disp(proposalAudit);
+
+% ---------- Confirmatory run: pre-registered primary proposal P7 on fresh seeds ----------
+% Seeds below were not used for any parameter selection. P7 was selected from
+% the held-out validation table above before this block was executed.
+confirmSeeds = [424243 525259 626263];
+confirmDef = struct('label', 'P7_x35_s78_g70', 'xHi', 0.35, 'rhoStartU', 0.78, 'rhoGainTenths', 70);
+confirmParams = adaptiveParams;
+confirmParams.xHi = confirmDef.xHi; confirmParams.rhoStartU = confirmDef.rhoStartU;
+confirmParams.rhoGainTenths = confirmDef.rhoGainTenths;
+confirmRows = {}; confirmSensRows = {};
+for si = 1:numel(scenarios)
+  scenario = scenarios{si}; offRows = []; adRows = [];
+  for seed = confirmSeeds
+    tasks = makeTasks(scenario, 140, seed, 0.0, model);
+    oCfg = configs(1); oCfg.params = adaptiveParams; oCfg.model = model;
+    aCfg = configs(4); aCfg.params = confirmParams; aCfg.model = model;
+    ro = simulateOne(tasks, oCfg, model); ra = simulateOne(tasks, aCfg, model);
+    offRows = [offRows; ro]; adRows = [adRows; ra]; %#ok<AGROW>
+  end
+  confirmRows{end+1,1} = struct('label', confirmDef.label, 'scenario', scenario, 'seeds', num2str(confirmSeeds), ...
+    'costRatio', mean([adRows.totalCost]) / mean([offRows.totalCost]), ...
+    'activeRatio', mean([adRows.avgActiveTokens]) / mean([offRows.avgActiveTokens]), ...
+    'summaryRatio', mean([adRows.summaries]) / mean([offRows.summaries]), ...
+    'highThreshold', mean([adRows.meanHighModeThresholdRatio]), ...
+    'highRetention', mean([adRows.meanHighModeRetention]), ...
+    'interruptedAdaptive', mean([adRows.interruptedTaskRatio]), ...
+    'interruptedOfficial', mean([offRows.interruptedTaskRatio]), ...
+    'minSeedCostRatio', min([adRows.totalCost] ./ [offRows.totalCost]), ...
+    'maxSeedCostRatio', max([adRows.totalCost] ./ [offRows.totalCost])); %#ok<AGROW>
+  base = struct('carryWeight', 1.0, 'summaryWeight', 1.0, 'shock', 0.0, 'order', 'forward');
+  variants = {'base', base, 'carry_-20', setfieldLocal(base,'carryWeight',0.8), ...
+    'carry_+20', setfieldLocal(base,'carryWeight',1.2), ...
+    'summary_-20', setfieldLocal(base,'summaryWeight',0.8), ...
+    'summary_+20', setfieldLocal(base,'summaryWeight',1.2), ...
+    'demand_-25', setfieldLocal(base,'shock',-0.25), ...
+    'demand_+25', setfieldLocal(base,'shock',0.25), ...
+    'reverse_order', setfieldLocal(base,'order','reverse')};
+  for seed = confirmSeeds
+    raw = makeTasks(scenario, 140, seed, 0.0, model);
+    for vi = 1:2:numel(variants)
+      label = variants{vi}; v = variants{vi+1};
+      shifted = applyVariant(raw, v.shock, v.order);
+      m = model; m.carryWeight = v.carryWeight; m.summaryWeight = v.summaryWeight;
+      oCfg = configs(1); oCfg.params = adaptiveParams; oCfg.model = m;
+      aCfg = configs(4); aCfg.params = confirmParams; aCfg.model = m;
+      ro = simulateOne(shifted, oCfg, m); ra = simulateOne(shifted, aCfg, m);
+      confirmSensRows{end+1,1} = struct('label', confirmDef.label, 'scenario', scenario, ...
+        'seed', seed, 'variant', label, 'costRatio', ra.totalCost / ro.totalCost, ...
+        'activeRatio', ra.avgActiveTokens / ro.avgActiveTokens, ...
+        'summaryRatio', ra.summaries / ro.summaries, ...
+        'interruptedAdaptive', ra.interruptedTaskRatio, ...
+        'interruptedOfficial', ro.interruptedTaskRatio); %#ok<AGROW>
+    end
+  end
+end
+confirmTbl = struct2table([confirmRows{:}]);
+writetable(confirmTbl, fullfile(outDir, 'confirm_results.csv'));
+confirmSensTbl = struct2table([confirmSensRows{:}]);
+writetable(confirmSensTbl, fullfile(outDir, 'confirm_sensitivity.csv'));
+fprintf('\n===== CONFIRMATORY SEEDS (P7 PRE-REGISTERED) =====\n');
+disp(confirmTbl);
+cs = confirmTbl(strcmp(confirmTbl.scenario,'small_mixed'),:);
+ch = confirmTbl(strcmp(confirmTbl.scenario,'high_demand'),:);
+ss = confirmSensTbl(strcmp(confirmSensTbl.scenario,'small_mixed'),:);
+hs = confirmSensTbl(strcmp(confirmSensTbl.scenario,'high_demand'),:);
+confirmAudit = struct();
+confirmAudit.smallCostPass = cs.costRatio <= 0.92;
+confirmAudit.smallActivePass = cs.activeRatio <= 0.90;
+confirmAudit.smallSummaryPass = cs.summaryRatio <= 1.10 + 1e-12;
+confirmAudit.highThresholdPass = ch.highThreshold >= 0.693359375 - 1e-12;
+confirmAudit.highRetentionPass = ch.highRetention >= 126812 && ch.highRetention <= 158515;
+confirmAudit.highInterruptedNonWorse = ch.interruptedAdaptive <= ch.interruptedOfficial + 1e-12;
+confirmAudit.highCostPass = ch.costRatio <= 1.05 + 1e-12;
+confirmAudit.smallCostDirectionAllVariants = all(ss.costRatio < 1);
+confirmAudit.smallActiveDirectionAllVariants = all(ss.activeRatio < 1);
+confirmAudit.smallSummaryGuardAllVariants = all(ss.summaryRatio <= 1.10 + 1e-12);
+confirmAudit.highCostAllVariantsWithin5pct = all(hs.costRatio <= 1.05 + 1e-12);
+confirmAudit.highInterruptedAllVariantsNonWorse = all(hs.interruptedAdaptive <= hs.interruptedOfficial + 1e-12);
+confirmAudit.smallSummaryWorstVariant = max(ss.summaryRatio);
+confirmAudit.smallCostWorstVariant = max(ss.costRatio);
+confirmAudit.smallActiveWorstVariant = max(ss.activeRatio);
+confirmAudit.highCostWorstVariant = max(hs.costRatio);
+disp(confirmAudit);
+
 % ---------- Figures ----------
 plotCostAndContext(mainTbl, scenarios, outDir);
 plotSensitivity(sensTbl, outDir);
@@ -194,6 +374,10 @@ report.developmentSeeds = devSeeds;
 report.main = [mainRows{:}];
 report.checks = checks;
 report.sensitivityAudit = sensAudit;
+report.proposalResults = [proposalRows{:}];
+report.proposalAudit = proposalAudit;
+report.confirmatory = [confirmRows{:}];
+report.confirmatoryAudit = confirmAudit;
 report.calibrationRows = height(calTbl);
 report.limitations = {'synthetic scalar token model; no LLM quality claim', ...
   'summary costs are token-equivalent model units, not provider invoices', ...
@@ -207,18 +391,19 @@ fprintf('\nWROTE %s\n', outDir);
 function grid = buildCandidateGrid()
   i = 0;
   grid = struct('xLo', {}, 'xHi', {}, 'warmupTasks', {}, 'theta', {}, 'windowFloorRatio', {}, ...
-    'deltaUpTenths', {}, 'maxAlphaDownTenths', {}, 'maxRhoDownTenths', {});
-  % Round 2: keep anchors fixed at the policy defaults and sweep only the
-  % explicitly calibratable hysteresis rates (rise deadband and cooling caps).
-  for deltaUp = [5 10 15 20 25 30 40 50]
-    for alphaDown = [10 20 40]
-      for rhoDown = [5 10 20 40]
+    'deltaUpTenths', {}, 'maxAlphaDownTenths', {}, 'maxRhoDownTenths', {}, 'rhoStartU', {}, 'rhoGainTenths', {});
+  % Round 3 (EXPERIMENT ONLY, not policy-spec v1): retain the existing alpha
+  % curve but let rho stay near its lower band until u passes rhoStartU, then
+  % rise smoothly to the configured upper asymptote. This is a change-request
+  % probe, never written into the TypeScript defaults by this script.
+  for xHi = [0.34 0.36 0.38 0.40 0.42 0.44 0.46 0.48]
+    for rhoStartU = [0.60 0.70 0.78]
+      for rhoGainTenths = [60 70 80 90]
         i = i + 1;
-        grid(i).xLo = 0.05; grid(i).xHi = 0.30; grid(i).warmupTasks = 4;
+        grid(i).xLo = 0.05; grid(i).xHi = xHi; grid(i).warmupTasks = 4;
         grid(i).theta = 0.50; grid(i).windowFloorRatio = 0.03;
-        grid(i).deltaUpTenths = deltaUp;
-        grid(i).maxAlphaDownTenths = alphaDown;
-        grid(i).maxRhoDownTenths = rhoDown;
+        grid(i).deltaUpTenths = 5; grid(i).maxAlphaDownTenths = 20; grid(i).maxRhoDownTenths = 10;
+        grid(i).rhoStartU = rhoStartU; grid(i).rhoGainTenths = rhoGainTenths;
       end
     end
   end
@@ -231,13 +416,15 @@ function out = evaluateConfigOnSeeds(scenario, seeds, params, model, configs, de
     tasks = makeTasks(scenario, 140, seed, 0.0, model);
     offCfg = configs(1); offCfg.params = defaultParams; offCfg.model = model;
     ro = simulateOne(tasks, offCfg, model); ra = simulateOne(tasks, adCfg, model);
-    offVals = [offVals; ro.totalCost ro.avgActiveTokens ro.summaries]; %#ok<AGROW>
-    adVals(end+1,:) = [ra.totalCost ra.avgActiveTokens ra.summaries]; %#ok<AGROW>
+    offVals = [offVals; ro.totalCost ro.avgActiveTokens ro.summaries ro.interruptedTaskRatio]; %#ok<AGROW>
+    adVals(end+1,:) = [ra.totalCost ra.avgActiveTokens ra.summaries ra.meanHighModeRetention ra.interruptedTaskRatio]; %#ok<AGROW>
   end
   out = struct('officialCost', mean(offVals(:,1)), 'officialActive', mean(offVals(:,2)), ...
     'officialSummaries', mean(offVals(:,3)), ...
+    'officialInterrupted', mean(offVals(:,4)), ...
     'adaptiveCost', mean(adVals(:,1)), 'adaptiveActive', mean(adVals(:,2)), ...
-    'adaptiveSummaries', mean(adVals(:,3)));
+    'adaptiveSummaries', mean(adVals(:,3)), 'adaptiveRetention', mean(adVals(:,4)), ...
+    'adaptiveInterrupted', mean(adVals(:,5)));
 end
 
 function merged = mergeParams(defaults, overrides)
@@ -296,8 +483,12 @@ end
 
 function r = simulateOne(tasks, cfg, model)
   W = model.W; O = model.O; H = model.H;
+  rhoHighFloor = 190;
   if cfg.adaptive
     st = initState();
+    if isfield(cfg.params, 'rhoGainTenths')
+      rhoHighFloor = 100 + 0.9 * cfg.params.rhoGainTenths;
+    end
     % Initial decision at the cold prior is needed only for reporting.
   end
   nodes = [];
@@ -328,7 +519,7 @@ function r = simulateOne(tasks, cfg, model)
       retentionSum = retentionSum + R; decisionPoints = decisionPoints + 1;
       % High tier = nominal alpha has reached the real capacity cap, so the
       % effective threshold equals W-O-H (not merely the rounded 69.3% label).
-      if cfg.adaptive && T == W - O - H && st.rhoTenths >= 190
+      if cfg.adaptive && T == W - O - H && st.rhoTenths >= rhoHighFloor
         highT = highT + T / W; highR = highR + R; highPoints = highPoints + 1;
       end
       retentions(end+1,1) = R; thresholds(end+1,1) = T / W; %#ok<AGROW>
@@ -422,7 +613,13 @@ function [alpha, rho] = quantizedTarget(D, W, p)
   s = min(1, max(0, (x - p.xLo) / (p.xHi - p.xLo)));
   u = s * s * (3 - 2 * s);
   alpha = 400 + round(300 * u);
-  rho = 100 + round(100 * u);
+  if isfield(p, 'rhoStartU')
+    % Change-request probe: asymmetric retention curve, monotone in demand.
+    z = min(1, max(0, (u - p.rhoStartU) / (1 - p.rhoStartU)));
+    rho = 100 + round(p.rhoGainTenths * (z * z * (3 - 2 * z)));
+  else
+    rho = 100 + round(100 * u);
+  end
 end
 
 function [histA, histR, priorDemand, coldStart] = historyTarget(st, W, p)
@@ -550,15 +747,15 @@ end
 function plotCalibration(tbl, outDir)
   f = figure('Visible','off','Color','w','Position',[100 100 1180 470]);
   subplot(1,2,1);
-  scatter(tbl.smallActiveRatio, tbl.smallCostRatio, 46, tbl.deltaUpTenths, 'filled'); hold on; grid on;
+  scatter(tbl.smallActiveRatio, tbl.smallCostRatio, 46, tbl.rhoGainTenths, 'filled'); hold on; grid on;
   plot(xlim, [0.92 0.92], 'k--'); plot([0.90 0.90], ylim, 'k--');
   xlabel('small-mixed avg active / official'); ylabel('small-mixed total cost / official');
-  title('Hysteresis grid: small-mixed'); cb = colorbar; cb.Label.String = 'deltaUp (tenths pp)'; axis tight;
+  title('Decoupled-rho probe: small-mixed'); cb = colorbar; cb.Label.String = 'rhoGainTenths'; axis tight;
   subplot(1,2,2);
-  scatter(tbl.highSummaryRatio, tbl.highCostRatio, 46, tbl.deltaUpTenths, 'filled'); hold on; grid on;
+  scatter(tbl.highSummaryRatio, tbl.highCostRatio, 46, tbl.rhoGainTenths, 'filled'); hold on; grid on;
   plot(xlim, [1.05 1.05], 'k--');
   xlabel('high-demand summaries / official'); ylabel('high-demand total cost / official');
-  title('Hysteresis grid: high-demand'); cb = colorbar; cb.Label.String = 'deltaUp (tenths pp)'; axis tight;
+  title('Decoupled-rho probe: high-demand'); cb = colorbar; cb.Label.String = 'rhoGainTenths'; axis tight;
   exportgraphics(f, fullfile(outDir,'calibration_grid.png'),'Resolution',160); close(f);
 end
 

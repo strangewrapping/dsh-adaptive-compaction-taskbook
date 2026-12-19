@@ -12,7 +12,7 @@
 | P1 纯策略 TDD | 完成 | `test/policy` 32 个测试全过；命令 `npm test` |
 | P1 覆盖率 ≥95% | 完成 | `npm run coverage`：statements 100%, branches 99.62%, functions 100%, lines 100%；`coverage/coverage-summary.json` |
 | P1 变异测试 | **仅部分完成** | StrykerJS 9.6.1 对 `mapping.ts` 78/78 killed，score 100%；证据 `docs/probes/mutation-mapping-summary.json`。`core.ts/route.ts/spec.ts` 未做完整 Stryker 扫描，不能宣称全核变异门已过 |
-| P1 MATLAB 数模标定 | **失败** | `docs/SIMULATION_REPORT.md`、`simulation/output/results.json`：默认策略小任务成本仅降 0.26%、活跃仅降 1.12%、摘要数增 15.22%；锚点 108 点 + 滞回速率 96 点共 204 个候选 0 个通过目标 1；默认策略高需求被打断比例高 0.47pp |
+| P1 MATLAB 数模标定 | **失败** | `docs/SIMULATION_REPORT.md`、`simulation/output/results.json`：默认策略小任务成本仅降 0.26%、活跃仅降 1.12%、摘要数增 15.22%；冻结映射下锚点 108 点 + 滞回 96 点共 204 个候选 0 个通过。未冻结的变更请求探针 P7 在预注册确认种子上均值达标小任务三项，但高需求打断高 0.48pp、扰动下摘要护栏与高需求打断不稳健，仍非通过解 |
 | P2 shadow | 未开始（被 P1 门阻止） | 无投影、无日志写入、无 client pill |
 | P3 active | 未开始 | 无 active 引擎文件，无 profile 安装/替换 |
 | P4 发布 | 不满足 | 仅源码/策略库开发包，不是可安装插件发行版 |
@@ -57,6 +57,7 @@
 | projection/日志泄漏扫描 | 纯策略只接受数值/任务 id；尚无日志或投影写入面 |
 | MATLAB 固定四组成本/摘要/活跃/保留预算 | 已报告，见仿真报告；默认策略小任务目标失败 |
 | 成本权重 ±20%、需求 ±25%、鲁棒性 | 已跑 48 行；默认策略小任务方向不稳健，失败 |
+| 变更请求探针（非规格） | MATLAB 镜像的 `rho` 解耦 P7：开发/主验证/预注册确认三阶段留痕；确认种子均值小任务成本 0.9024、活跃 0.8753、摘要 1.0800，但高需求打断 0.8262 > 官方 0.8214，最差扰动摘要比 1.3333、高需求打断存在反转；未写入 TS，不能算验收通过 |
 | 真实模型质量 | 未测；不宣称提升智力 |
 
 ## 5. 隔离与可回滚现状

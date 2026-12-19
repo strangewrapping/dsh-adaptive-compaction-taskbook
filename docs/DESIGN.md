@@ -33,3 +33,4 @@ DSH committed events ──► Host pricing observer ──► plugin numeric st
 
 P1 MATLAB 标定门失败。先按 [SIMULATION_REPORT.md](SIMULATION_REPORT.md) 第 6 节做需求评审并记录参数空间/目标的决定；未决定前不把未标定参数包装成 shadow 或 active 交付。
 
+目前唯一值得带入评审的备选是仿真中的 `rho` 解耦形状（报告 §5.1）：P7 在确认种子均值上达到小任务数值门槛，但高需求打断仍差 0.48pp，且需求 −25% 时摘要护栏失效。它没有被实现为 TypeScript 可选开关，也没有改变 `policy-spec-v1` 指纹；需求方批准新规格前不得把它当作默认参数。

@@ -2,9 +2,9 @@
 
 - 运行环境：MATLAB `24.1.0.2537033 (R2024a)`，Windows；由 `mcall.mjs` 调用，未使用 Python 数值栈。
 - 源码：[simulation/adaptive_compaction_sim.m](../simulation/adaptive_compaction_sim.m)
-- 机器可读结果：[results.json](../simulation/output/results.json)、[main_results.csv](../simulation/output/main_results.csv)、[sensitivity.csv](../simulation/output/sensitivity.csv)、[滞回标定网格](../simulation/output/calibration_grid.csv)、[锚点标定网格](../simulation/output/calibration_anchor_grid.csv)
-- 图：[成本/活跃上下文](../simulation/output/cost_and_context.png)、[敏感性](../simulation/output/sensitivity_cost_ratios.png)、[标定网格](../simulation/output/calibration_grid.png)、[策略轨迹](../simulation/output/policy_trajectory.png)
-- 结论：**P1 标定硬门未通过。** 默认 policy-spec v1 没有达到小任务场景的三项门槛，高需求场景打断任务比例也微幅变差；两轮标定共 204 个候选参数没有任何一个通过小任务目标。依据任务书“未过门不进入下一阶段”，未继续 P2/P3。
+- 机器可读结果：[results.json](../simulation/output/results.json)、[主结果](../simulation/output/main_results.csv)、[默认策略敏感性](../simulation/output/sensitivity.csv)、[锚点网格](../simulation/output/calibration_anchor_grid.csv)、[滞回网格](../simulation/output/calibration_hysteresis_grid.csv)、[变更请求探针网格](../simulation/output/calibration_grid.csv)、[候选验证](../simulation/output/proposal_results.csv)、[候选敏感性](../simulation/output/proposal_sensitivity.csv)、[预注册确认](../simulation/output/confirm_results.csv)、[确认敏感性](../simulation/output/confirm_sensitivity.csv)
+- 图：[成本/活跃上下文](../simulation/output/cost_and_context.png)、[默认敏感性](../simulation/output/sensitivity_cost_ratios.png)、[变更请求探针网格](../simulation/output/calibration_grid.png)、[策略轨迹](../simulation/output/policy_trajectory.png)
+- 结论：**P1 标定硬门未通过。** 默认 policy-spec v1 没有达到小任务场景的三项门槛，高需求场景打断任务比例也微幅变差；在冻结映射内两轮 204 个候选无一通过。第三阶段仅做**未应用的变更请求探针**：解耦保留曲线后出现可通过验证种子的候选，但预注册确认种子下高需求打断比例仍略差、需求 -25% 时摘要护栏失效，因此不足以改写规格或进入 P2/P3。
 
 ## 1. 模型边界与动态
 
@@ -59,7 +59,7 @@
 
 默认策略的鲁棒性门槛未过：`results.json.sensitivityAudit.small_mixed.allSmallDirectionsHold=false`。这不是随机种子抖动失控（所有策略始终在合法域内），而是收益幅度太小，被需求分布/顺序变化淹没。
 
-## 5. 两轮标定：为什么不能只报一个好看的数
+## 5. 标定与变更请求探针：为什么不能只报一个好看的数
 
 选择屏幕预先固定为小任务成本 ≤0.92、活跃 ≤0.90、摘要比 ≤1.10，高需求成本 ≤1.05。全部用独立开发种子评估。
 
@@ -71,7 +71,7 @@
 - 摘要比最低 `1.0645`（+6.45%）的配置只省 0.23% 成本、活跃仅降 1.04%，远未到 8%/10%。
 - 在满足摘要 ≤1.10 的配置里，最低成本比仍是 **0.9977**；在满足成本 ≤0.92 的配置里，最低摘要比仍是 **1.2258**。成本/活跃同时达标的 60 行里，最低摘要比 1.2258。
 
-**第二轮：滞回速率（96 点）。** 锚点固定为默认 `xLo=0.05,xHi=0.30,theta=0.50,warmup=4,windowFloorRatio=0.03`，扫描 `deltaUpTenths∈{5,10,15,20,25,30,40,50}`、`maxAlphaDownTenths∈{10,20,40}`、`maxRhoDownTenths∈{5,10,20,40}`。原始结果在当前 `calibration_grid.csv` 与 [calibration_grid.png](../simulation/output/calibration_grid.png)。利用两坐标上升死区不同步来制造部分解耦的尝试仍未达标：
+**第二轮：滞回速率（96 点）。** 锚点固定为默认 `xLo=0.05,xHi=0.30,theta=0.50,warmup=4,windowFloorRatio=0.03`，扫描 `deltaUpTenths∈{5,10,15,20,25,30,40,50}`、`maxAlphaDownTenths∈{10,20,40}`、`maxRhoDownTenths∈{5,10,20,40}`。原始结果在 `calibration_hysteresis_grid.csv` 与 `calibration_hysteresis_grid.png`。利用两坐标上升死区不同步来制造部分解耦的尝试仍未达标：
 
 | 第二轮最优项 | 条件 | 成本比 | 活跃比 | 摘要比 |
 |---|---|---:|---:|---:|
@@ -84,9 +84,39 @@
 
 结构性原因：映射把 `alpha,rho` 同向耦合，降低 alpha 节省携带成本同时降低原文保留并缩短两次压缩间的新增容量，摘要次数上升；把参数留在摘要 ≤+10% 的区域，节省又远低于 8%/10%。该结论仅针对本标定参数域与合成成本模型，但足以否决默认参数直接上线，而不是宣布目标在一切可能现实中都不可能。
 
+### 5.1 第三阶段：未写入规格的解耦 `rho` 变更请求探针
+
+为了给规格评审提供可执行的备选，MATLAB 镜像临时支持一个只在仿真中启用的 `rhoStartU/rhoGainTenths` 分支：`alpha` 曲线保持原样；令 `u=s²(3−2s)`，再取 `z=clip((u−rhoStartU)/(1−rhoStartU),0,1)`、`rhoT=100+round(rhoGainTenths·z²(3−2z))`。它仍单调不减、仍落在 10%～20%，但让保留预算在中等需求处停留低位、接近高需求时再抬升。**TypeScript 默认实现、参数指纹和 policy-spec v1 完全未改**；分支只存在于仿真探针，不能视为已批准规格。
+
+开发种子扫描 `xHi∈{0.34,0.36,0.38,0.40,0.42,0.44,0.46,0.48}`、`rhoStartU∈{0.60,0.70,0.78}`、`rhoGainTenths∈{60,70,80,90}` 共 96 点，原始结果在当前 `calibration_grid.csv`。其中 19 点达到小任务三项开发门槛，12 点同时满足高需求保留/打断开发屏幕。随后在主验证种子 `104729,130363,155921` 上复核多组入围者并细化邻域，预注册主候选 `P7: xHi=0.35,rhoStartU=0.78,rhoGainTenths=70`；其余候选明细在 `proposal_results.csv`、`proposal_sensitivity.csv`。
+
+| 主验证 P7 | 成本比 | 活跃比 | 摘要比 | 高需求保留 / 打断 |
+|---|---:|---:|---:|---|
+| small_mixed | **0.9070**（降 9.30%） | **0.8778**（降 12.22%） | **1.0870**（+8.70%） | — |
+| high_demand | 1.0078（+0.78%） | 1.0097（+0.97%） | 1.0115（+1.15%） | 高档 R=133,945；打断 85.95% ≤ 官方 86.90%；阈值 69.3359375% |
+
+在主验证种子上 P7 的小任务三项门槛、高需求成本/阈值/保留/打断均表现为通过；这些种子参与了候选选择，不能当最终确认。
+
+**预注册确认（未参与参数选择的种子 `424243,525259,626263`）**：只运行已锁定的 P7，原始结果 `confirm_results.csv`、`confirm_sensitivity.csv`。
+
+| 确认指标 | P7 实测 | 判据 | 结果 |
+|---|---:|---|---|
+| 小任务成本比 | **0.9024**（降 9.76%） | ≤0.92 | 通过 |
+| 小任务活跃比 | **0.8753**（降 12.47%） | ≤0.90 | 通过 |
+| 小任务摘要比 | **1.0800**（+8.00%） | ≤1.10 | 通过 |
+| 高需求成本比 | **1.0052**（+0.52%） | ≤1.05 | 通过 |
+| 高需求高档阈值 | **69.3359375%** | ≥官方有效线 | 通过 |
+| 高需求高档保留 | **132,096** | 126,812～158,515 | 通过 |
+| 高需求打断任务比例 | **82.62% vs 官方 82.14%** | 不高于官方 | **失败，高 0.48pp** |
+| 小任务成本/活跃方向，3 种子×8 变体 | 最差成本比 0.9943、最差活跃比 0.9908，均 <1 | 方向不反转 | 成本/活跃方向保持 |
+| 小任务摘要护栏，全部扰动 | 最差 **1.3333（+33.3%）** | 各扰动仍 ≤1.10 | **失败**；需求 -25% 等工况摘要增幅反弹 |
+| 高需求成本，全部扰动 | 最差 1.0111 | ≤1.05 | 通过 |
+| 高需求打断，全部扰动 | 存在 adaptive > official | 不高于官方 | **失败** |
+
+此外确认种子中单个种子的成本比最高 0.927，超过 0.92；均值过线但单种子不稳健。P7 的结果说明“部分解耦”是值得评审的方向，但当前这组曲线和参数**不是验收通过的解**，不能写进 TS 默认值，更不能因此开启 P2/P3。规格变更必须由需求方批准，并扩大种子、真实回放重估高需求打断与低需求摘要次数后再冻结新版本。
+
 ## 6. 决策与下一步
 
 1. 保留 policy-spec v1 公式实现与测试作为基线，不将默认参数改成网格中“成本最好看”的过拟合点；默认参数、策略指纹均未改。
-2. 暂不启动 P2/P3，不安装 active/shadow。需要需求方选择：允许 `rho` 与 `alpha` 解耦、引入显式摘要次数预算作为可标定自由度；或修订次数验收目标；或提供真实回放轨迹重估摘要大小与缓存权重。修改参数空间须走变更记录并重跑本报告，不能放宽验收文字。
+2. 暂不启动 P2/P3，不安装 active/shadow。第三阶段已在 MATLAB 中证明部分解耦值得尝试：P7 在预注册确认种子均值上达到小任务三项数值目标，但高需求打断差 0.48pp、低需求摘要护栏与高需求打断鲁棒性未过，故不能冻结为 v2。需要需求方批准把 `rho` 的解耦形状与显式摘要次数控制纳入变更评审，并决定高需求“不高于官方打断”与低需求摘要护栏在扰动下是否保持硬约束；或提供真实回放轨迹重估。不能放宽验收文字或把未全过的候选写成通过。
 3. 真实模型质量、输出长度对摘要质量的影响没有在 MATLAB 仿真中验证；即使成本门后续通过，也应写“预期/待离线固定题库验证”，不得写“保证智力在线”。
-
