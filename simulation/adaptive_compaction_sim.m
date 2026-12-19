@@ -65,6 +65,8 @@ for gi = 1:numel(candidateGrid)
   high = evaluateConfigOnSeeds('high_demand', devSeeds, p, model, configs, adaptiveParams);
   row = struct('candidate', gi, 'xLo', p.xLo, 'xHi', p.xHi, ...
     'warmup', p.warmupTasks, 'theta', p.theta, 'windowFloorRatio', p.windowFloorRatio, ...
+    'deltaUpTenths', p.deltaUpTenths, 'maxAlphaDownTenths', p.maxAlphaDownTenths, ...
+    'maxRhoDownTenths', p.maxRhoDownTenths, ...
     'smallCostRatio', small.adaptiveCost / small.officialCost, ...
     'smallActiveRatio', small.adaptiveActive / small.officialActive, ...
     'smallSummaryRatio', small.adaptiveSummaries / small.officialSummaries, ...
@@ -204,15 +206,19 @@ fprintf('\nWROTE %s\n', outDir);
 % ===================== Local functions =====================
 function grid = buildCandidateGrid()
   i = 0;
-  grid = struct('xLo', {}, 'xHi', {}, 'warmupTasks', {}, 'theta', {}, 'windowFloorRatio', {});
-  for xLo = [0.03 0.05 0.07]
-    for xHi = [0.30 0.34 0.38 0.42 0.46 0.50]
-      for theta = [0.35 0.50 0.65]
-        for warmup = [1 4]
-          i = i + 1;
-          grid(i).xLo = xLo; grid(i).xHi = xHi; grid(i).warmupTasks = warmup;
-          grid(i).theta = theta; grid(i).windowFloorRatio = 0.03;
-        end
+  grid = struct('xLo', {}, 'xHi', {}, 'warmupTasks', {}, 'theta', {}, 'windowFloorRatio', {}, ...
+    'deltaUpTenths', {}, 'maxAlphaDownTenths', {}, 'maxRhoDownTenths', {});
+  % Round 2: keep anchors fixed at the policy defaults and sweep only the
+  % explicitly calibratable hysteresis rates (rise deadband and cooling caps).
+  for deltaUp = [5 10 15 20 25 30 40 50]
+    for alphaDown = [10 20 40]
+      for rhoDown = [5 10 20 40]
+        i = i + 1;
+        grid(i).xLo = 0.05; grid(i).xHi = 0.30; grid(i).warmupTasks = 4;
+        grid(i).theta = 0.50; grid(i).windowFloorRatio = 0.03;
+        grid(i).deltaUpTenths = deltaUp;
+        grid(i).maxAlphaDownTenths = alphaDown;
+        grid(i).maxRhoDownTenths = rhoDown;
       end
     end
   end
@@ -544,15 +550,15 @@ end
 function plotCalibration(tbl, outDir)
   f = figure('Visible','off','Color','w','Position',[100 100 1180 470]);
   subplot(1,2,1);
-  scatter(tbl.smallActiveRatio, tbl.smallCostRatio, 46, tbl.xLo, 'filled'); hold on; grid on;
+  scatter(tbl.smallActiveRatio, tbl.smallCostRatio, 46, tbl.deltaUpTenths, 'filled'); hold on; grid on;
   plot(xlim, [0.92 0.92], 'k--'); plot([0.90 0.90], ylim, 'k--');
   xlabel('small-mixed avg active / official'); ylabel('small-mixed total cost / official');
-  title('Calibration grid: small-mixed'); cb = colorbar; cb.Label.String = 'xLo'; axis tight;
+  title('Hysteresis grid: small-mixed'); cb = colorbar; cb.Label.String = 'deltaUp (tenths pp)'; axis tight;
   subplot(1,2,2);
-  scatter(tbl.highSummaryRatio, tbl.highCostRatio, 46, tbl.theta, 'filled'); hold on; grid on;
+  scatter(tbl.highSummaryRatio, tbl.highCostRatio, 46, tbl.deltaUpTenths, 'filled'); hold on; grid on;
   plot(xlim, [1.05 1.05], 'k--');
   xlabel('high-demand summaries / official'); ylabel('high-demand total cost / official');
-  title('Calibration grid: high-demand'); cb = colorbar; cb.Label.String = 'theta'; axis tight;
+  title('Hysteresis grid: high-demand'); cb = colorbar; cb.Label.String = 'deltaUp (tenths pp)'; axis tight;
   exportgraphics(f, fullfile(outDir,'calibration_grid.png'),'Resolution',160); close(f);
 end
 

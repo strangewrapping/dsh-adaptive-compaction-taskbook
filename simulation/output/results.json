@@ -240,7 +240,7 @@
       "allHighCostWithin5pct": true
     }
   },
-  "calibrationRows": 108,
+  "calibrationRows": 96,
   "limitations": [
     "synthetic scalar token model; no LLM quality claim",
     "summary costs are token-equivalent model units, not provider invoices",

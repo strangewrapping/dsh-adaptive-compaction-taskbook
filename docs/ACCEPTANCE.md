@@ -12,7 +12,7 @@
 | P1 纯策略 TDD | 完成 | `test/policy` 32 个测试全过；命令 `npm test` |
 | P1 覆盖率 ≥95% | 完成 | `npm run coverage`：statements 100%, branches 99.62%, functions 100%, lines 100%；`coverage/coverage-summary.json` |
 | P1 变异测试 | **仅部分完成** | StrykerJS 9.6.1 对 `mapping.ts` 78/78 killed，score 100%；证据 `docs/probes/mutation-mapping-summary.json`。`core.ts/route.ts/spec.ts` 未做完整 Stryker 扫描，不能宣称全核变异门已过 |
-| P1 MATLAB 数模标定 | **失败** | `docs/SIMULATION_REPORT.md`、`simulation/output/results.json`：默认策略小任务成本仅降 0.26%、活跃仅降 1.12%、摘要数增 15.22%；108 个标定候选 0 个通过目标 1；默认策略高需求被打断比例高 0.47pp |
+| P1 MATLAB 数模标定 | **失败** | `docs/SIMULATION_REPORT.md`、`simulation/output/results.json`：默认策略小任务成本仅降 0.26%、活跃仅降 1.12%、摘要数增 15.22%；锚点 108 点 + 滞回速率 96 点共 204 个候选 0 个通过目标 1；默认策略高需求被打断比例高 0.47pp |
 | P2 shadow | 未开始（被 P1 门阻止） | 无投影、无日志写入、无 client pill |
 | P3 active | 未开始 | 无 active 引擎文件，无 profile 安装/替换 |
 | P4 发布 | 不满足 | 仅源码/策略库开发包，不是可安装插件发行版 |
@@ -69,4 +69,3 @@
 ## 6. 当前不能签收的原因
 
 P1 数值标定目标与耦合映射在合成模型里冲突；变异审计只覆盖 mapping；P2–P4 未开始。任何将当前版本称为“自适应插件已完成/已安装/可用”的表述都与证据不符。
-
