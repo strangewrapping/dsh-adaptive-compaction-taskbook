@@ -58,11 +58,11 @@
 | `npm run typecheck` | 通过，无输出错误 | 本记录；CI 可复跑 |
 | `npm run build` | 通过，`dist/index.js` 与 `dist/policy/*` 重建 | `dist/`（git 忽略构建目录，含于新 tgz） |
 | `npm test` | **47 通过，0 失败**，约 1.43 s | 测试源码；命令可复跑 |
-| `npm run coverage` | statements 757/757、lines 757/757、functions 36/36、branches 284/284，**四项 100%** | `docs/probes/coverage-summary.json` |
-| 全核 Stryker | concurrency 8：**705 mutants，661 killed，25 timeout，19 survived，score 97.30% ≥95% 门** | `docs/probes/mutation-full-summary.json`；`mutation/report.json` 本地生成不随包分发 |
+| `npm run coverage`（dev.2 历史记录） | statements 757/757、lines 757/757、functions 36/36、branches 284/284，**四项 100%** | `docs/probes/coverage-summary-dev2.json`；当前 dev.3 摘要另见 `coverage-summary.json` |
+| 全核 Stryker（dev.2 历史记录） | concurrency 8：**705 mutants，661 killed，25 timeout，19 survived，score 97.30% ≥95% 门**；第二轮审批发现其中 isWindow survivor 非等价，已在 dev.3 修复 | `docs/probes/mutation-full-dev2-summary.json`；最终 dev.3 证据为 `mutation-full-summary.json` |
 | MATLAB 复跑 | `mcall --fresh run` exit 0；数值与此前一致，只更新确认措辞 | `simulation/output/matlab-console.txt`、`results.json` |
 | 纯策略微基准 | 10k：evaluate p95 0.0036 ms，settle p95 0.1120 ms | `docs/probes/perf-baseline.jsonl` |
 
-变异审计过程说明：首轮全核（修复前）score 87.08%，记录在 `mutation-full-pass1-summary.json`；一次 12 并发试跑因测试子进程资源竞争产生大量假 timeout（mapping 本应 78 killed 却出现 63 timeout），该次试验作废、不作证据。最终证据使用 concurrency 8，mapping 78/78 killed 且 0 timeout。最终残余 19 个 survivor 中，mapping/spec 为 0，route 3 个、core 16 个，主要为冗余 `typeof`/边界等价或错误字符串分支；本记录只声明分数达到配置的 95% 阈值，不声明 100% 全杀。25 个 timeout 为 Stryker 计入检出的变异，不冒充断言杀死。
+变异审计过程说明：首轮全核（修复前）score 87.08%，记录在 `mutation-full-pass1-summary.json`；一次 12 并发试跑因测试子进程资源竞争产生大量假 timeout（mapping 本应 78 killed 却出现 63 timeout），该次试验作废、不作证据。dev.2 证据使用 concurrency 8，mapping 78/78 killed 且 0 timeout。当时残余 19 个 survivor 中，第二轮审批证明至少 core 的 `isWindow` OR-mutant 非等价；dev.3 已删除该冗余类型判断并补小数窗口状态回归，最终数字改见第二轮响应。25 个 timeout 为 Stryker 计入检出的变异，不冒充断言杀死。
 
 审批提出的 P7 禁令、v1 默认值冻结和 P2/P3 禁止均未改变。以上自测完成请求独立复验，不自行撤销首轮“不予签收”。

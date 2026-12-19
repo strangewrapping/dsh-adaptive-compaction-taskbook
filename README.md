@@ -21,7 +21,7 @@ MATLAB R2024a 仿真位于 [simulation/adaptive_compaction_sim.m](simulation/ada
 | 里程碑 | 状态 | 产物 / 证据 |
 |---|---|---|
 | P0 规格与探针 | 完成 | [ADR-0001](docs/adr/ADR-0001-backend-reuse.md)、[policy-spec v1](docs/policy-spec-v1.md)、[探针脚本](docs/probes/p0-probe.mjs)、[探针结果](docs/probes/p0-result.json) |
-| P1 纯策略核心 | 两轮审批均未签收；dev.3 补修待独立复验 | [源码](src/policy)、[测试](test/policy)、[首轮整改](docs/reviews/2026-12-19-approval-remediation.md)、[第二轮响应](docs/reviews/2026-12-19-second-approval-response.md)、[覆盖率摘要](docs/probes/coverage-summary.json)。修复 `isWindow` 小数窗口状态污染，补强账本溢出测试；全核 Stryker 证据以最新 dev.3 报告为准 |
+| P1 纯策略核心 | 两轮审批均未签收；dev.3 补修待独立复验 | [源码](src/policy)、[测试](test/policy)、[首轮整改](docs/reviews/2026-12-19-approval-remediation.md)、[第二轮响应](docs/reviews/2026-12-19-second-approval-response.md)、[覆盖率摘要](docs/probes/coverage-summary.json)。修复 `isWindow` 小数窗口状态污染；47 测试、四项覆盖率100%；全核 Stryker 默认计分99.55%（630断言杀死+31 timeout检出），3 个残余为行为等价边界；只计断言杀死时94.88%，口径差异已披露 |
 | P1 MATLAB 标定 | **硬门失败** | [仿真报告](docs/SIMULATION_REPORT.md)：默认策略小任务场景成本只降 0.26%、活跃上下文只降 1.12%，摘要数反增 15.22%；锚点 108 点 + 滞回 96 点两轮标定均无一通过目标 1 |
 | P2 shadow 投影 / UI | 未开始 | P1 标定门未过；任务书禁止越门实现 |
 | P3 active 后端 | 未开始；未安装 | 需要 P2 证据及独立隔离环境；未触碰 desktop profile |

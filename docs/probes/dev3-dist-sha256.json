@@ -1,0 +1,13 @@
+{
+  "version": "0.1.0-dev.3",
+  "commit": "391deb059e4e20b89a55a2640ef572babd6d6299",
+  "cleanroomSummary": "cleanroom-391deb059e4e-summary.json",
+  "workspaceDist": {
+    "dist/index.js": "fd76a112a36ec20e40d92646e8fa98f12eba11bc2e0d2495f15546f3d7b7ad9e",
+    "dist/policy/core.js": "0f82e1078c301c23e1fee9203e656f2e5fa45b44c7d6a5bcb6f1ee97c5d18597",
+    "dist/policy/mapping.js": "cc08acf8456e7adee801114042ffdbf614de723b9d38f4b078c57a823be66b21",
+    "dist/policy/route.js": "f3049fa5c19778aee94128504669b8c2d577f24487c7facc8d8ecac974e118b8",
+    "dist/policy/spec.js": "8a79f5343eb309625988e774e668c11afdc3f7973457f70fedba4a337f8451ec"
+  },
+  "matchesCleanroomCore": true
+}

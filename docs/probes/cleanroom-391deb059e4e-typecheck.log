@@ -1,0 +1,4 @@
+
+> dsh-adaptive-compaction@0.1.0-dev.3 typecheck
+> tsc --noEmit -p tsconfig.json
+

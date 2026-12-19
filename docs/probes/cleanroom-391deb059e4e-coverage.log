@@ -1,0 +1,259 @@
+
+> dsh-adaptive-compaction@0.1.0-dev.3 coverage
+> c8 --reporter=text --reporter=json-summary --reporter=html --include=src/policy/**/*.ts --branches=95 --lines=95 --functions=95 --statements=95 node scripts/run-tests.mjs test/policy
+
+TAP version 13
+# Subtest: M-01 adaptive percentages stay inside their domains and effective alpha respects capacity
+ok 1 - M-01 adaptive percentages stay inside their domains and effective alpha respects capacity
+  ---
+  duration_ms: 233.5593
+  ...
+# Subtest: invalid policy constants are rejected rather than silently widening bounds
+ok 2 - invalid policy constants are rejected rather than silently widening bounds
+  ---
+  duration_ms: 2.7799
+  ...
+# Subtest: desktop example grid follows the published smoothstep anchors
+ok 3 - desktop example grid follows the published smoothstep anchors
+  ---
+  duration_ms: 0.9645
+  ...
+# Subtest: M-02 published desktop token points are exact integers with floor
+ok 4 - M-02 published desktop token points are exact integers with floor
+  ---
+  duration_ms: 5.3131
+  ...
+# Subtest: cold start evaluates at 55/15 and a large first task reaches the capped maximum in-task
+ok 5 - cold start evaluates at 55/15 and a large first task reaches the capped maximum in-task
+  ---
+  duration_ms: 3.1437
+  ...
+# Subtest: all-low settled history cools to the 40/10 floor and never underflows
+ok 6 - all-low settled history cools to the 40/10 floor and never underflows
+  ---
+  duration_ms: 4.2393
+  ...
+# Subtest: calibration can tighten the safety headroom without changing frozen percentage bounds
+ok 7 - calibration can tighten the safety headroom without changing frozen percentage bounds
+  ---
+  duration_ms: 0.7717
+  ...
+# Subtest: M-03 smoothstep target is continuous, monotone non-decreasing, and plateaued at both ends
+ok 8 - M-03 smoothstep target is continuous, monotone non-decreasing, and plateaued at both ends
+  ---
+  duration_ms: 10.3578
+  ...
+# Subtest: M-04 every adaptive route obeys R<T, T<=W-O-H and T<=alpha*W
+ok 9 - M-04 every adaptive route obeys R<T, T<=W-O-H and T<=alpha*W
+  ---
+  duration_ms: 138.5653
+  ...
+# Subtest: online demand evidence never lowers either percentage
+ok 10 - online demand evidence never lowers either percentage
+  ---
+  duration_ms: 3.2447
+  ...
+# Subtest: M-05 one 300k task survives 100 short 5k questions; only it is eligible
+ok 11 - M-05 one 300k task survives 100 short 5k questions; only it is eligible
+  ---
+  duration_ms: 17.0262
+  ...
+# Subtest: M-05 threshold is inclusive: exactly ell qualifies and ell-1 is low
+ok 12 - M-05 threshold is inclusive: exactly ell qualifies and ell-1 is low
+  ---
+  duration_ms: 1.2438
+  ...
+# Subtest: M-05 empty and all-low histories have no measured mean
+ok 13 - M-05 empty and all-low histories have no measured mean
+  ---
+  duration_ms: 1.2348
+  ...
+# Subtest: M-06 warm-up keeps 55/15 while small tasks cannot raise it; a sudden big task rises within the task
+ok 14 - M-06 warm-up keeps 55/15 while small tasks cannot raise it; a sudden big task rises within the task
+  ---
+  duration_ms: 1.7024
+  ...
+# Subtest: M-07 arithmetic mean stays an exact rational and anomalies never contaminate it
+ok 15 - M-07 arithmetic mean stays an exact rational and anomalies never contaminate it
+  ---
+  duration_ms: 1.4949
+  ...
+# Subtest: M-08 upward moves need 0.5pp fresh evidence and happen immediately within the task
+ok 16 - M-08 upward moves need 0.5pp fresh evidence and happen immediately within the task
+  ---
+  duration_ms: 15.3552
+  ...
+# Subtest: M-08 cooling descends at most 2.0pp alpha and 1.0pp rho per settled task
+ok 17 - M-08 cooling descends at most 2.0pp alpha and 1.0pp rho per settled task
+  ---
+  duration_ms: 2.6587
+  ...
+# Subtest: M-08 raising during a cancelled or failed task is rolled back under the cooling cap
+ok 18 - M-08 raising during a cancelled or failed task is rolled back under the cooling cap
+  ---
+  duration_ms: 3.4828
+  ...
+# Subtest: M-08 ten thousand alternating settlements keep bounds and bounded per-task descent
+ok 19 - M-08 ten thousand alternating settlements keep bounds and bounded per-task descent
+  ---
+  duration_ms: 2171.6731
+  ...
+# Subtest: M-06/M-08 zero evidence below the prior is a fixed point and prior is not reported as measured mean
+ok 20 - M-06/M-08 zero evidence below the prior is a fixed point and prior is not reported as measured mean
+  ---
+  duration_ms: 2.5672
+  ...
+# Subtest: M-09 malformed or missing capacity fails closed without throwing
+ok 21 - M-09 malformed or missing capacity fails closed without throwing
+  ---
+  duration_ms: 6.9671
+  ...
+# Subtest: M-09 small-window routes below the 40% adaptive floor use fixed 0.8/16% only when feasible
+ok 22 - M-09 small-window routes below the 40% adaptive floor use fixed 0.8/16% only when feasible
+  ---
+  duration_ms: 68.5874
+  ...
+# Subtest: M-09 adaptive capacity cap is visible through actual T rather than the nominal ratio
+ok 23 - M-09 adaptive capacity cap is visible through actual T rather than the nominal ratio
+  ---
+  duration_ms: 0.6948
+  ...
+# Subtest: M-10 raw D samples survive route changes and levels re-normalize under target W/O
+ok 24 - M-10 raw D samples survive route changes and levels re-normalize under target W/O
+  ---
+  duration_ms: 5.5935
+  ...
+# Subtest: M-10 route basis includes W/O/H and capacity changes never reuse the old percentage
+ok 25 - M-10 route basis includes W/O/H and capacity changes never reuse the old percentage
+  ---
+  duration_ms: 2.3067
+  ...
+# Subtest: policy configuration accepts every bounded calibration field and rejects malformed input
+ok 26 - policy configuration accepts every bounded calibration field and rejects malformed input
+  ---
+  duration_ms: 77.5293
+  ...
+# Subtest: parameter fingerprint is stable, canonical, and sensitive to calibration changes
+ok 27 - parameter fingerprint is stable, canonical, and sensitive to calibration changes
+  ---
+  duration_ms: 2.2784
+  ...
+# Subtest: continuous mapping exposes raw curve values and validates its numeric domain
+ok 28 - continuous mapping exposes raw curve values and validates its numeric domain
+  ---
+  duration_ms: 2.6076
+  ...
+# Subtest: route resolver covers invalid levels, both ranges, and capacity fallbacks
+ok 29 - route resolver covers invalid levels, both ranges, and capacity fallbacks
+  ---
+  duration_ms: 1.0106
+  ...
+# Subtest: policy state rejects ambiguous task lifecycles and non-numeric accounting inputs
+ok 30 - policy state rejects ambiguous task lifecycles and non-numeric accounting inputs
+  ---
+  duration_ms: 10.0517
+  ...
+# Subtest: integer overflow fails loud instead of silently rounding history
+ok 31 - integer overflow fails loud instead of silently rounding history
+  ---
+  duration_ms: 2.4236
+  ...
+# Subtest: invalid-route evaluation is side-effect free on an idle cold state too
+ok 32 - invalid-route evaluation is side-effect free on an idle cold state too
+  ---
+  duration_ms: 0.8883
+  ...
+# Subtest: hardening: state error names and every public error message are stable contracts
+ok 33 - hardening: state error names and every public error message are stable contracts
+  ---
+  duration_ms: 6.8622
+  ...
+# Subtest: hardening: ledger sums keep all four buckets separate and average by division
+ok 34 - hardening: ledger sums keep all four buckets separate and average by division
+  ---
+  duration_ms: 3.994
+  ...
+# Subtest: hardening: online upward deadband is inclusive at exactly 0.5pp and never lowers a cooling level
+ok 35 - hardening: online upward deadband is inclusive at exactly 0.5pp and never lowers a cooling level
+  ---
+  duration_ms: 9.1588
+  ...
+# Subtest: hardening: warm-up dHat, invalid-route placeholder, and cold start reports prior without fake mean
+ok 36 - hardening: warm-up dHat, invalid-route placeholder, and cold start reports prior without fake mean
+  ---
+  duration_ms: 1.0593
+  ...
+# Subtest: hardening: eligible-history dHat rational, equal-mean boundary, coldStart and warm-up count boundary
+ok 37 - hardening: eligible-history dHat rational, equal-mean boundary, coldStart and warm-up count boundary
+  ---
+  duration_ms: 1.9991
+  ...
+# Subtest: hardening: route key normalization and invalid-route evaluation leave state untouched
+ok 38 - hardening: route key normalization and invalid-route evaluation leave state untouched
+  ---
+  duration_ms: 1.078
+  ...
+# Subtest: hardening: median of even samples is the average of the two middle values
+ok 39 - hardening: median of even samples is the average of the two middle values
+  ---
+  duration_ms: 1.5498
+  ...
+# Subtest: hardening: settlement raises on exact deadband, holds inside it, cools capped, and normalizes before sampling
+ok 40 - hardening: settlement raises on exact deadband, holds inside it, cools capped, and normalizes before sampling
+  ---
+  duration_ms: 2.9157
+  ...
+# Subtest: hardening: resolveRouteSpec directly validates malformed routes and all reason branches
+ok 41 - hardening: resolveRouteSpec directly validates malformed routes and all reason branches
+  ---
+  duration_ms: 18.3643
+  ...
+# Subtest: hardening: configuration errors use exact names, fields and messages
+ok 42 - hardening: configuration errors use exact names, fields and messages
+  ---
+  duration_ms: 2.6887
+  ...
+# Subtest: hardening: canonical parameter hash is pinned and zero-pads short hex
+ok 43 - hardening: canonical parameter hash is pinned and zero-pads short hex
+  ---
+  duration_ms: 1.3031
+  ...
+# Subtest: approval blocker: adaptive branch must reject R>=T when zero headroom makes both budgets zero
+ok 44 - approval blocker: adaptive branch must reject R>=T when zero headroom makes both budgets zero
+  ---
+  duration_ms: 5.4845
+  ...
+# Subtest: approval blocker: floor budgets are exact near Number.MAX_SAFE_INTEGER
+ok 45 - approval blocker: floor budgets are exact near Number.MAX_SAFE_INTEGER
+  ---
+  duration_ms: 5.1535
+  ...
+# Subtest: approval blocker: capacity comparison and fallback floors do not overflow near MAX_SAFE_INTEGER
+ok 46 - approval blocker: capacity comparison and fallback floors do not overflow near MAX_SAFE_INTEGER
+  ---
+  duration_ms: 0.8963
+  ...
+# Subtest: approval blocker: settleTask rejects missing or invalid route.O without writing history
+ok 47 - approval blocker: settleTask rejects missing or invalid route.O without writing history
+  ---
+  duration_ms: 4.2858
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4751.2833
+------------|---------|----------|---------|---------|-------------------
+File        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+------------|---------|----------|---------|---------|-------------------
+All files   |     100 |      100 |     100 |     100 |                   
+ core.ts    |     100 |      100 |     100 |     100 |                   
+ index.ts   |     100 |      100 |     100 |     100 |                   
+ mapping.ts |     100 |      100 |     100 |     100 |                   
+ route.ts   |     100 |      100 |     100 |     100 |                   
+ spec.ts    |     100 |      100 |     100 |     100 |                   
+------------|---------|----------|---------|---------|-------------------

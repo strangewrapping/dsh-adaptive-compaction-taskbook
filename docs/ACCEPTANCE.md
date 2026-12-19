@@ -10,8 +10,8 @@
 | P0 后端路线 ADR + 实机探针 | 完成，有限留档 | `docs/adr/ADR-0001-backend-reuse.md`；`docs/probes/p0-result.json`：`activated:true, configAuto:false`。独立审批只同意有限可行性归档，不代表集成通过 |
 | P0 policy-spec v1 冻结 | 完成 | `docs/policy-spec-v1.md`；参数指纹 `c6f540ce76772e4e` |
 | P1 纯策略 TDD | 实现与测试完成，签收待独立复验 | `test/policy` **47 个测试全过**；命令 `npm test`。第二轮审批指出其环境无法执行到断言阶段，因此该数字仅为作者环境记录，不冒充独立复验结论。dev.3 新增小数 W 对 evaluate/settle 的无副作用断言与账本溢出断言；另提供干净工作区复现脚本及原始日志 |
-| P1 覆盖率 ≥95% | 通过 | `npm run coverage`：statements/lines/functions/branches 全部 **100%**（757/757 lines/statements、36/36 functions、284/284 branches）；`docs/probes/coverage-summary.json` 为归档摘要 |
-| P1 变异测试 | 全核扫描完成，分数 97.30% ≥95%；19 个残余 survivor | StrykerJS 9.6.1，concurrency 8，扫描 `core.ts/mapping.ts/route.ts/spec.ts`：705 mutants，661 killed，25 timeout（Stryker 计入检出），19 survived，score **97.30%**；mapping 100%、spec 100%、route 97.09%、core 95.85%。残余为冗余类型/边界/空消息类候选，不宣称100%全杀。证据 `docs/probes/mutation-full-summary.json`；首轮仅 mapping 的 `mutation-mapping-summary.json` 为历史记录，不能代表全核 |
+| P1 覆盖率 ≥95% | 作者环境与干净目录通过，待独立复验 | `npm run coverage`：statements/lines/functions/branches 全部 **100%**（754/754 lines/statements、36/36 functions、270/270 branches）；`docs/probes/coverage-summary.json` 为归档摘要，`cleanroom-391deb059e4e-*` 为从提交导出到工作区外干净目录的复现原始日志 |
+| P1 变异测试 | Stryker 默认门 99.55% ≥95%；仅断言杀死口径 94.88% 低于95%，均披露待审批裁定 | 最终 dev.3 源码/测试：StrykerJS 9.6.1，concurrency 8，扫描 `core.ts/mapping.ts/route.ts/spec.ts`：664 mutants，630 killed，31 timeout（全在 core，Stryker 计入检出，非断言杀死），3 survived；mapping/route/spec 均 **100%（0 timeout）**，core 99.17%。残余 3 个逐项判定为行为等价边界，`isWindow` 非等价 survivor 已消除。证据 `docs/probes/mutation-full-summary.json`、`stryker-full-dev3.log`；dev.2 的97.30%为历史，不再用于 dev.3 |
 | P1 MATLAB 数模标定 | **失败** | `docs/SIMULATION_REPORT.md`、`simulation/output/results.json`：默认策略小任务成本仅降 0.26%、活跃仅降 1.12%、摘要数增 15.22%；冻结映射下锚点 108 点 + 滞回 96 点共 204 个候选 0 个通过。未冻结的变更请求探针 P7 在作者事后命名的确认种子上均值达标小任务三项，但仓库无第三方时间戳证明预注册；高需求打断高 0.48pp、扰动下摘要护栏与高需求打断不稳健，仍非通过解 |
 | P2 shadow | 未开始（被 P1 门阻止） | 无投影、无日志写入、无 client pill |
 | P3 active | 未开始 | 无 active 引擎文件，无 profile 安装/替换 |

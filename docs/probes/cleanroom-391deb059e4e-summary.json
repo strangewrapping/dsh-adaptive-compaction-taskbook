@@ -1,0 +1,111 @@
+{
+  "kind": "clean-room-reproduction",
+  "commit": "391deb059e4e20b89a55a2640ef572babd6d6299",
+  "started": "2026-12-19T07:00:15.319Z",
+  "scratchOutsideWorkspace": "D:\\Temp\\dsh-ac-cleanroom-oQ2hnN",
+  "steps": [
+    {
+      "name": "npm-ci",
+      "command": "npm.cmd ci --no-audit --no-fund",
+      "started": "2026-12-19T07:00:16.042Z",
+      "ended": "2026-12-19T07:00:59.273Z",
+      "status": 0,
+      "signal": null,
+      "log": "cleanroom-391deb059e4e-npm-ci.log",
+      "logSha256": "e8f35397880f8d9372216f04ae2cbc825988ee46692f0fbce2c20f8875199254"
+    },
+    {
+      "name": "typecheck",
+      "command": "npm.cmd run typecheck",
+      "started": "2026-12-19T07:00:59.277Z",
+      "ended": "2026-12-19T07:01:03.072Z",
+      "status": 0,
+      "signal": null,
+      "log": "cleanroom-391deb059e4e-typecheck.log",
+      "logSha256": "f5d9b7c449294f19677379fc1d29e5857218ffacac4bcf29fa2e3943a87a9b4e"
+    },
+    {
+      "name": "build",
+      "command": "npm.cmd run build",
+      "started": "2026-12-19T07:01:03.073Z",
+      "ended": "2026-12-19T07:01:07.846Z",
+      "status": 0,
+      "signal": null,
+      "log": "cleanroom-391deb059e4e-build.log",
+      "logSha256": "6a03eb4f1a16e2cdab6f470a24d28cc63c9caa4e60fc6798cf47da1a466341f9"
+    },
+    {
+      "name": "test",
+      "command": "npm.cmd test",
+      "started": "2026-12-19T07:01:07.847Z",
+      "ended": "2026-12-19T07:01:13.683Z",
+      "status": 0,
+      "signal": null,
+      "log": "cleanroom-391deb059e4e-test.log",
+      "logSha256": "3c8260ab0a737e15e63d9800690151d78dd7516e206cab13da0d40b50c3c6c98"
+    },
+    {
+      "name": "coverage",
+      "command": "npm.cmd run coverage",
+      "started": "2026-12-19T07:01:13.685Z",
+      "ended": "2026-12-19T07:01:21.082Z",
+      "status": 0,
+      "signal": null,
+      "log": "cleanroom-391deb059e4e-coverage.log",
+      "logSha256": "2c9118f47f234f62e29cc38b67909cd9bd8db88216e436ffe6005c6397e8f116"
+    }
+  ],
+  "environment": {
+    "node": "v20.17.0",
+    "platform": "win32",
+    "arch": "x64",
+    "npm": "10.8.2",
+    "matlabNotRun": true
+  },
+  "package": {
+    "name": "dsh-adaptive-compaction",
+    "version": "0.1.0-dev.3"
+  },
+  "sourceHashes": {
+    "package-lock.json": "18117fd76bd2186e95e2890df932ea40239d33c357069ada6d7775d3ab6762a9",
+    "src/policy/core.ts": "f352b8f94be7c2a231de6bb04ab70aa1177d7a965c6877863986f80a31a4dcdb",
+    "src/policy/mapping.ts": "7963bb1114c80b4e44764de3990d86ba8ee3cb0ed27e4912186f2d5e11ce87d5",
+    "src/policy/route.ts": "c2520a9b026ebf58fada807a1bc38c4b3b4999249da1a70e3ffa94de0d8649a6",
+    "src/policy/spec.ts": "0a2a51d3c9cda377c81a4ede912b4410233733330108ffbdb1aec120c7f62e8c",
+    "simulation/adaptive_compaction_sim.m": "c718f2c89949c9f20ad49013a0bf2c60ae6410b1e73e0812cc38a3cbc3a7dc8f"
+  },
+  "coverageTotal": {
+    "lines": {
+      "total": 754,
+      "covered": 754,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 754,
+      "covered": 754,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 36,
+      "covered": 36,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 270,
+      "covered": 270,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": "Unknown"
+    }
+  },
+  "distPolicyCoreSha256": "0f82e1078c301c23e1fee9203e656f2e5fa45b44c7d6a5bcb6f1ee97c5d18597",
+  "ended": "2026-12-19T07:01:21.087Z"
+}
