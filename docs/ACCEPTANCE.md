@@ -1,0 +1,72 @@
+# 验收证据索引（开发中，不是发布通过报告）
+
+基线：AC-TASKBOOK-001 v0.1；DSH `0.3.0-rc.2`；本机 MATLAB R2024a。当前版本 `0.1.0-dev.1`，**状态：开发中，P1 标定硬门失败，无插件安装**。
+
+## 1. 里程碑门
+
+| 门 | 状态 | 证据 |
+|---|---|---|
+| P0 包骨架、兼容声明、许可证 | 完成 | `package.json`：`engines.dsh ^0.3.0-rc.2`、MIT、无安装脚本；`THIRD_PARTY_NOTICES.md` |
+| P0 后端路线 ADR + 实机探针 | 完成 | `docs/adr/ADR-0001-backend-reuse.md`；`docs/probes/p0-result.json`：`activated:true, configAuto:false` |
+| P0 policy-spec v1 冻结 | 完成 | `docs/policy-spec-v1.md`；参数指纹 `c6f540ce76772e4e` |
+| P1 纯策略 TDD | 完成 | `test/policy` 32 个测试全过；命令 `npm test` |
+| P1 覆盖率 ≥95% | 完成 | `npm run coverage`：statements 100%, branches 99.62%, functions 100%, lines 100%；`coverage/coverage-summary.json` |
+| P1 变异测试 | **仅部分完成** | StrykerJS 9.6.1 对 `mapping.ts` 78/78 killed，score 100%；证据 `docs/probes/mutation-mapping-summary.json`。`core.ts/route.ts/spec.ts` 未做完整 Stryker 扫描，不能宣称全核变异门已过 |
+| P1 MATLAB 数模标定 | **失败** | `docs/SIMULATION_REPORT.md`、`simulation/output/results.json`：默认策略小任务成本仅降 0.26%、活跃仅降 1.12%、摘要数增 15.22%；108 个标定候选 0 个通过目标 1；默认策略高需求被打断比例高 0.47pp |
+| P2 shadow | 未开始（被 P1 门阻止） | 无投影、无日志写入、无 client pill |
+| P3 active | 未开始 | 无 active 引擎文件，无 profile 安装/替换 |
+| P4 发布 | 不满足 | 仅源码/策略库开发包，不是可安装插件发行版 |
+
+## 2. 任务书 §8.1 纯策略用例映射
+
+| ID | 结果 | 测试位置 / 备注 |
+|---|---|---|
+| M-01 全域边界 | 通过 | `M01-bounds.test.ts` + `M03-M04` 随机 2,000 + 20,000 样本，固定种子 |
+| M-02 tokens 取整 | 通过 | `M02-tokens.test.ts`：419430/79257、576716/118886、727040/158515 精确 |
+| M-03 单调性 | 通过 | `M03-M04-monotonic-invariants.test.ts`：1,500 步网格单调不减、两端平台 |
+| M-04 不变量 | 通过 | `M03-M04`：20,000 随机合法路由 `R<T`、`T<=B`、`T<=alphaW` |
+| M-05 排除低耗 | 通过 | `M05-M07-statistics.test.ts`：100×5k+1×300k → n=1,μ=300k；门槛相等、偏一、空/全低耗；精确桌面相对地板 31,457.28 |
+| M-06 冷启动 | 通过 | `M05-M07`、`M08`：无合格样本前3小任务保持 55/15，第4有效任务后冷却，大 g 在任务内升档，均值不把先验冒充实测 |
+| M-07 均值严格性 | 通过 | `M05-M07`：ΣD=650,000,n=3 保留有理数 650000/3；取消/失败/零调用/非正常结算 4 个异常均不入样与账本均值 |
+| M-08 滞回冷却 | 通过 | `M08-hysteresis.test.ts`：在线上升即时；每结算降幅 ≤20/10；取消回滚；10,000 次交替合法域内且混合稳定后 alpha 包络 ≤4pp |
+| M-09 容量边界 | 通过 | `M09-M10-routes.test.ts`、`errors-config.test.ts`：缺字段/非有限/负数/小数→unavailable；`alpha_cap<40%`→固定 80/16%；容量不足不抛异常 |
+| M-10 模型切换 | 通过 | `M09-M10-routes.test.ts`：W/O/routeKey/H 变化重新从原始 D 归一化，历史 D 不改写；含回切验证 |
+
+补充：输入合法化/溢出/账本错误测试在 `errors-config.test.ts`；`mutation-driven` 测试加严了两个映射函数的错误消息断言，消除了冗余 `typeof` 分支。
+
+## 3. 性能基线（仅纯策略）
+
+环境 Node v20.17.0，编译产物 `dist/policy`，每点 300 次预热 + 3,000 次采样，脚本 `scripts/bench-policy.mjs`，原始输出 `docs/probes/perf-baseline.jsonl`。
+
+| 历史节点 | evaluate p50 / p95 (ms) | settle p50 / p95 (ms) | 目标 |
+|---:|---:|---:|---|
+| 1,000 | 0.0037 / 0.0065 | 0.0207 / 0.0343 | 纯策略 p95 ≤1 ms：通过 |
+| 10,000 | 0.0029 / 0.0042 | 0.1180 / 0.2370 | 同上：通过 |
+
+未测：Host 每 pre-step 额外耗时（目标 p95≤3ms）、投影增量（≤5ms）、真实 `tokenMeter.measure()` 成本、投影载荷。没有 Host 实现，不能用上表冒充这些门。
+
+## 4. §8.2–§8.4 其余硬门
+
+| 门 | 状态 |
+|---|---|
+| mock LLM + 真实 DSH agent loop 未达线零摘要/达线事件顺序/摘要复测/剪枝省摘要 | 未验证（P3 未开始） |
+| 与 official 差分、切换/溢出/取消/失败/并发/锁/手动 `/compact` | 未验证 |
+| 重启、中断、fork/resume、旧检查点、多会话与卸载回滚 | 未验证 |
+| UI 三读数/顺序/窄宽/主题/键盘/aria/截图 | 未实现 |
+| 运行时网络调用 0、新增模型调用 0 | 纯策略无网络/无模型依赖；宿主运行未实现所以只做到静态范围 |
+| projection/日志泄漏扫描 | 纯策略只接受数值/任务 id；尚无日志或投影写入面 |
+| MATLAB 固定四组成本/摘要/活跃/保留预算 | 已报告，见仿真报告；默认策略小任务目标失败 |
+| 成本权重 ±20%、需求 ±25%、鲁棒性 | 已跑 48 行；默认策略小任务方向不稳健，失败 |
+| 真实模型质量 | 未测；不宣称提升智力 |
+
+## 5. 隔离与可回滚现状
+
+- 未调用 `plugin_manager` 安装/启停，未写 `cordis.patch.yml`，未改 DSH 安装目录、系统提示、工具或模型参数。
+- `node_modules/@deepseek-ai` 是本地开发 junction，指向已安装包，仅用于只读导入/类型解析，已被 gitignore；不进入 npm tarball。
+- 没有可启用服务、定时器、DOM 或 profile 状态需要回滚；回滚开发改动就是删除本工作区独立包，用户 DSH 未变。
+- 未来安装/回滚步骤尚未实测，因此不提供“已验证一键安装”的假命令；需要 P2/P3 通过后的隔离 profile 操作手册。
+
+## 6. 当前不能签收的原因
+
+P1 数值标定目标与耦合映射在合成模型里冲突；变异审计只覆盖 mapping；P2–P4 未开始。任何将当前版本称为“自适应插件已完成/已安装/可用”的表述都与证据不符。
+

@@ -59,19 +59,22 @@ test('parameter fingerprint is stable, canonical, and sensitive to calibration c
 })
 
 test('continuous mapping exposes raw curve values and validates its numeric domain', () => {
-  const mid = continuousTarget(0.175 * DESKTOP_ROUTE.W, DESKTOP_ROUTE.W)
+const mid = continuousTarget(0.175 * DESKTOP_ROUTE.W, DESKTOP_ROUTE.W)
   assert.ok(Math.abs(mid.alpha - 0.55) < 1e-12)
   assert.ok(Math.abs(mid.rho - 0.15) < 1e-12)
   assert.ok(Math.abs(mid.s - 0.5) < 1e-12 && Math.abs(mid.u - 0.5) < 1e-12)
   assert.equal(continuousTarget(0, DESKTOP_ROUTE.W).alpha, 0.4)
   assert.equal(continuousTarget(2 * DESKTOP_ROUTE.W, DESKTOP_ROUTE.W).rho, 0.2)
   for (const bad of [-1, NaN, Infinity, '1']) {
-    assert.throws(() => mapDemandToTarget(bad as number, 100), RangeError)
-    assert.throws(() => continuousTarget(bad as number, 100), RangeError)
-    assert.throws(() => mapDemandToTarget(1, bad as number), RangeError)
-    assert.throws(() => continuousTarget(1, bad as number), RangeError)
+    assert.throws(() => mapDemandToTarget(bad as number, 100), /^RangeError: demand: must be finite and >= 0$/)
+    assert.throws(() => continuousTarget(bad as number, 100), /^RangeError: demand: must be finite and >= 0$/)
+    assert.throws(() => mapDemandToTarget(1, bad as number), /^RangeError: window: must be finite and > 0$/)
+    assert.throws(() => continuousTarget(1, bad as number), /^RangeError: window: must be finite and > 0$/)
   }
-  for (const bad of [0, -5, NaN, Infinity, '10']) assert.throws(() => mapDemandToTarget(1, bad as number), RangeError)
+  for (const bad of [0, -5, NaN, Infinity, '10']) {
+    assert.throws(() => mapDemandToTarget(1, bad as number), /^RangeError: window: must be finite and > 0$/)
+    assert.throws(() => continuousTarget(1, bad as number), /^RangeError: window: must be finite and > 0$/)
+  }
   assert.equal(mapDemandToTarget(Number.MAX_SAFE_INTEGER, 1).alphaTenths, 700)
 })
 

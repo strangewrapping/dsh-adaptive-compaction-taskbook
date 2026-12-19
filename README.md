@@ -1,0 +1,43 @@
+# dsh-adaptive-compaction
+
+AC-TASKBOOK-001 的实现工作区。当前版本是 **0.1.0-dev.1：P0 完成、P1 纯策略核心完成、MATLAB 标定门未通过**。因此按任务书“未过门不进入下一阶段”，尚未注册 Host 服务、会话投影或 Client pill，也没有改动任何 DSH profile。
+
+## 现在能运行什么
+
+```powershell
+npm ci
+npm run typecheck
+npm run build
+npm test
+npm run coverage
+```
+
+`npm test` 不启动 DSH、不访问网络。纯策略包从 [src/policy/index.ts](src/policy/index.ts) 导出，构建产物在 `dist/`。测试覆盖 M-01～M-10 及异常输入；`npm run coverage` 的硬阈值是 branches/lines/functions/statements 全部 ≥95%。本环境实测 statements/lines/functions 100%，branches 99.63%。
+
+MATLAB R2024a 仿真位于 [simulation/adaptive_compaction_sim.m](simulation/adaptive_compaction_sim.m)，固定种子结果和图表在 [simulation/output](simulation/output)。复跑时先把工作目录置于工作区，再运行该脚本；不要用 Python 代替数值标定。
+
+## 交付边界
+
+| 里程碑 | 状态 | 产物 / 证据 |
+|---|---|---|
+| P0 规格与探针 | 完成 | [ADR-0001](docs/adr/ADR-0001-backend-reuse.md)、[policy-spec v1](docs/policy-spec-v1.md)、[探针脚本](docs/probes/p0-probe.mjs)、[探针结果](docs/probes/p0-result.json) |
+| P1 纯策略核心 | 代码完成，硬门通过 | [src/policy](src/policy)、[test/policy](test/policy)、`coverage/coverage-summary.json` |
+| P1 MATLAB 标定 | **硬门失败** | [仿真报告](docs/SIMULATION_REPORT.md)：默认策略小任务场景成本只降 0.26%、活跃上下文只降 1.12%，摘要数反增 15.22%；108 点标定网格无一通过目标 1 |
+| P2 shadow 投影 / UI | 未开始 | P1 标定门未过；任务书禁止越门实现 |
+| P3 active 后端 | 未开始；未安装 | 需要 P2 证据及独立隔离环境；未触碰 desktop profile |
+| P4 发布 | 不满足发布门 | 仅开发基线，不是可安装插件发行版 |
+
+完整硬门逐项状态见 [ACCEPTANCE.md](docs/ACCEPTANCE.md)。没有把“固定 40/10 更便宜”冒充自适应策略通过：固定档位摘要数增加 89.1%，且不满足动态性要求。
+
+## 当前模型
+
+只使用本地可重放统计，不调用 LLM、不发网络请求。`D_i` 是任务内新进入模型可见表面的 token 需求；合格历史样本的算术平均映射为 `alpha*`、`rho*`，再经整数十分位量化、上升死区、逐任务冷却和容量封顶得到 `(T,R)`。公式、状态字段与决策顺序以 [policy-spec-v1.md](docs/policy-spec-v1.md) 为准。
+
+## 下一步的硬前提
+
+当前结果不是调一个阈值就能交差：固定映射下，降低 `T` 节省携带成本会同步降低原文保留并缩短两次压缩间的新增容量，摘要次数上升；把参数留在摘要 ≤+10% 的区域，节省又远低于 8%/10%。需要先做需求评审，选择不破坏三项冲突指标的可标定自由度（例如允许 `rho` 与 `alpha` 部分解耦，或修订摘要次数目标），再重跑本仿真和 MATLAB 标定。不得通过修改验收文字或换成 Python 仿真来“通过”。
+
+## 许可证
+
+本项目原创代码采用 [MIT](LICENSE)。未复制或再分发 `@deepseek-ai/*` 源码；兼容性依据来自本机安装包的只读检查。见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+

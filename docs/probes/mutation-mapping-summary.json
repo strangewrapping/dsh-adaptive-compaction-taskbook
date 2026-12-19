@@ -1,0 +1,15 @@
+{
+  "tool": "StrykerJS 9.6.1",
+  "runner": "command: node scripts/run-tests.mjs test/policy",
+  "scope": [
+    "src/policy/mapping.ts"
+  ],
+  "mutantsDetected": 78,
+  "killed": 78,
+  "survived": 0,
+  "timeout": 0,
+  "noCoverage": 0,
+  "errors": 0,
+  "score": 100,
+  "note": "Focused bounded audit after hardening messages and redundant typeof branches; core.ts/route.ts/spec.ts not in this Stryker scope. Full coverage gate is separate."
+}
