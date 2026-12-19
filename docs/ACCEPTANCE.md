@@ -1,6 +1,6 @@
 # 验收证据索引（开发中，不是发布通过报告）
 
-基线：[任务书 v0.2](../dsh-adaptive-compaction-taskbook-v0.2.md) 已于 2026-12-19 获批准并**向前生效**；DSH `0.3.0-rc.2`，MATLAB R2024a。历史 [v0.1](../dsh-adaptive-compaction-taskbook.md) 与全部旧结果保留原判据。当前开发包仍为 `0.1.0-dev.3`。**状态：v0.2 分层需求口径已生效；阶段 A 锁 [V02-A-LOCK-001](v0.2/stage-a-lock.md) 生效；阶段 C 作者侧完成，576个指纹 Sdev 全护栏通过0，未运行 Sval/确认/D；独立审批重算47项实体哈希全部匹配并同意停C，未重跑 MATLAB、未关闭阶段B，见[探索记录](v0.2/stage-c-exploration.md)、[审批归档](reviews/2026-12-19-independent-stage-c-review.md)、[再核对决议](reviews/2026-12-19-stage-c-regate-and-option-a-resolution.md)。需求方选 A：仅限一次窄范围新机制，同时启动独立阶段B；尚未批准立即搜索。作者已提交[PTPP提案](v0.2/mechanism-proposal-002.md)与[V02-A-LOCK-002草案](v0.2/stage-a-lock-002-draft.md)，均未签、未写C2代码、未跑新MATLAB。P1-Code 待独立复验；P1-Perf 是历史基线；P1 整体未签收；P2/P3 未获授权；F3-057/F1-209/P7 禁止默认、shadow、active；profile 未修改。** 现行变异门为审计后工具检出率 `(K+T_m)/664 ≥95%`（旧95%覆盖率不能推成 assertion-killed 门），原始630 Killed/31 Timeout/3 Survived，审计分待复跑；外部可信时间凭证未取得。MATLAB R2024a 历史执行正常完成。旧版 `0.1.0-dev.1` / `794f1b1`、`0.1.0-dev.2` / `57b23e8` 只归档。
+基线：[任务书 v0.2](../dsh-adaptive-compaction-taskbook-v0.2.md)；DSH `0.3.0-rc.2`，MATLAB R2024a；当前包 `0.1.0-dev.3`。**状态：`V02-A-LOCK-001` 阶段C探索已完成并停C；独立审批重算47项实体哈希全匹配（只证完整性）；[V02-A-LOCK-002](v0.2/stage-a-lock-002.md) 已按“修改后批准”修订并正式锁定，授权PTPP C2事件归因/固定10档窄探索；当前尚无C2结果。** PTPP修订提案/草案哈希见锁。P1-Code待独立B；变异门 `(K+T_m)/664≥95%`，原始630K/31Timeout/3Survived审计分待定；P1整体未签收；P2/P3未授权；F3-057/F1-209/P7禁默认/shadow/active；profile未改；历史结果不改写。详见[阶段C记录](v0.2/stage-c-exploration.md)、[审批归档](reviews/2026-12-19-independent-stage-c-review.md)、[再核对决议](reviews/2026-12-19-stage-c-regate-and-option-a-resolution.md)。
 
 ## 1. 里程碑门
 
@@ -17,7 +17,7 @@
 | P1-Perf / v1 MATLAB 历史标定 | **按 v0.1 原硬门失败：执行正常，模型结果未达标；v0.2 不改写历史** | `docs/SIMULATION_REPORT.md`、`simulation/output/results.json`：R2024a 正常 exit 0 并产出结果。默认策略小任务成本只降0.26%、活跃只降1.12%、摘要增15.22%；两轮204候选无一同时达标。P7为探索性、整体未过旧门，禁止默认/shadow/active。v0.2 下这些数据仍是历史失败基线；新候选按已签分层护栏评审，尚待A锁定后探索 |
 | P1 整体 / P2-Entry | **未签收、未表决** | P1-Code 等独立B，P1-Perf 单独审阅；P2-Entry 另行决定，须有冻结候选规格、适用护栏结论和隔离验证方案 |
 | 阶段 C 探索研究 | **停C已获同意；哈希完整性已独立重算47/47匹配** | [阶段 C 探索记录](v0.2/stage-c-exploration.md)、[再核对决议](reviews/2026-12-19-stage-c-regate-and-option-a-resolution.md)；576指纹、P01通过108、追加P02–P08全通过0；Sval0、无确认；81X仅报告；哈希匹配只证完整性，不证计算正确/不替代MATLAB重跑或B |
-| 后续 A / 新锁 | **仅提案；待需求方批准具体锁** | [PTPP](v0.2/mechanism-proposal-002.md)、[V02-A-LOCK-002草案](v0.2/stage-a-lock-002-draft.md)：单一实时高压触发保护性临时升档、冻结D1、qOn十值、不改R、不调旧guard、先事件归因、预算10指纹；Sdev全护栏0立即B；现未授权写C2代码或运行MATLAB |
+| 后续 A / V02-A-LOCK-002 | **正式锁定生效；C2已获授权，结果未产生** | [正式锁](v0.2/stage-a-lock-002.md)锁定修订[PTPP](v0.2/mechanism-proposal-002.md)与[草案Rev.2](v0.2/stage-a-lock-002-draft.md)：语义X不写D1持久状态；先实际触发机会回放，H集零可作用转B；冻结D1/qOn十值，不改R/旧guard；保护点逐点高档R；固定10全量评估，Sdev全护栏0立即B；无确认/D/P2/P3授权 |
 | P2 shadow | 未获授权、未开始 | v0.2 明确不授权；无投影、无日志写入、无 client pill |
 | P3 active | 未获授权、未开始 | 无 active 引擎文件，无安装或 profile 修改 |
 | P4 发布 | 不满足 | 仅源码/策略库开发包，不是可安装插件发行版 |
