@@ -5,7 +5,7 @@
 - 源码：[simulation/adaptive_compaction_sim.m](../simulation/adaptive_compaction_sim.m)
 - 机器可读结果：[results.json](../simulation/output/results.json)、[主结果](../simulation/output/main_results.csv)、[默认策略敏感性](../simulation/output/sensitivity.csv)、[锚点网格](../simulation/output/calibration_anchor_grid.csv)、[滞回网格](../simulation/output/calibration_hysteresis_grid.csv)、[变更请求探针网格](../simulation/output/calibration_grid.csv)、[候选验证](../simulation/output/proposal_results.csv)、[候选敏感性](../simulation/output/proposal_sensitivity.csv)、[作者声明的事后确认结果](../simulation/output/confirm_results.csv)、[确认敏感性](../simulation/output/confirm_sensitivity.csv)
 - 图：[成本/活跃上下文](../simulation/output/cost_and_context.png)、[默认敏感性](../simulation/output/sensitivity_cost_ratios.png)、[变更请求探针网格](../simulation/output/calibration_grid.png)、[策略轨迹](../simulation/output/policy_trajectory.png)
-- 结论：**本报告记录的是 v0.1 原硬门下的历史结果，P1 标定硬门未通过。** 默认 policy-spec v1 没有达到小任务场景的三项门槛，高需求场景打断任务比例也微幅变差；在冻结映射内两轮 204 个候选无一同时通过。第三阶段仅做**未应用的变更请求探针**：解耦保留曲线后出现改善小任务均值的候选，但在作者事后命名的确认种子上高需求打断比例仍略差、需求 -25% 时摘要护栏失效，部分扰动下高需求打断反转；该确认没有第三方时间戳，证据级别为探索性，整体未通过，不足以改写规格或进入默认、shadow、active。上述否定仅适用于本报告指定的合成模型、v1 映射与已扫描参数域，不证明长期目标理论上不可达，也不能归为测试问题或 MATLAB 执行失败。任务书 v0.2 已获批准并向前生效，但不倒写本报告的模型、判据或结论；新研究以 [v0.2 阶段 A 草案](v0.2/stage-a-protocol-draft.md) 为准且尚未启动。
+- 结论：**本报告记录的是 v0.1 原硬门下的历史结果，P1 标定硬门未通过。** 默认 policy-spec v1 没有达到小任务场景的三项门槛，高需求场景打断任务比例也微幅变差；在冻结映射内两轮 204 个候选无一同时通过。第三阶段仅做**未应用的变更请求探针**：解耦保留曲线后出现改善小任务均值的候选，但在作者事后命名的确认种子上高需求打断比例仍略差、需求 -25% 时摘要护栏失效，部分扰动下高需求打断反转；该确认没有第三方时间戳，证据级别为探索性，整体未通过，不足以改写规格或进入默认、shadow、active。上述否定仅适用于本报告指定的合成模型、v1 映射与已扫描参数域，不证明长期目标理论上不可达，也不能归为测试问题或 MATLAB 执行失败。任务书 v0.2 已获批准并向前生效，但不倒写本报告的模型、判据或结论；v0.2 的[阶段 A 已锁](v0.2/stage-a-lock.md)、[阶段 C 作者侧探索已完成](v0.2/stage-c-exploration.md)并保留本报告全部旧输出。
 
 ## 1. 模型边界与动态
 
@@ -118,6 +118,6 @@
 
 ## 6. 决策与当前状态
 
-1. **需求等级已批准。** 2026-12-19 需求方批准 [任务书 v0.2](../dsh-adaptive-compaction-taskbook-v0.2.md) 并向前生效：[RFC-0001 §0 决议](rfc/RFC-0001-policy-spec-v2.md#0-正式需求等级决议已批准)记录小任务成本/平均活跃为 Pareto 优化目标，摘要频率、高需求打断/阈值/保留/成本为候选准入护栏，运行安全与代码正确性为硬约束。需求方已批准准备阶段 A；[A 冻结协议草案](v0.2/stage-a-protocol-draft.md)尚未锁定，阶段 C 未启动。本报告保留 policy-spec v1 结果作为历史失败基线，不改默认参数或指纹，不把 P7 重解释为通过。
-2. **A 锁定后再做可证伪分解。** 草案建议冻结 `M0` 主模型、护栏扰动 `P01–P08`、外部假设三水平全因子 `X-family`、开发4种子/验证3种子/确认5种子隔离、`DY-01` 动态夹具与600指纹探索预算。阶段 C 拟逐项审计 MATLAB/TypeScript、比较 v1/仅解耦/仅守卫/组合，再分别做固定模型变策略与固定策略变模型；Pareto 保留全部点与护栏违规标记。以上是新草案，不是已运行结果。
+1. **需求等级已批准且阶段 A 已锁。** 2026-12-19 需求方批准 [任务书 v0.2](../dsh-adaptive-compaction-taskbook-v0.2.md) 并向前生效：[RFC-0001 §0 决议](rfc/RFC-0001-policy-spec-v2.md#0-正式需求等级决议已批准)记录小任务成本/平均活跃为 Pareto 优化目标，摘要频率、高需求打断/阈值/保留/成本为候选准入护栏，运行安全与代码正确性为硬约束。阶段 A 锁文件 [V02-A-LOCK-001](v0.2/stage-a-lock.md)已生效；作者侧阶段 C 按锁在 MATLAB R2024a 完成576指纹探索，0个在 Sdev 全护栏通过，未运行 Sval、无确认候选，详见[阶段 C 记录](v0.2/stage-c-exploration.md)。本报告保留 policy-spec v1 历史失败基线，不改默认参数/源码/指纹，不把 P7 或任何近失点重解释为通过。
+2. **作者侧探索结果已记录。** 新实验器复现 M0/v1，449个量化输入与30任务轨迹 MATLAB/TS 行为差0，`DY-01` v1 资格通过；F1仅解耦216、F2仅守卫120、F3组合240共576不同指纹在 Sdev P01 通过108个，但追加 P02–P08 后无全护栏通过。唯一描述性 Pareto 点 F1-209 违反摘要/打断护栏；近失点 F3-057 仍失败高需求 P07/P08 打断。81个X变体只报告外部敏感性，不能改护栏或当确认。原始证据见[阶段 C 记录](v0.2/stage-c-exploration.md)，待独立评审核对。
 3. **保持门禁。** 确认集、强制 P2/P3 或授权安装均未批准：P7 继续禁止默认/shadow/active；P1-Code 由独立复验 B，P1-Perf 单列，D 须新候选、独立保管的新种子、冻结 manifest、外部可信时间凭证和单独批准。固定官方/40-10/70-20只作对照；真实账单、记忆质量、用户体验未验证，不能从合成标量模型外推。

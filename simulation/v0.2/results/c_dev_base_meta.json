@@ -1,0 +1,13 @@
+{
+  "stage": "C-step1-Sdev-P01",
+  "seeds": [
+    7.33452679E+8,
+    5.81152331E+8,
+    1.544655489E+9,
+    3.329710623E+9
+  ],
+  "candidateCount": 576,
+  "uniqueFingerprints": 576,
+  "elapsedSec": 554.9605531,
+  "note": "Author exploratory screen on Sdev base only; basePass is not final eligibility."
+}

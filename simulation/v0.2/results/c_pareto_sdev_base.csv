@@ -1,0 +1,2 @@
+id,family,fingerprint,xLo,xHi,rhoStartU,rhoGain,deltaUp,guardMode,guardWindow,guardOn,guardOff,smallCostRatio,smallActiveRatio,smallSummaryRatio,highCostRatio,highInterruptCand,highInterruptOff,basePass,pareto
+F1-209,F1,d55afa5243c88214a0e0657607b4a7d18365944c04df668fedc55d678ab4ee83,0.07,0.46,0.82,60,5,none,8,1,0,0.828359319157825,0.775677317376999,1.23188405797101,0.999566953498366,0.873214285714286,0.869642857142857,0,1

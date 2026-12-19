@@ -1,6 +1,6 @@
 # 验收证据索引（开发中，不是发布通过报告）
 
-基线：[任务书 v0.2](../dsh-adaptive-compaction-taskbook-v0.2.md) 已于 2026-12-19 获批准并**向前生效**；DSH `0.3.0-rc.2`，MATLAB R2024a。历史 [v0.1](../dsh-adaptive-compaction-taskbook.md) 与全部旧结果保留原判据。当前开发包仍为 `0.1.0-dev.3`。**状态：v0.2 分层需求口径已生效；需求方已批准阶段 A，锁文件 [V02-A-LOCK-001](v0.2/stage-a-lock.md) 生效，阶段 C 获准在锁内探索，结果见[探索记录](v0.2/stage-c-exploration.md)；P1-Code 待独立复验；P1-Perf 是历史基线；P1 整体未签收；P2/P3 未获授权；P7 禁止默认、shadow、active；profile 未修改。** 变异门已是审计后工具检出率 `(K+T_m)/664 ≥95%`，当前只有原始 `630 Killed + 31 Timeout + 3 Survived`，复跑取证后分数待定；外部可信时间凭证未取得。MATLAB R2024a 历史执行正常完成，未达 v0.1 目标不是执行失败。旧版 `0.1.0-dev.1` / `794f1b1`、`0.1.0-dev.2` / `57b23e8` 只归档。
+基线：[任务书 v0.2](../dsh-adaptive-compaction-taskbook-v0.2.md) 已于 2026-12-19 获批准并**向前生效**；DSH `0.3.0-rc.2`，MATLAB R2024a。历史 [v0.1](../dsh-adaptive-compaction-taskbook.md) 与全部旧结果保留原判据。当前开发包仍为 `0.1.0-dev.3`。**状态：v0.2 分层需求口径已生效；阶段 A 锁文件 [V02-A-LOCK-001](v0.2/stage-a-lock.md) 生效；作者侧阶段 C 探索完成，576个锁定网格指纹0个在 Sdev 全护栏通过，Sval未运行、无确认候选，按定义域穷尽停在C待独立评审核对，见[探索记录](v0.2/stage-c-exploration.md)；P1-Code 待独立复验；P1-Perf 是历史基线；P1 整体未签收；P2/P3 未获授权；P7 禁止默认、shadow、active；profile 未修改。** 变异门已是审计后工具检出率 `(K+T_m)/664 ≥95%`，当前只有原始 `630 Killed + 31 Timeout + 3 Survived`，复跑取证后分数待定；外部可信时间凭证未取得。MATLAB R2024a 历史执行正常完成，未达 v0.1 目标不是执行失败。旧版 `0.1.0-dev.1` / `794f1b1`、`0.1.0-dev.2` / `57b23e8` 只归档。
 
 ## 1. 里程碑门
 
@@ -16,7 +16,7 @@
 | P1-Code 变异测试 | **口径已签：审计后工具检出率 ≥95%；结果待独立复跑，未签收** | v0.2 定义 `N=664`，`K` 为最终 Killed，`T_m` 为隔离确认由变异导致的不终止，`T_i` 未决不获检出信用，审计分 `(K+T_m)/N`；`K/N` 单列。历史原始：630 Killed、31 Timeout、3 Survived；原始 detected 661/664=99.55%，严格 Killed/N=630/664=94.88%。按新门至少631检出。独立复验者须隔离复跑31 timeout并逐项审查 survivor；现有3项作者等价解释尚未获签认。仍须由 A-05 锁定并实际完成取证，不能预报审计通过。证据 `docs/probes/mutation-full-summary.json`、`mutation-dev3-timeouts.json`、`stryker-full-dev3.log` |
 | P1-Perf / v1 MATLAB 历史标定 | **按 v0.1 原硬门失败：执行正常，模型结果未达标；v0.2 不改写历史** | `docs/SIMULATION_REPORT.md`、`simulation/output/results.json`：R2024a 正常 exit 0 并产出结果。默认策略小任务成本只降0.26%、活跃只降1.12%、摘要增15.22%；两轮204候选无一同时达标。P7为探索性、整体未过旧门，禁止默认/shadow/active。v0.2 下这些数据仍是历史失败基线；新候选按已签分层护栏评审，尚待A锁定后探索 |
 | P1 整体 / P2-Entry | **未签收、未表决** | P1-Code 等独立B，P1-Perf 单独审阅；P2-Entry 另行决定，须有冻结候选规格、适用护栏结论和隔离验证方案 |
-| 阶段 C 探索研究 | **已获准在锁内探索；结果不是确认** | [阶段 C 探索记录](v0.2/stage-c-exploration.md)；只报告探索性证据，有限未达标不外推不可达；不自动进入 D/default |
+| 阶段 C 探索研究 | **作者侧完成，0个全护栏候选；停C待独立评审** | [阶段 C 探索记录](v0.2/stage-c-exploration.md)；F1/F2/F3共576指纹、Sdev P01通过108、追加P02–P08全通过0；Sval 0次；81个X变体仅作者侧报告；不外推理论不可达，不进入D/default |
 | P2 shadow | 未获授权、未开始 | v0.2 明确不授权；无投影、无日志写入、无 client pill |
 | P3 active | 未获授权、未开始 | 无 active 引擎文件，无安装或 profile 修改 |
 | P4 发布 | 不满足 | 仅源码/策略库开发包，不是可安装插件发行版 |

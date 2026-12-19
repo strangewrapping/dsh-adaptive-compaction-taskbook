@@ -31,6 +31,6 @@ DSH committed events ──► Host pricing observer ──► plugin numeric st
 
 ## 继续开发的前置条件
 
-需求方已批准 [任务书 v0.2](../dsh-adaptive-compaction-taskbook-v0.2.md)，采用分层门并向前生效：小任务成本与平均活跃上下文是 Pareto 优化目标；摘要频率、高需求打断/阈值/保留/成本是候选准入护栏；运行安全与正确性是硬约束。v1 的 MATLAB 合成模型结果、204 点与 P7 保留原模型/判据/结论，R2024a 历史执行正常。阶段 A 的[冻结协议草案](v0.2/stage-a-protocol-draft.md)已提交但未锁定，阶段 C 新搜索与模型敏感性因此尚未启动；未锁定前不把任何未满足签署护栏的参数包装成 shadow 或 active 交付。
+需求方已批准 [任务书 v0.2](../dsh-adaptive-compaction-taskbook-v0.2.md)，采用分层门并向前生效：小任务成本与平均活跃上下文是 Pareto 优化目标；摘要频率、高需求打断/阈值/保留/成本是候选准入护栏；运行安全与正确性是硬约束。阶段 A 已锁定 [V02-A-LOCK-001](v0.2/stage-a-lock.md)。作者侧阶段 C 在 [MATLAB v0.2 隔离实验器](../simulation/v0.2/README.md)中完成探索：复现 M0/v1、核对 MATLAB/TS 行为、跑通 DY-01；576个指纹中无一个在 Sdev 上通过全护栏，故 Sval、确认和任何 v2 TS 实现均未启动。探索结论与边界见[阶段 C 记录](v0.2/stage-c-exploration.md)；没有把候选接入 Host，也没有改默认或 profile。
 
 目前唯一已有的研究探针仍是仿真中的 `rho` 解耦形状（报告 §5.1）：P7 在作者事后命名的确认种子均值上改善小任务指标，但整体未过旧门，高需求打断差0.48pp，需求−25%时摘要护栏失效，部分扰动下高需求打断反转。它没有写入 TypeScript 默认或规格，指纹未变；不得进入默认、shadow 或 active。v0.2 允许在 A 锁定后探索解耦、摘要守卫、锚点/滞回/控制律和模型外部假设，但任何新候选须先通过已签安全硬约束、动态资格和准入护栏，才可成为确认候选；不能外推为理论不可达。

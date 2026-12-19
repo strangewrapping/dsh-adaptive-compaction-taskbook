@@ -1,0 +1,16 @@
+{
+  "stage": "C-Xfamily-report-only",
+  "variants": 81,
+  "seeds": [
+    7.33452679E+8,
+    5.81152331E+8,
+    1.544655489E+9,
+    3.329710623E+9
+  ],
+  "strategies": [
+    "official",
+    "v1_adaptive",
+    "F3_057_exploratory"
+  ],
+  "elapsedSec": 189.5158381
+}

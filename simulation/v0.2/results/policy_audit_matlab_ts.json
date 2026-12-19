@@ -1,0 +1,13 @@
+{
+  "stage": "C0-author-cross-language-audit",
+  "matlabVersion": "24.1.0.2537033 (R2024a)",
+  "policy": "policy-spec-v1",
+  "quantCases": 449,
+  "trajectoryTasks": 30,
+  "maxQuantizedLevelDiff": 0,
+  "maxStateLevelDiffTenths": 0,
+  "maxTRDiffTokens": 0,
+  "mismatchCount": 0,
+  "mismatches": [],
+  "note": "Author-side mirror comparison on valid normal tasks; not independent approval and not a review of unimplemented v2 candidates."
+}

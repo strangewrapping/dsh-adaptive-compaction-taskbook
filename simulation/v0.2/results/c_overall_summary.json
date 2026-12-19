@@ -1,0 +1,27 @@
+{
+  "stage": "C-exploratory-summary",
+  "candidates": 576,
+  "familyCounts": {
+    "F1": 216,
+    "F2": 120,
+    "F3": 240
+  },
+  "sdevBasePass": 108,
+  "sdevFullPass": 0,
+  "svalRuns": 0,
+  "confirmationCandidates": 0,
+  "paretoPointCount": 1,
+  "paretoIds": "F1-209",
+  "smallCostRatioRange": [
+    0.828359319157825,
+    1.01212021766065
+  ],
+  "smallActiveRatioRange": [
+    0.775677317376999,
+    1.00896476748655
+  ],
+  "smallSummaryRatioRange": [
+    0.956521739130435,
+    1.2463768115942
+  ]
+}

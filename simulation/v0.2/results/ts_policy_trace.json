@@ -1,0 +1,3066 @@
+{
+  "schema": "adaptive-compaction-policy-trace-v1",
+  "source": "dist/policy/index.js built from frozen dev.3 source 391deb0",
+  "route": {
+    "key": "deepseek-account/deepseek-flash",
+    "W": 1048576,
+    "O": 256000
+  },
+  "policyFingerprint": "c6f540ce76772e4e",
+  "quant": [
+    {
+      "D": 0,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 1000,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 12500,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 52428,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 52429,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 65536,
+      "alphaTenths": 402,
+      "rhoTenths": 101
+    },
+    {
+      "D": 131072,
+      "alphaTenths": 465,
+      "rhoTenths": 122
+    },
+    {
+      "D": 262144,
+      "alphaTenths": 669,
+      "rhoTenths": 190
+    },
+    {
+      "D": 314573,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 419430,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 524288,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 628000,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 734003,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 786432,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 917504,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1048576,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1100000,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 2097152,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 52428.8,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 366001.25,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 0,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 4194,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 8389,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 12583,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 16777,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 20972,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 25166,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 29360,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 33554,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 37749,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 41943,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 46137,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 50332,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 54526,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 58720,
+      "alphaTenths": 401,
+      "rhoTenths": 100
+    },
+    {
+      "D": 62915,
+      "alphaTenths": 401,
+      "rhoTenths": 100
+    },
+    {
+      "D": 67109,
+      "alphaTenths": 403,
+      "rhoTenths": 101
+    },
+    {
+      "D": 71303,
+      "alphaTenths": 404,
+      "rhoTenths": 101
+    },
+    {
+      "D": 75497,
+      "alphaTenths": 407,
+      "rhoTenths": 102
+    },
+    {
+      "D": 79692,
+      "alphaTenths": 409,
+      "rhoTenths": 103
+    },
+    {
+      "D": 83886,
+      "alphaTenths": 412,
+      "rhoTenths": 104
+    },
+    {
+      "D": 88080,
+      "alphaTenths": 415,
+      "rhoTenths": 105
+    },
+    {
+      "D": 92275,
+      "alphaTenths": 419,
+      "rhoTenths": 106
+    },
+    {
+      "D": 96469,
+      "alphaTenths": 423,
+      "rhoTenths": 108
+    },
+    {
+      "D": 100663,
+      "alphaTenths": 427,
+      "rhoTenths": 109
+    },
+    {
+      "D": 104858,
+      "alphaTenths": 431,
+      "rhoTenths": 110
+    },
+    {
+      "D": 109052,
+      "alphaTenths": 436,
+      "rhoTenths": 112
+    },
+    {
+      "D": 113246,
+      "alphaTenths": 441,
+      "rhoTenths": 114
+    },
+    {
+      "D": 117441,
+      "alphaTenths": 446,
+      "rhoTenths": 115
+    },
+    {
+      "D": 121635,
+      "alphaTenths": 452,
+      "rhoTenths": 117
+    },
+    {
+      "D": 125829,
+      "alphaTenths": 457,
+      "rhoTenths": 119
+    },
+    {
+      "D": 130023,
+      "alphaTenths": 463,
+      "rhoTenths": 121
+    },
+    {
+      "D": 134218,
+      "alphaTenths": 469,
+      "rhoTenths": 123
+    },
+    {
+      "D": 138412,
+      "alphaTenths": 476,
+      "rhoTenths": 125
+    },
+    {
+      "D": 142606,
+      "alphaTenths": 482,
+      "rhoTenths": 127
+    },
+    {
+      "D": 146801,
+      "alphaTenths": 489,
+      "rhoTenths": 130
+    },
+    {
+      "D": 150995,
+      "alphaTenths": 495,
+      "rhoTenths": 132
+    },
+    {
+      "D": 155189,
+      "alphaTenths": 502,
+      "rhoTenths": 134
+    },
+    {
+      "D": 159384,
+      "alphaTenths": 509,
+      "rhoTenths": 136
+    },
+    {
+      "D": 163578,
+      "alphaTenths": 516,
+      "rhoTenths": 139
+    },
+    {
+      "D": 167772,
+      "alphaTenths": 523,
+      "rhoTenths": 141
+    },
+    {
+      "D": 171966,
+      "alphaTenths": 530,
+      "rhoTenths": 143
+    },
+    {
+      "D": 176161,
+      "alphaTenths": 537,
+      "rhoTenths": 146
+    },
+    {
+      "D": 180355,
+      "alphaTenths": 545,
+      "rhoTenths": 148
+    },
+    {
+      "D": 184549,
+      "alphaTenths": 552,
+      "rhoTenths": 151
+    },
+    {
+      "D": 188744,
+      "alphaTenths": 559,
+      "rhoTenths": 153
+    },
+    {
+      "D": 192938,
+      "alphaTenths": 566,
+      "rhoTenths": 155
+    },
+    {
+      "D": 197132,
+      "alphaTenths": 573,
+      "rhoTenths": 158
+    },
+    {
+      "D": 201327,
+      "alphaTenths": 580,
+      "rhoTenths": 160
+    },
+    {
+      "D": 205521,
+      "alphaTenths": 587,
+      "rhoTenths": 162
+    },
+    {
+      "D": 209715,
+      "alphaTenths": 594,
+      "rhoTenths": 165
+    },
+    {
+      "D": 213910,
+      "alphaTenths": 601,
+      "rhoTenths": 167
+    },
+    {
+      "D": 218104,
+      "alphaTenths": 608,
+      "rhoTenths": 169
+    },
+    {
+      "D": 222298,
+      "alphaTenths": 615,
+      "rhoTenths": 172
+    },
+    {
+      "D": 226492,
+      "alphaTenths": 621,
+      "rhoTenths": 174
+    },
+    {
+      "D": 230687,
+      "alphaTenths": 628,
+      "rhoTenths": 176
+    },
+    {
+      "D": 234881,
+      "alphaTenths": 634,
+      "rhoTenths": 178
+    },
+    {
+      "D": 239075,
+      "alphaTenths": 640,
+      "rhoTenths": 180
+    },
+    {
+      "D": 243270,
+      "alphaTenths": 645,
+      "rhoTenths": 182
+    },
+    {
+      "D": 247464,
+      "alphaTenths": 651,
+      "rhoTenths": 184
+    },
+    {
+      "D": 251658,
+      "alphaTenths": 656,
+      "rhoTenths": 185
+    },
+    {
+      "D": 255853,
+      "alphaTenths": 662,
+      "rhoTenths": 187
+    },
+    {
+      "D": 260047,
+      "alphaTenths": 666,
+      "rhoTenths": 189
+    },
+    {
+      "D": 264241,
+      "alphaTenths": 671,
+      "rhoTenths": 190
+    },
+    {
+      "D": 268435,
+      "alphaTenths": 675,
+      "rhoTenths": 192
+    },
+    {
+      "D": 272630,
+      "alphaTenths": 679,
+      "rhoTenths": 193
+    },
+    {
+      "D": 276824,
+      "alphaTenths": 683,
+      "rhoTenths": 194
+    },
+    {
+      "D": 281018,
+      "alphaTenths": 687,
+      "rhoTenths": 196
+    },
+    {
+      "D": 285213,
+      "alphaTenths": 690,
+      "rhoTenths": 197
+    },
+    {
+      "D": 289407,
+      "alphaTenths": 692,
+      "rhoTenths": 197
+    },
+    {
+      "D": 293601,
+      "alphaTenths": 695,
+      "rhoTenths": 198
+    },
+    {
+      "D": 297796,
+      "alphaTenths": 696,
+      "rhoTenths": 199
+    },
+    {
+      "D": 301990,
+      "alphaTenths": 698,
+      "rhoTenths": 199
+    },
+    {
+      "D": 306184,
+      "alphaTenths": 699,
+      "rhoTenths": 200
+    },
+    {
+      "D": 310378,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 314573,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 318767,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 322961,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 327156,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 331350,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 335544,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 339739,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 343933,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 348127,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 352322,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 356516,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 360710,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 364904,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 369099,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 373293,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 377487,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 381682,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 385876,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 390070,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 394265,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 398459,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 402653,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 406847,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 411042,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 415236,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 419430,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 423625,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 427819,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 432013,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 436208,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 440402,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 444596,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 448791,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 452985,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 457179,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 461373,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 465568,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 469762,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 473956,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 478151,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 482345,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 486539,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 490734,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 494928,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 499122,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 503316,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 507511,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 511705,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 515899,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 520094,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 524288,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 528482,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 532677,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 536871,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 541065,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 545260,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 549454,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 553648,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 557842,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 562037,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 566231,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 570425,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 574620,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 578814,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 583008,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 587203,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 591397,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 595591,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 599785,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 603980,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 608174,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 612368,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 616563,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 620757,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 624951,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 629146,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 633340,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 637534,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 641729,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 645923,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 650117,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 654311,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 658506,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 662700,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 666894,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 671089,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 675283,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 679477,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 683672,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 687866,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 692060,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 696254,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 700449,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 704643,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 708837,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 713032,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 717226,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 721420,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 725615,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 729809,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 734003,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 738198,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 742392,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 746586,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 750780,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 754975,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 759169,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 763363,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 767558,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 771752,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 775946,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 780141,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 784335,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 788529,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 792723,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 796918,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 801112,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 805306,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 809501,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 813695,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 817889,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 822084,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 826278,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 830472,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 834666,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 838861,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 843055,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 847249,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 851444,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 855638,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 859832,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 864027,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 868221,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 872415,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 876610,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 880804,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 884998,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 889192,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 893387,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 897581,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 901775,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 905970,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 910164,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 914358,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 918553,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 922747,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 926941,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 931135,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 935330,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 939524,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 943718,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 947913,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 952107,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 956301,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 960496,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 964690,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 968884,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 973079,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 977273,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 981467,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 985661,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 989856,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 994050,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 998244,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1002439,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1006633,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1010827,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1015022,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1019216,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1023410,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1027604,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1031799,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1035993,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1040187,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1044382,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1048576,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1052770,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1056965,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1061159,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1065353,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1069548,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1073742,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1077936,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1082130,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1086325,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1090519,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1094713,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1098908,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1103102,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1107296,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1111491,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1115685,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1119879,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1124073,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1128268,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1132462,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1136656,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1140851,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1145045,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1149239,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1153434,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1157628,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1161822,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1166017,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1170211,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1174405,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1178599,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1182794,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1186988,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1191182,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1195377,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1199571,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1203765,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1207960,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1212154,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1216348,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1220542,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1224737,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1228931,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1233125,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1237320,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1241514,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1245708,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1249903,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1254097,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1258291,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 0,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 810070,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 309419,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1119489,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 618838,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 118188,
+      "alphaTenths": 447,
+      "rhoTenths": 116
+    },
+    {
+      "D": 928257,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 427607,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1237676,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 737026,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 236375,
+      "alphaTenths": 636,
+      "rhoTenths": 179
+    },
+    {
+      "D": 1046445,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 545794,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 45144,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 855213,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 354563,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1164632,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 663982,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 163331,
+      "alphaTenths": 516,
+      "rhoTenths": 139
+    },
+    {
+      "D": 973401,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 472750,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1282820,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 782169,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 281519,
+      "alphaTenths": 687,
+      "rhoTenths": 196
+    },
+    {
+      "D": 1091588,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 590938,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 90287,
+      "alphaTenths": 417,
+      "rhoTenths": 106
+    },
+    {
+      "D": 900357,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 399706,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1209776,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 709125,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 208475,
+      "alphaTenths": 592,
+      "rhoTenths": 164
+    },
+    {
+      "D": 1018544,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 517894,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 17243,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 827313,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 326662,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1136732,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 636081,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 135431,
+      "alphaTenths": 471,
+      "rhoTenths": 124
+    },
+    {
+      "D": 945500,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 444850,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1254919,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 754269,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 253618,
+      "alphaTenths": 659,
+      "rhoTenths": 186
+    },
+    {
+      "D": 1063688,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 563037,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 62387,
+      "alphaTenths": 401,
+      "rhoTenths": 100
+    },
+    {
+      "D": 872456,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 371806,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1181875,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 681225,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 180574,
+      "alphaTenths": 545,
+      "rhoTenths": 148
+    },
+    {
+      "D": 990644,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 489993,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1300063,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 799412,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 298762,
+      "alphaTenths": 697,
+      "rhoTenths": 199
+    },
+    {
+      "D": 1108831,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 608181,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 107530,
+      "alphaTenths": 434,
+      "rhoTenths": 111
+    },
+    {
+      "D": 917600,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 416949,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1227019,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 726368,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 225718,
+      "alphaTenths": 620,
+      "rhoTenths": 173
+    },
+    {
+      "D": 1035787,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 535137,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 34486,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 844556,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 343905,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1153975,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 653325,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 152674,
+      "alphaTenths": 498,
+      "rhoTenths": 133
+    },
+    {
+      "D": 962744,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 462093,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1272163,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 771512,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 270862,
+      "alphaTenths": 678,
+      "rhoTenths": 193
+    },
+    {
+      "D": 1080931,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 580281,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 79630,
+      "alphaTenths": 409,
+      "rhoTenths": 103
+    },
+    {
+      "D": 889700,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 389049,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1199119,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 698468,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 197818,
+      "alphaTenths": 574,
+      "rhoTenths": 158
+    },
+    {
+      "D": 1007887,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 507237,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 6586,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 816656,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 316005,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1126075,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 625424,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 124774,
+      "alphaTenths": 456,
+      "rhoTenths": 119
+    },
+    {
+      "D": 934843,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 434193,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1244262,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 743612,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 242961,
+      "alphaTenths": 645,
+      "rhoTenths": 182
+    },
+    {
+      "D": 1053031,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 552380,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 51730,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 861799,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 361149,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1171218,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 670568,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 169917,
+      "alphaTenths": 527,
+      "rhoTenths": 142
+    },
+    {
+      "D": 979987,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 479336,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1289406,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 788755,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 288105,
+      "alphaTenths": 691,
+      "rhoTenths": 197
+    },
+    {
+      "D": 1098174,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 597524,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 96873,
+      "alphaTenths": 423,
+      "rhoTenths": 108
+    },
+    {
+      "D": 906943,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 406292,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1216362,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 715711,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 215061,
+      "alphaTenths": 603,
+      "rhoTenths": 168
+    },
+    {
+      "D": 1025130,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 524480,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 23829,
+      "alphaTenths": 400,
+      "rhoTenths": 100
+    },
+    {
+      "D": 833899,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 333248,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 1143318,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    },
+    {
+      "D": 642667,
+      "alphaTenths": 700,
+      "rhoTenths": 200
+    }
+  ],
+  "trace": [
+    {
+      "D": 10000,
+      "live": {
+        "alphaTenths": 550,
+        "rhoTenths": 150,
+        "T": 576716,
+        "R": 118886,
+        "temporaryRaised": false,
+        "coldStart": true,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 550,
+        "rhoTenths": 150,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 1,
+        "eligibleCount": 0,
+        "excludedLowCount": 1,
+        "meanEligibleD": null,
+        "T": 576716,
+        "R": 118886
+      }
+    },
+    {
+      "D": 32000,
+      "live": {
+        "alphaTenths": 550,
+        "rhoTenths": 150,
+        "T": 576716,
+        "R": 118886,
+        "temporaryRaised": false,
+        "coldStart": true,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 530,
+        "rhoTenths": 140,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 2,
+        "eligibleCount": 1,
+        "excludedLowCount": 1,
+        "meanEligibleD": {
+          "num": 32000,
+          "den": 1
+        },
+        "T": 555745,
+        "R": 110960
+      }
+    },
+    {
+      "D": 7000,
+      "live": {
+        "alphaTenths": 530,
+        "rhoTenths": 140,
+        "T": 555745,
+        "R": 110960,
+        "temporaryRaised": false,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 510,
+        "rhoTenths": 130,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 3,
+        "eligibleCount": 1,
+        "excludedLowCount": 2,
+        "meanEligibleD": {
+          "num": 32000,
+          "den": 1
+        },
+        "T": 534773,
+        "R": 103034
+      }
+    },
+    {
+      "D": 260000,
+      "live": {
+        "alphaTenths": 666,
+        "rhoTenths": 189,
+        "T": 698351,
+        "R": 149796,
+        "temporaryRaised": true,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 646,
+        "rhoTenths": 179,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 4,
+        "eligibleCount": 2,
+        "excludedLowCount": 2,
+        "meanEligibleD": {
+          "num": 292000,
+          "den": 2
+        },
+        "T": 677380,
+        "R": 141871
+      }
+    },
+    {
+      "D": 32000,
+      "live": {
+        "alphaTenths": 646,
+        "rhoTenths": 179,
+        "T": 677380,
+        "R": 141871,
+        "temporaryRaised": false,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 626,
+        "rhoTenths": 169,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 5,
+        "eligibleCount": 3,
+        "excludedLowCount": 2,
+        "meanEligibleD": {
+          "num": 324000,
+          "den": 3
+        },
+        "T": 656408,
+        "R": 133945
+      }
+    },
+    {
+      "D": 180000,
+      "live": {
+        "alphaTenths": 626,
+        "rhoTenths": 169,
+        "T": 656408,
+        "R": 133945,
+        "temporaryRaised": false,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 606,
+        "rhoTenths": 159,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 6,
+        "eligibleCount": 4,
+        "excludedLowCount": 2,
+        "meanEligibleD": {
+          "num": 504000,
+          "den": 4
+        },
+        "T": 635437,
+        "R": 126019
+      }
+    },
+    {
+      "D": 4000,
+      "live": {
+        "alphaTenths": 606,
+        "rhoTenths": 159,
+        "T": 635437,
+        "R": 126019,
+        "temporaryRaised": false,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 586,
+        "rhoTenths": 149,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 7,
+        "eligibleCount": 4,
+        "excludedLowCount": 3,
+        "meanEligibleD": {
+          "num": 504000,
+          "den": 4
+        },
+        "T": 614465,
+        "R": 118093
+      }
+    },
+    {
+      "D": 400000,
+      "live": {
+        "alphaTenths": 700,
+        "rhoTenths": 200,
+        "T": 727040,
+        "R": 158515,
+        "temporaryRaised": true,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 680,
+        "rhoTenths": 190,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 8,
+        "eligibleCount": 5,
+        "excludedLowCount": 3,
+        "meanEligibleD": {
+          "num": 904000,
+          "den": 5
+        },
+        "T": 713031,
+        "R": 150589
+      }
+    },
+    {
+      "D": 32000,
+      "live": {
+        "alphaTenths": 680,
+        "rhoTenths": 190,
+        "T": 713031,
+        "R": 150589,
+        "temporaryRaised": false,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 660,
+        "rhoTenths": 180,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 9,
+        "eligibleCount": 6,
+        "excludedLowCount": 3,
+        "meanEligibleD": {
+          "num": 936000,
+          "den": 6
+        },
+        "T": 692060,
+        "R": 142663
+      }
+    },
+    {
+      "D": 50000,
+      "live": {
+        "alphaTenths": 660,
+        "rhoTenths": 180,
+        "T": 692060,
+        "R": 142663,
+        "temporaryRaised": false,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 640,
+        "rhoTenths": 170,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 10,
+        "eligibleCount": 7,
+        "excludedLowCount": 3,
+        "meanEligibleD": {
+          "num": 986000,
+          "den": 7
+        },
+        "T": 671088,
+        "R": 134737
+      }
+    },
+    {
+      "D": 300000,
+      "live": {
+        "alphaTenths": 697,
+        "rhoTenths": 199,
+        "T": 727040,
+        "R": 157722,
+        "temporaryRaised": true,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 677,
+        "rhoTenths": 189,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 11,
+        "eligibleCount": 8,
+        "excludedLowCount": 3,
+        "meanEligibleD": {
+          "num": 1286000,
+          "den": 8
+        },
+        "T": 709885,
+        "R": 149796
+      }
+    },
+    {
+      "D": 15000,
+      "live": {
+        "alphaTenths": 677,
+        "rhoTenths": 189,
+        "T": 709885,
+        "R": 149796,
+        "temporaryRaised": false,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 657,
+        "rhoTenths": 179,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 12,
+        "eligibleCount": 8,
+        "excludedLowCount": 4,
+        "meanEligibleD": {
+          "num": 1286000,
+          "den": 8
+        },
+        "T": 688914,
+        "R": 141871
+      }
+    },
+    {
+      "D": 120000,
+      "live": {
+        "alphaTenths": 657,
+        "rhoTenths": 179,
+        "T": 688914,
+        "R": 141871,
+        "temporaryRaised": false,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 637,
+        "rhoTenths": 169,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 13,
+        "eligibleCount": 9,
+        "excludedLowCount": 4,
+        "meanEligibleD": {
+          "num": 1406000,
+          "den": 9
+        },
+        "T": 667942,
+        "R": 133945
+      }
+    },
+    {
+      "D": 400000,
+      "live": {
+        "alphaTenths": 700,
+        "rhoTenths": 200,
+        "T": 727040,
+        "R": 158515,
+        "temporaryRaised": true,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 680,
+        "rhoTenths": 190,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 14,
+        "eligibleCount": 10,
+        "excludedLowCount": 4,
+        "meanEligibleD": {
+          "num": 1806000,
+          "den": 10
+        },
+        "T": 713031,
+        "R": 150589
+      }
+    },
+    {
+      "D": 32000,
+      "live": {
+        "alphaTenths": 680,
+        "rhoTenths": 190,
+        "T": 713031,
+        "R": 150589,
+        "temporaryRaised": false,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 660,
+        "rhoTenths": 180,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 15,
+        "eligibleCount": 11,
+        "excludedLowCount": 4,
+        "meanEligibleD": {
+          "num": 1838000,
+          "den": 11
+        },
+        "T": 692060,
+        "R": 142663
+      }
+    },
+    {
+      "D": 32000,
+      "live": {
+        "alphaTenths": 660,
+        "rhoTenths": 180,
+        "T": 692060,
+        "R": 142663,
+        "temporaryRaised": false,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 640,
+        "rhoTenths": 170,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 16,
+        "eligibleCount": 12,
+        "excludedLowCount": 4,
+        "meanEligibleD": {
+          "num": 1870000,
+          "den": 12
+        },
+        "T": 671088,
+        "R": 134737
+      }
+    },
+    {
+      "D": 32000,
+      "live": {
+        "alphaTenths": 640,
+        "rhoTenths": 170,
+        "T": 671088,
+        "R": 134737,
+        "temporaryRaised": false,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 620,
+        "rhoTenths": 160,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 17,
+        "eligibleCount": 13,
+        "excludedLowCount": 4,
+        "meanEligibleD": {
+          "num": 1902000,
+          "den": 13
+        },
+        "T": 650117,
+        "R": 126812
+      }
+    },
+    {
+      "D": 32000,
+      "live": {
+        "alphaTenths": 620,
+        "rhoTenths": 160,
+        "T": 650117,
+        "R": 126812,
+        "temporaryRaised": false,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 600,
+        "rhoTenths": 150,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 18,
+        "eligibleCount": 14,
+        "excludedLowCount": 4,
+        "meanEligibleD": {
+          "num": 1934000,
+          "den": 14
+        },
+        "T": 629145,
+        "R": 118886
+      }
+    },
+    {
+      "D": 250000,
+      "live": {
+        "alphaTenths": 654,
+        "rhoTenths": 185,
+        "T": 685768,
+        "R": 146626,
+        "temporaryRaised": true,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 634,
+        "rhoTenths": 175,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 19,
+        "eligibleCount": 15,
+        "excludedLowCount": 4,
+        "meanEligibleD": {
+          "num": 2184000,
+          "den": 15
+        },
+        "T": 664797,
+        "R": 138700
+      }
+    },
+    {
+      "D": 20000,
+      "live": {
+        "alphaTenths": 634,
+        "rhoTenths": 175,
+        "T": 664797,
+        "R": 138700,
+        "temporaryRaised": false,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 614,
+        "rhoTenths": 165,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 20,
+        "eligibleCount": 15,
+        "excludedLowCount": 5,
+        "meanEligibleD": {
+          "num": 2184000,
+          "den": 15
+        },
+        "T": 643825,
+        "R": 130775
+      }
+    },
+    {
+      "D": 500000,
+      "live": {
+        "alphaTenths": 700,
+        "rhoTenths": 200,
+        "T": 727040,
+        "R": 158515,
+        "temporaryRaised": true,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 680,
+        "rhoTenths": 190,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 21,
+        "eligibleCount": 16,
+        "excludedLowCount": 5,
+        "meanEligibleD": {
+          "num": 2684000,
+          "den": 16
+        },
+        "T": 713031,
+        "R": 150589
+      }
+    },
+    {
+      "D": 260000,
+      "live": {
+        "alphaTenths": 680,
+        "rhoTenths": 190,
+        "T": 713031,
+        "R": 150589,
+        "temporaryRaised": false,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 660,
+        "rhoTenths": 180,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 22,
+        "eligibleCount": 17,
+        "excludedLowCount": 5,
+        "meanEligibleD": {
+          "num": 2944000,
+          "den": 17
+        },
+        "T": 692060,
+        "R": 142663
+      }
+    },
+    {
+      "D": 40000,
+      "live": {
+        "alphaTenths": 660,
+        "rhoTenths": 180,
+        "T": 692060,
+        "R": 142663,
+        "temporaryRaised": false,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 640,
+        "rhoTenths": 170,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 23,
+        "eligibleCount": 18,
+        "excludedLowCount": 5,
+        "meanEligibleD": {
+          "num": 2984000,
+          "den": 18
+        },
+        "T": 671088,
+        "R": 134737
+      }
+    },
+    {
+      "D": 310000,
+      "live": {
+        "alphaTenths": 700,
+        "rhoTenths": 200,
+        "T": 727040,
+        "R": 158515,
+        "temporaryRaised": true,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 680,
+        "rhoTenths": 190,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 24,
+        "eligibleCount": 19,
+        "excludedLowCount": 5,
+        "meanEligibleD": {
+          "num": 3294000,
+          "den": 19
+        },
+        "T": 713031,
+        "R": 150589
+      }
+    },
+    {
+      "D": 33000,
+      "live": {
+        "alphaTenths": 680,
+        "rhoTenths": 190,
+        "T": 713031,
+        "R": 150589,
+        "temporaryRaised": false,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 660,
+        "rhoTenths": 180,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 25,
+        "eligibleCount": 20,
+        "excludedLowCount": 5,
+        "meanEligibleD": {
+          "num": 3327000,
+          "den": 20
+        },
+        "T": 692060,
+        "R": 142663
+      }
+    },
+    {
+      "D": 35000,
+      "live": {
+        "alphaTenths": 660,
+        "rhoTenths": 180,
+        "T": 692060,
+        "R": 142663,
+        "temporaryRaised": false,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 640,
+        "rhoTenths": 170,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 26,
+        "eligibleCount": 21,
+        "excludedLowCount": 5,
+        "meanEligibleD": {
+          "num": 3362000,
+          "den": 21
+        },
+        "T": 671088,
+        "R": 134737
+      }
+    },
+    {
+      "D": 29000,
+      "live": {
+        "alphaTenths": 640,
+        "rhoTenths": 170,
+        "T": 671088,
+        "R": 134737,
+        "temporaryRaised": false,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 620,
+        "rhoTenths": 160,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 27,
+        "eligibleCount": 21,
+        "excludedLowCount": 6,
+        "meanEligibleD": {
+          "num": 3362000,
+          "den": 21
+        },
+        "T": 650117,
+        "R": 126812
+      }
+    },
+    {
+      "D": 260000,
+      "live": {
+        "alphaTenths": 666,
+        "rhoTenths": 189,
+        "T": 698351,
+        "R": 149796,
+        "temporaryRaised": true,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 646,
+        "rhoTenths": 179,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 28,
+        "eligibleCount": 22,
+        "excludedLowCount": 6,
+        "meanEligibleD": {
+          "num": 3622000,
+          "den": 22
+        },
+        "T": 677380,
+        "R": 141871
+      }
+    },
+    {
+      "D": 5000,
+      "live": {
+        "alphaTenths": 646,
+        "rhoTenths": 179,
+        "T": 677380,
+        "R": 141871,
+        "temporaryRaised": false,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 626,
+        "rhoTenths": 169,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 29,
+        "eligibleCount": 22,
+        "excludedLowCount": 7,
+        "meanEligibleD": {
+          "num": 3622000,
+          "den": 22
+        },
+        "T": 656408,
+        "R": 133945
+      }
+    },
+    {
+      "D": 400000,
+      "live": {
+        "alphaTenths": 700,
+        "rhoTenths": 200,
+        "T": 727040,
+        "R": 158515,
+        "temporaryRaised": true,
+        "coldStart": false,
+        "status": "adaptive"
+      },
+      "settled": {
+        "alphaTenths": 680,
+        "rhoTenths": 190,
+        "temporaryRaised": false,
+        "basis": "deepseek-account/deepseek-flash|1048576|256000|65536",
+        "validCompletedCount": 30,
+        "eligibleCount": 23,
+        "excludedLowCount": 7,
+        "meanEligibleD": {
+          "num": 4022000,
+          "den": 23
+        },
+        "T": 713031,
+        "R": 150589
+      }
+    }
+  ]
+}
