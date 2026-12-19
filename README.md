@@ -23,10 +23,11 @@ MATLAB R2024a 仿真位于 [simulation/adaptive_compaction_sim.m](simulation/ada
 | 里程碑 | 状态 | 产物 / 证据 |
 |---|---|---|
 | P0 规格与探针 | 完成 | [ADR-0001](docs/adr/ADR-0001-backend-reuse.md)、[policy-spec v1](docs/policy-spec-v1.md)、[探针脚本](docs/probes/p0-probe.mjs)、[探针结果](docs/probes/p0-result.json) |
-| P1-Code 纯策略核心 | 作者证据归档；独立复验待完成，未签收 | [源码](src/policy)、[测试](test/policy)、[第三轮审批响应](docs/reviews/2026-12-19-third-approval-response.md)、[覆盖率摘要](docs/probes/coverage-summary.json)。作者环境47测试、四项覆盖率100%；全核664 mutants原始为630 Killed、31 Timeout、3 Survived。v0.2 采用审计后工具检出率 `(K+T_m)/664 ≥95%` 并单列 `K/N`；必须独立隔离复跑31个 timeout并审查 survivor，审计分数待定 |
+| P1-Code 纯策略核心 | **已签收（仅限 `P1-Code`；`P1-Perf`/`P1` 整体未签收）** | [签收记录](docs/reviews/2026-12-19-p1-code-signoff-record.md)、[阶段 B 独立复验报告](docs/reviews/2026-12-19-stage-b-independent-verification.md)、[证据目录](docs/probes/stage-b-391deb059e4e/sha256sums.txt)。干净复跑 47/47 测试、四项覆盖率 100%；31 项原 timeout 隔离复跑为 19K/9T_m/3S；6/6 survivor 等价审查获认可；审计分严格断言 **`649/664 = 97.74%`**、计入 `T_m` **`658/664 = 99.10%`** |
 | P1-Perf 历史 v1 标定 | **v0.1 原硬门失败；作为历史基线保留** | [仿真报告](docs/SIMULATION_REPORT.md)：R2024a 执行正常；默认策略小任务成本只降0.26%、活跃只降1.12%、摘要增15.22%，204个候选无一同时达标。P7仍是探索性、整体未过旧门；不得倒写为新口径通过 |
 | 阶段 A 冻结口径 | **已签批锁定 `V02-A-LOCK-001`** | [锁文件](docs/v0.2/stage-a-lock.md)、[已锁草案](docs/v0.2/stage-a-protocol-draft.md)：A-01～A-08 及全部建议值获批；开发/验证/确认隔离、配对汇总、`P01–P08`、81个`X`、变异审计、`DY-01`、600指纹预算与停止规则 |
-| 阶段 B 独立复验 | 待独立复验者执行并签署 | 作者只提供包、源码、哈希和复现材料；作者自测与干净目录日志不独立 |
+| 阶段 B 独立复验 | **已完成并归档（`B-01`～`B-04` 通过；`B-05` 未执行）** | [独立复验报告](docs/reviews/2026-12-19-stage-b-independent-verification.md)、[签收记录](docs/reviews/2026-12-19-p1-code-signoff-record.md)。未重跑 MATLAB R2024a，不证明 C2 计算本身或 `M0` 无偏；同机 Windows 边界保留 |
+| 轨道 R（`v0.3` 外部效度） | **`V03-R-LOCK-001` 已生效，`R0` 完成；待需求方离线绑定 B/C 区执行 `R1–R5`** | [正式锁](docs/v0.3/track-r-lock.md)、[Rev.2 冻结底稿](dsh-adaptive-compaction-taskbook-v0.3-draft-rev2.md)、[运行手册](scripts/track-r/README.md)、[假数据单测](test/track-r/track-r.test.ts)（7/7 通过）。真实数据与密钥永不入公开 Git 或云端模型 |
 | 阶段 C 探索研究 | **同意停C；47项实体哈希已独立重算全部匹配；需求方选A仅编制新锁提案** | [阶段 C 探索记录](docs/v0.2/stage-c-exploration.md)、[审批归档](docs/reviews/2026-12-19-independent-stage-c-review.md)、[再核对决议](docs/reviews/2026-12-19-stage-c-regate-and-option-a-resolution.md)：576指纹，108 base-pass→P02–P08全失败；`Sval`0、无确认；哈希匹配只证完整性，不证计算正确/不替代MATLAB重跑或B |
 | C2 PTPP事件归因 / B暂停 | **独立复核完成，同意转B；PTPP候选0/10已评估，未运行** | [作者报告](docs/v0.2/stage-c2-event-attribution.md)、[独立复核归档](docs/reviews/2026-12-19-stage-c2-independent-audit-and-archive-report.md)、[C2实验器](simulation/v0.2-c2/README.md)、[哈希清单](simulation/v0.2-c2/results/sha256sums.txt)：10/10哈希重算匹配；192run/26880任务/679 candidate-only/19135事件CSV独立复算一致；H={P07,P08}净超出2/17、A均0；独立报告补全压力分位及7171预摘要决策点。小任务可作用但不属目标门。复核未重跑MATLAB，不证计算本身/模型无偏；待独立复验者核对运行记录或复跑。 |
 | P2 shadow / P3 active | 未获授权、未开始 | v0.2 明确不授权；P7 禁止默认/shadow/active，profile 未修改 |
@@ -46,9 +47,9 @@ MATLAB R2024a 仿真位于 [simulation/adaptive_compaction_sim.m](simulation/ada
 
 ## 下一步
 
-1. **归档暂停：B。** 机制假说被作者侧事件归因证伪，PTPP十档未运行，不得换机制/改护栏/改目标续扫。等待真实脱敏会话回放等外部效度证据与独立评审对C2原始证据的核对；如需重启研究须新版本新锁。
-2. **独立复验者推进阶段 B**：按 v0.2 在干净环境复跑 dev.3、隔离取证31个 timeout、最终 survivor 独立签署，并抽检阶段C/C2关键原始文件哈希，再提交 P1-Code 表决。作者自测不替代；历史47项重算匹配也不替代。
-3. **D/E 另行门禁**：确认前冻结 manifest、由独立保管者持新确认种子并取得外部可信时间凭证，另获批准。P2/P3、安装、profile 仍禁止。
+1. **轨道 B 已收口**：`P1-Code`（仅限 `0.1.0-dev.3` / `391deb059e4e`）已签收归档，`B-05`（MATLAB R2024a C2 独立复跑）未执行声明继续保留。不得将 `P1-Code` 签收解释为 `P1-Perf` / `P1` 整体通过。
+2. **轨道 R 待需求方离线推进 `R1–R5`**：`V03-R-LOCK-001` 与 A 区 `R0`（Schema、脱敏、L1 机审、聚类切分、调用 `dist/policy` 的回放与 `<5` 抑制聚合器、7/7 假数据单测）已就绪。请在仓库外完成 `<PRIVATE_WORKSPACE_B>` 与 `<PRIVATE_KEY_ISLAND>` 本地绑定后，按 [scripts/track-r/README.md](scripts/track-r/README.md) 离线运行 `R1–R5`。
+3. **D/E 与 `P2`/`P3` 仍冻结**：未获外部效度分流结论与新锁前，严禁启动 `M0` 参数扫描、`P2`/`P3`、插件安装、用户 profile 变更或解封 `Sval`/5 确认种子；`F3-057`/`F1-209`/`P7` 持续禁用；C2 PTPP 十档继续记为 0/10 已评估（未运行）。
 
 当前证据边界：有限结果只说明给定合成模型、映射与搜索范围内未同时达标；不能宣称长期目标理论不可达，也不能把失败归为 MATLAB 执行失败或单纯测试问题。不得通过事后修改验收文字或换成 Python 仿真来“通过”。
 

@@ -1,0 +1,34 @@
+B-02 isolated rerun started 2026-12-19T14:34:34.857Z timeoutMS=12000 concurrency=1
+BASELINE exit=0 timedOut=false elapsedMs=2592
+[1/31] id=5 L130:33 ArrayDeclaration => Killed attempts=1 lastMs=2542 exit=1 timedOut=false hint=not ok 6 - all-low settled history cools to the 40/10 floor and never underflows
+[2/31] id=6 L134:22 BooleanLiteral => Killed attempts=1 lastMs=2465 exit=1 timedOut=false hint=not ok 35 - hardening: online upward deadband is inclusive at exactly 0.5pp and 
+[3/31] id=1 L112:28 StringLiteral => Killed attempts=1 lastMs=2414 exit=1 timedOut=false hint=not ok 33 - hardening: state error names and every public error message are stab
+[4/31] id=4 L124:28 ArrayDeclaration => Killed attempts=1 lastMs=2541 exit=1 timedOut=false hint=not ok 24 - M-10 raw D samples survive route changes and levels re-normalize und
+[5/31] id=11 L140:7 ConditionalExpression => Killed attempts=1 lastMs=2216 exit=1 timedOut=false hint=not ok 31 - integer overflow fails loud instead of silently rounding history
+[6/31] id=266 L359:55 ArithmeticOperator => Killed attempts=1 lastMs=2459 exit=1 timedOut=false hint=not ok 39 - hardening: median of even samples is the average of the two middle v
+[7/31] id=265 L359:54 ArithmeticOperator => Killed attempts=1 lastMs=2560 exit=1 timedOut=false hint=not ok 15 - M-07 arithmetic mean stays an exact rational and anomalies never con
+[8/31] id=267 L359:62 ArithmeticOperator => Killed attempts=1 lastMs=2546 exit=1 timedOut=false hint=not ok 6 - all-low settled history cools to the 40/10 floor and never underflows
+[9/31] id=269 L366:10 ConditionalExpression => Killed attempts=1 lastMs=2400 exit=1 timedOut=false hint=not ok 39 - hardening: median of even samples is the average of the two middle v
+[10/31] id=270 L366:10 EqualityOperator => Timeout attempts=2 lastMs=15010 exit=1 timedOut=true hint=
+[11/31] id=272 L366:19 BlockStatement => Timeout attempts=2 lastMs=14101 exit=1 timedOut=true hint=
+[12/31] id=271 L366:10 EqualityOperator => Timeout attempts=2 lastMs=14672 exit=1 timedOut=true hint=
+[13/31] id=273 L367:18 ArithmeticOperator => Timeout attempts=2 lastMs=14558 exit=1 timedOut=true hint=
+[14/31] id=274 L368:9 ConditionalExpression => Killed attempts=1 lastMs=2541 exit=1 timedOut=false hint=not ok 39 - hardening: median of even samples is the average of the two middle v
+[15/31] id=275 L368:9 ConditionalExpression => Killed attempts=1 lastMs=2426 exit=1 timedOut=false hint=not ok 39 - hardening: median of even samples is the average of the two middle v
+[16/31] id=276 L368:9 EqualityOperator => Survived attempts=1 lastMs=2216 exit=0 timedOut=false hint=# tests 47
+[17/31] id=277 L368:9 EqualityOperator => Killed attempts=1 lastMs=2369 exit=1 timedOut=false hint=not ok 39 - hardening: median of even samples is the average of the two middle v
+[18/31] id=278 L368:37 ArithmeticOperator => Timeout attempts=2 lastMs=14776 exit=1 timedOut=true hint=
+[19/31] id=279 L371:18 ArrayDeclaration => Survived attempts=1 lastMs=2828 exit=0 timedOut=false hint=# tests 47
+[20/31] id=281 L372:19 ConditionalExpression => Killed attempts=1 lastMs=2632 exit=1 timedOut=false hint=not ok 6 - all-low settled history cools to the 40/10 floor and never underflows
+[21/31] id=282 L372:19 EqualityOperator => Survived attempts=1 lastMs=2455 exit=0 timedOut=false hint=# tests 47
+[22/31] id=283 L372:19 EqualityOperator => Timeout attempts=2 lastMs=21130 exit=1 timedOut=true hint=
+[23/31] id=284 L372:27 AssignmentOperator => Timeout attempts=2 lastMs=14485 exit=1 timedOut=true hint=
+[24/31] id=286 L374:20 EqualityOperator => Killed attempts=1 lastMs=4606 exit=1 timedOut=false hint=not ok 6 - all-low settled history cools to the 40/10 floor and never underflows
+[25/31] id=287 L374:20 EqualityOperator => Timeout attempts=2 lastMs=17196 exit=1 timedOut=true hint=
+[26/31] id=288 L374:39 AssignmentOperator => Timeout attempts=2 lastMs=14496 exit=1 timedOut=true hint=
+[27/31] id=289 L374:54 ArithmeticOperator => Killed attempts=1 lastMs=6454 exit=1 timedOut=false hint=not ok 19 - M-08 ten thousand alternating settlements keep bounds and bounded pe
+[28/31] id=292 L391:7 ConditionalExpression => Killed attempts=1 lastMs=3769 exit=1 timedOut=false hint=not ok 30 - policy state rejects ambiguous task lifecycles and non-numeric accou
+[29/31] id=293 L391:7 EqualityOperator => Killed attempts=1 lastMs=2368 exit=1 timedOut=false hint=not ok 6 - all-low settled history cools to the 40/10 floor and never underflows
+[30/31] id=294 L391:52 StringLiteral => Killed attempts=1 lastMs=4783 exit=1 timedOut=false hint=not ok 33 - hardening: state error names and every public error message are stab
+[31/31] id=295 L391:70 StringLiteral => Killed attempts=1 lastMs=3996 exit=1 timedOut=false hint=not ok 30 - policy state rejects ambiguous task lifecycles and non-numeric accou
+DONE counts={"Killed":19,"Timeout":9,"Survived":3} coreSha=f352b8f94be7c2a231de6bb04ab70aa1177d7a965c6877863986f80a31a4dcdb saved=D:\Documents\dsh-adaptive-compaction-taskbook\docs\probes\stage-b-391deb059e4e\b02-isolated-results.json

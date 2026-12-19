@@ -1,0 +1,63 @@
+﻿{
+    "commit":  "391deb059e4e20b89a55a2640ef572babd6d6299",
+    "scratch":  "D:\\Temp\\dsh-ac-stageb-391deb059e4e-20261219223123",
+    "os":  "Microsoft Windows NT 10.0.19045.0",
+    "node":  "v20.17.0",
+    "npm":  "10.8.2",
+    "stryker":  "9.6.1",
+    "npmCache":  "C:\\Users\\k!wi\\AppData\\Local\\npm-cache",
+    "npmRegistry":  "https://registry.npmjs.org/",
+    "distPolicyCoreSha256":  "0f82e1078c301c23e1fee9203e656f2e5fa45b44c7d6a5bcb6f1ee97c5d18597",
+    "steps":  [
+                  {
+                      "name":  "npm-ci",
+                      "command":  "npm.cmd ci --no-audit --no-fund",
+                      "started":  "2026-12-19T14:32:17.6994057Z",
+                      "ended":  "2026-12-19T14:32:50.5165410Z",
+                      "elapsedSeconds":  32.817,
+                      "exitCode":  0,
+                      "logFile":  "npm-ci.log",
+                      "logSha256":  "00318173562c173eb9df80948b816b7f6890229ec6d7d492af2b34b9634198f5"
+                  },
+                  {
+                      "name":  "typecheck",
+                      "command":  "npm.cmd run typecheck",
+                      "started":  "2026-12-19T14:32:50.7033034Z",
+                      "ended":  "2026-12-19T14:32:53.7295537Z",
+                      "elapsedSeconds":  3.026,
+                      "exitCode":  0,
+                      "logFile":  "typecheck.log",
+                      "logSha256":  "8b718ea872f23615726d2309876a8c5c1db35110e3aeca66c9b91ce56c1fee8e"
+                  },
+                  {
+                      "name":  "build",
+                      "command":  "npm.cmd run build",
+                      "started":  "2026-12-19T14:32:53.7347316Z",
+                      "ended":  "2026-12-19T14:32:56.4229301Z",
+                      "elapsedSeconds":  2.688,
+                      "exitCode":  0,
+                      "logFile":  "build.log",
+                      "logSha256":  "26de3091529faa178cf57ded13f3c1e3b65f1a6f33d1f46566bc8e6f28e6c97e"
+                  },
+                  {
+                      "name":  "test",
+                      "command":  "npm.cmd test",
+                      "started":  "2026-12-19T14:32:56.4285884Z",
+                      "ended":  "2026-12-19T14:32:59.9363411Z",
+                      "elapsedSeconds":  3.508,
+                      "exitCode":  0,
+                      "logFile":  "test.log",
+                      "logSha256":  "3a36f758ddc62262bf1a34e0fcbb885c15997304917002668167a9527d8307bf"
+                  },
+                  {
+                      "name":  "coverage",
+                      "command":  "npm.cmd run coverage",
+                      "started":  "2026-12-19T14:32:59.9406812Z",
+                      "ended":  "2026-12-19T14:33:04.6054242Z",
+                      "elapsedSeconds":  4.665,
+                      "exitCode":  0,
+                      "logFile":  "coverage.log",
+                      "logSha256":  "13dbfc64bb716273abe0b666f51831b5294d0b83a730daf25ba76c206cfa84af"
+                  }
+              ]
+}

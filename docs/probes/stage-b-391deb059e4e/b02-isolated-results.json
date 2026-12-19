@@ -1,0 +1,1205 @@
+{
+  "startedAt": "2026-12-19T14:34:34.859Z",
+  "finishedAt": "2026-12-19T14:40:30.679Z",
+  "node": "v20.17.0",
+  "platform": "win32-x64",
+  "scratch": "D:\\Temp\\dsh-ac-stageb-391deb059e4e-20261219223123",
+  "command": "node scripts/run-tests.mjs test/policy",
+  "concurrency": 1,
+  "timeoutMS": 12000,
+  "maxAttempts": 3,
+  "mutationReportSha256": "ac84d0f836871d554c6a72d4cdc81f4439f37461cf2f92c8902d35a9e71b64c2",
+  "coreSha256BeforeAndAfter": "f352b8f94be7c2a231de6bb04ab70aa1177d7a965c6877863986f80a31a4dcdb",
+  "baseline": {
+    "exitCode": 0,
+    "elapsedMs": 2592,
+    "timedOut": false,
+    "summary": [
+      "# tests 47",
+      "# pass 47",
+      "# fail 0"
+    ]
+  },
+  "counts": {
+    "Killed": 19,
+    "Timeout": 9,
+    "Survived": 3
+  },
+  "items": [
+    {
+      "index": 1,
+      "id": "5",
+      "line": 130,
+      "column": 33,
+      "endLine": 130,
+      "endColumn": 35,
+      "mutator": "ArrayDeclaration",
+      "original": "[]",
+      "replacement": "[\"Stryker was here\"]",
+      "finalStatus": "Killed",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:34:37.453Z",
+          "endedIso": "2026-12-19T14:34:39.995Z",
+          "elapsedMs": 2542,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 16968,
+          "stderrBytes": 0,
+          "hints": [
+            "not ok 6 - all-low settled history cools to the 40/10 floor and never underflows",
+            "name: 'AssertionError'",
+            "not ok 11 - M-05 one 300k task survives 100 short 5k questions; only it is eligible",
+            "name: 'AssertionError'",
+            "not ok 12 - M-05 threshold is inclusive: exactly ell qualifies and ell-1 is low",
+            "name: 'AssertionError'",
+            "not ok 13 - M-05 empty and all-low histories have no measured mean",
+            "name: 'AssertionError'",
+            "not ok 14 - M-06 warm-up keeps 55/15 while small tasks cannot raise it; a sudden big task rises within the task",
+            "name: 'AssertionError'",
+            "not ok 18 - M-08 raising during a cancelled or failed task is rolled back under the cooling cap",
+            "name: 'AssertionError'"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "id": "6",
+      "line": 134,
+      "column": 22,
+      "endLine": 134,
+      "endColumn": 27,
+      "mutator": "BooleanLiteral",
+      "original": "false",
+      "replacement": "true",
+      "finalStatus": "Killed",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:34:40.015Z",
+          "endedIso": "2026-12-19T14:34:42.480Z",
+          "elapsedMs": 2465,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 11025,
+          "stderrBytes": 0,
+          "hints": [
+            "not ok 35 - hardening: online upward deadband is inclusive at exactly 0.5pp and never lowers a cooling level",
+            "name: 'AssertionError'",
+            "# tests 47",
+            "# pass 46",
+            "# fail 1"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "id": "1",
+      "line": 112,
+      "column": 28,
+      "endLine": 112,
+      "endColumn": 46,
+      "mutator": "StringLiteral",
+      "original": "'PolicyStateError'",
+      "replacement": "\"\"",
+      "finalStatus": "Killed",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:34:42.499Z",
+          "endedIso": "2026-12-19T14:34:44.913Z",
+          "elapsedMs": 2414,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 12387,
+          "stderrBytes": 0,
+          "hints": [
+            "not ok 33 - hardening: state error names and every public error message are stable contracts",
+            "- 'PolicyStateError'",
+            "name: 'AssertionError'",
+            "expected: 'PolicyStateError'",
+            "not ok 40 - hardening: settlement raises on exact deadband, holds inside it, cools capped, and normalizes before sampling",
+            "- 'PolicyStateError'",
+            "name: 'AssertionError'",
+            "expected: 'PolicyStateError'",
+            "# tests 47",
+            "# pass 45",
+            "# fail 2"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "id": "4",
+      "line": 124,
+      "column": 28,
+      "endLine": 124,
+      "endColumn": 30,
+      "mutator": "ArrayDeclaration",
+      "original": "[]",
+      "replacement": "[\"Stryker was here\"]",
+      "finalStatus": "Killed",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:34:44.931Z",
+          "endedIso": "2026-12-19T14:34:47.472Z",
+          "elapsedMs": 2541,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 12954,
+          "stderrBytes": 0,
+          "hints": [
+            "not ok 24 - M-10 raw D samples survive route changes and levels re-normalize under target W/O",
+            "name: 'AssertionError'",
+            "not ok 39 - hardening: median of even samples is the average of the two middle values",
+            "name: 'AssertionError'",
+            "not ok 47 - approval blocker: settleTask rejects missing or invalid route.O without writing history",
+            "name: 'AssertionError'",
+            "# tests 47",
+            "# pass 44",
+            "# fail 3"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "id": "11",
+      "line": 140,
+      "column": 7,
+      "endLine": 140,
+      "endColumn": 33,
+      "mutator": "ConditionalExpression",
+      "original": "!Number.isSafeInteger(sum)",
+      "replacement": "false",
+      "finalStatus": "Killed",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:34:47.498Z",
+          "endedIso": "2026-12-19T14:34:49.714Z",
+          "elapsedMs": 2216,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 12671,
+          "stderrBytes": 0,
+          "hints": [
+            "not ok 31 - integer overflow fails loud instead of silently rounding history",
+            "name: 'AssertionError'",
+            "not ok 33 - hardening: state error names and every public error message are stable contracts",
+            "name: 'AssertionError'",
+            "not ok 40 - hardening: settlement raises on exact deadband, holds inside it, cools capped, and normalizes before sampling",
+            "name: 'AssertionError'",
+            "# tests 47",
+            "# pass 44",
+            "# fail 3"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "id": "266",
+      "line": 359,
+      "column": 55,
+      "endLine": 359,
+      "endColumn": 92,
+      "mutator": "ArithmeticOperator",
+      "original": "sorted[middle - 1]! + sorted[middle]!",
+      "replacement": "sorted[middle - 1]! - sorted[middle]!",
+      "finalStatus": "Killed",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:34:49.732Z",
+          "endedIso": "2026-12-19T14:34:52.191Z",
+          "elapsedMs": 2459,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 11025,
+          "stderrBytes": 0,
+          "hints": [
+            "not ok 39 - hardening: median of even samples is the average of the two middle values",
+            "name: 'AssertionError'",
+            "# tests 47",
+            "# pass 46",
+            "# fail 1"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "id": "265",
+      "line": 359,
+      "column": 54,
+      "endLine": 359,
+      "endColumn": 97,
+      "mutator": "ArithmeticOperator",
+      "original": "(sorted[middle - 1]! + sorted[middle]!) / 2",
+      "replacement": "(sorted[middle - 1]! + sorted[middle]!) * 2",
+      "finalStatus": "Killed",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:34:52.210Z",
+          "endedIso": "2026-12-19T14:34:54.770Z",
+          "elapsedMs": 2560,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 13672,
+          "stderrBytes": 0,
+          "hints": [
+            "not ok 15 - M-07 arithmetic mean stays an exact rational and anomalies never contaminate it",
+            "name: 'AssertionError'",
+            "not ok 24 - M-10 raw D samples survive route changes and levels re-normalize under target W/O",
+            "name: 'AssertionError'",
+            "not ok 37 - hardening: eligible-history dHat rational, equal-mean boundary, coldStart and warm-up count boundary",
+            "name: 'AssertionError'",
+            "not ok 39 - hardening: median of even samples is the average of the two middle values",
+            "name: 'AssertionError'",
+            "# tests 47",
+            "# pass 43",
+            "# fail 4"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "id": "267",
+      "line": 359,
+      "column": 62,
+      "endLine": 359,
+      "endColumn": 72,
+      "mutator": "ArithmeticOperator",
+      "original": "middle - 1",
+      "replacement": "middle + 1",
+      "finalStatus": "Killed",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:34:54.788Z",
+          "endedIso": "2026-12-19T14:34:57.334Z",
+          "elapsedMs": 2546,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 16020,
+          "stderrBytes": 0,
+          "hints": [
+            "not ok 6 - all-low settled history cools to the 40/10 floor and never underflows",
+            "name: 'AssertionError'",
+            "not ok 11 - M-05 one 300k task survives 100 short 5k questions; only it is eligible",
+            "name: 'AssertionError'",
+            "not ok 13 - M-05 empty and all-low histories have no measured mean",
+            "name: 'AssertionError'",
+            "not ok 14 - M-06 warm-up keeps 55/15 while small tasks cannot raise it; a sudden big task rises within the task",
+            "name: 'AssertionError'",
+            "not ok 18 - M-08 raising during a cancelled or failed task is rolled back under the cooling cap",
+            "name: 'AssertionError'",
+            "not ok 37 - hardening: eligible-history dHat rational, equal-mean boundary, coldStart and warm-up count boundary",
+            "name: 'AssertionError'"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "id": "269",
+      "line": 366,
+      "column": 10,
+      "endLine": 366,
+      "endColumn": 17,
+      "mutator": "ConditionalExpression",
+      "original": "lo < hi",
+      "replacement": "false",
+      "finalStatus": "Killed",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:34:57.358Z",
+          "endedIso": "2026-12-19T14:34:59.758Z",
+          "elapsedMs": 2400,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 11158,
+          "stderrBytes": 0,
+          "hints": [
+            "not ok 39 - hardening: median of even samples is the average of the two middle values",
+            "name: 'AssertionError'",
+            "# tests 47",
+            "# pass 46",
+            "# fail 1"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "id": "270",
+      "line": 366,
+      "column": 10,
+      "endLine": 366,
+      "endColumn": 17,
+      "mutator": "EqualityOperator",
+      "original": "lo < hi",
+      "replacement": "lo <= hi",
+      "finalStatus": "Timeout",
+      "attemptCount": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:34:59.777Z",
+          "endedIso": "2026-12-19T14:35:15.244Z",
+          "elapsedMs": 15467,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": true,
+          "spawnError": null,
+          "stdoutBytes": 626,
+          "stderrBytes": 0,
+          "hints": []
+        },
+        {
+          "attempt": 2,
+          "startedIso": "2026-12-19T14:35:15.244Z",
+          "endedIso": "2026-12-19T14:35:30.254Z",
+          "elapsedMs": 15010,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": true,
+          "spawnError": null,
+          "stdoutBytes": 625,
+          "stderrBytes": 0,
+          "hints": []
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "id": "272",
+      "line": 366,
+      "column": 19,
+      "endLine": 370,
+      "endColumn": 4,
+      "mutator": "BlockStatement",
+      "original": "{\n    const mid = (lo + hi) >>> 1\n    if (sorted[mid]! <= value) lo = mid + 1\n    else hi = mid\n  }",
+      "replacement": "{}",
+      "finalStatus": "Timeout",
+      "attemptCount": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:35:30.279Z",
+          "endedIso": "2026-12-19T14:35:44.830Z",
+          "elapsedMs": 14551,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": true,
+          "spawnError": null,
+          "stdoutBytes": 626,
+          "stderrBytes": 0,
+          "hints": []
+        },
+        {
+          "attempt": 2,
+          "startedIso": "2026-12-19T14:35:44.830Z",
+          "endedIso": "2026-12-19T14:35:58.931Z",
+          "elapsedMs": 14101,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": true,
+          "spawnError": null,
+          "stdoutBytes": 627,
+          "stderrBytes": 0,
+          "hints": []
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "id": "271",
+      "line": 366,
+      "column": 10,
+      "endLine": 366,
+      "endColumn": 17,
+      "mutator": "EqualityOperator",
+      "original": "lo < hi",
+      "replacement": "lo >= hi",
+      "finalStatus": "Timeout",
+      "attemptCount": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:35:58.954Z",
+          "endedIso": "2026-12-19T14:36:13.863Z",
+          "elapsedMs": 14909,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": true,
+          "spawnError": null,
+          "stdoutBytes": 625,
+          "stderrBytes": 0,
+          "hints": []
+        },
+        {
+          "attempt": 2,
+          "startedIso": "2026-12-19T14:36:13.863Z",
+          "endedIso": "2026-12-19T14:36:28.535Z",
+          "elapsedMs": 14672,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": true,
+          "spawnError": null,
+          "stdoutBytes": 625,
+          "stderrBytes": 0,
+          "hints": []
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "id": "273",
+      "line": 367,
+      "column": 18,
+      "endLine": 367,
+      "endColumn": 25,
+      "mutator": "ArithmeticOperator",
+      "original": "lo + hi",
+      "replacement": "lo - hi",
+      "finalStatus": "Timeout",
+      "attemptCount": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:36:28.561Z",
+          "endedIso": "2026-12-19T14:36:43.197Z",
+          "elapsedMs": 14636,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": true,
+          "spawnError": null,
+          "stdoutBytes": 627,
+          "stderrBytes": 0,
+          "hints": []
+        },
+        {
+          "attempt": 2,
+          "startedIso": "2026-12-19T14:36:43.197Z",
+          "endedIso": "2026-12-19T14:36:57.755Z",
+          "elapsedMs": 14558,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": true,
+          "spawnError": null,
+          "stdoutBytes": 626,
+          "stderrBytes": 0,
+          "hints": []
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "id": "274",
+      "line": 368,
+      "column": 9,
+      "endLine": 368,
+      "endColumn": 30,
+      "mutator": "ConditionalExpression",
+      "original": "sorted[mid]! <= value",
+      "replacement": "true",
+      "finalStatus": "Killed",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:36:57.776Z",
+          "endedIso": "2026-12-19T14:37:00.317Z",
+          "elapsedMs": 2541,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 11204,
+          "stderrBytes": 0,
+          "hints": [
+            "not ok 39 - hardening: median of even samples is the average of the two middle values",
+            "name: 'AssertionError'",
+            "# tests 47",
+            "# pass 46",
+            "# fail 1"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "id": "275",
+      "line": 368,
+      "column": 9,
+      "endLine": 368,
+      "endColumn": 30,
+      "mutator": "ConditionalExpression",
+      "original": "sorted[mid]! <= value",
+      "replacement": "false",
+      "finalStatus": "Killed",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:37:00.340Z",
+          "endedIso": "2026-12-19T14:37:02.766Z",
+          "elapsedMs": 2426,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 11151,
+          "stderrBytes": 0,
+          "hints": [
+            "not ok 39 - hardening: median of even samples is the average of the two middle values",
+            "name: 'AssertionError'",
+            "# tests 47",
+            "# pass 46",
+            "# fail 1"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "id": "276",
+      "line": 368,
+      "column": 9,
+      "endLine": 368,
+      "endColumn": 30,
+      "mutator": "EqualityOperator",
+      "original": "sorted[mid]! <= value",
+      "replacement": "sorted[mid]! < value",
+      "finalStatus": "Survived",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:37:02.785Z",
+          "endedIso": "2026-12-19T14:37:05.001Z",
+          "elapsedMs": 2216,
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 10185,
+          "stderrBytes": 0,
+          "hints": [
+            "# tests 47",
+            "# pass 47",
+            "# fail 0"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "id": "277",
+      "line": 368,
+      "column": 9,
+      "endLine": 368,
+      "endColumn": 30,
+      "mutator": "EqualityOperator",
+      "original": "sorted[mid]! <= value",
+      "replacement": "sorted[mid]! > value",
+      "finalStatus": "Killed",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:37:05.022Z",
+          "endedIso": "2026-12-19T14:37:07.391Z",
+          "elapsedMs": 2369,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 11151,
+          "stderrBytes": 0,
+          "hints": [
+            "not ok 39 - hardening: median of even samples is the average of the two middle values",
+            "name: 'AssertionError'",
+            "# tests 47",
+            "# pass 46",
+            "# fail 1"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "id": "278",
+      "line": 368,
+      "column": 37,
+      "endLine": 368,
+      "endColumn": 44,
+      "mutator": "ArithmeticOperator",
+      "original": "mid + 1",
+      "replacement": "mid - 1",
+      "finalStatus": "Timeout",
+      "attemptCount": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:37:07.409Z",
+          "endedIso": "2026-12-19T14:37:21.959Z",
+          "elapsedMs": 14550,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": true,
+          "spawnError": null,
+          "stdoutBytes": 625,
+          "stderrBytes": 0,
+          "hints": []
+        },
+        {
+          "attempt": 2,
+          "startedIso": "2026-12-19T14:37:21.960Z",
+          "endedIso": "2026-12-19T14:37:36.736Z",
+          "elapsedMs": 14776,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": true,
+          "spawnError": null,
+          "stdoutBytes": 625,
+          "stderrBytes": 0,
+          "hints": []
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "id": "279",
+      "line": 371,
+      "column": 18,
+      "endLine": 371,
+      "endColumn": 54,
+      "mutator": "ArrayDeclaration",
+      "original": "new Array<number>(sorted.length + 1)",
+      "replacement": "new Array()",
+      "finalStatus": "Survived",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:37:36.759Z",
+          "endedIso": "2026-12-19T14:37:39.587Z",
+          "elapsedMs": 2828,
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 10179,
+          "stderrBytes": 0,
+          "hints": [
+            "# tests 47",
+            "# pass 47",
+            "# fail 0"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "id": "281",
+      "line": 372,
+      "column": 19,
+      "endLine": 372,
+      "endColumn": 25,
+      "mutator": "ConditionalExpression",
+      "original": "i < lo",
+      "replacement": "false",
+      "finalStatus": "Killed",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:37:39.607Z",
+          "endedIso": "2026-12-19T14:37:42.239Z",
+          "elapsedMs": 2632,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 16140,
+          "stderrBytes": 0,
+          "hints": [
+            "not ok 6 - all-low settled history cools to the 40/10 floor and never underflows",
+            "name: 'AssertionError'",
+            "not ok 11 - M-05 one 300k task survives 100 short 5k questions; only it is eligible",
+            "name: 'AssertionError'",
+            "not ok 13 - M-05 empty and all-low histories have no measured mean",
+            "name: 'AssertionError'",
+            "not ok 14 - M-06 warm-up keeps 55/15 while small tasks cannot raise it; a sudden big task rises within the task",
+            "name: 'AssertionError'",
+            "not ok 18 - M-08 raising during a cancelled or failed task is rolled back under the cooling cap",
+            "name: 'AssertionError'",
+            "not ok 37 - hardening: eligible-history dHat rational, equal-mean boundary, coldStart and warm-up count boundary",
+            "name: 'AssertionError'"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "id": "282",
+      "line": 372,
+      "column": 19,
+      "endLine": 372,
+      "endColumn": 25,
+      "mutator": "EqualityOperator",
+      "original": "i < lo",
+      "replacement": "i <= lo",
+      "finalStatus": "Survived",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:37:42.264Z",
+          "endedIso": "2026-12-19T14:37:44.719Z",
+          "elapsedMs": 2455,
+          "exitCode": 0,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 10182,
+          "stderrBytes": 0,
+          "hints": [
+            "# tests 47",
+            "# pass 47",
+            "# fail 0"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "id": "283",
+      "line": 372,
+      "column": 19,
+      "endLine": 372,
+      "endColumn": 25,
+      "mutator": "EqualityOperator",
+      "original": "i < lo",
+      "replacement": "i >= lo",
+      "finalStatus": "Timeout",
+      "attemptCount": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:37:44.741Z",
+          "endedIso": "2026-12-19T14:38:09.046Z",
+          "elapsedMs": 24305,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": true,
+          "spawnError": null,
+          "stdoutBytes": 626,
+          "stderrBytes": 0,
+          "hints": []
+        },
+        {
+          "attempt": 2,
+          "startedIso": "2026-12-19T14:38:09.046Z",
+          "endedIso": "2026-12-19T14:38:30.176Z",
+          "elapsedMs": 21130,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": true,
+          "spawnError": null,
+          "stdoutBytes": 627,
+          "stderrBytes": 0,
+          "hints": []
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "id": "284",
+      "line": 372,
+      "column": 27,
+      "endLine": 372,
+      "endColumn": 33,
+      "mutator": "AssignmentOperator",
+      "original": "i += 1",
+      "replacement": "i -= 1",
+      "finalStatus": "Timeout",
+      "attemptCount": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:38:30.572Z",
+          "endedIso": "2026-12-19T14:38:46.343Z",
+          "elapsedMs": 15771,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": true,
+          "spawnError": null,
+          "stdoutBytes": 627,
+          "stderrBytes": 0,
+          "hints": []
+        },
+        {
+          "attempt": 2,
+          "startedIso": "2026-12-19T14:38:46.344Z",
+          "endedIso": "2026-12-19T14:39:00.829Z",
+          "elapsedMs": 14485,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": true,
+          "spawnError": null,
+          "stdoutBytes": 626,
+          "stderrBytes": 0,
+          "hints": []
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "id": "286",
+      "line": 374,
+      "column": 20,
+      "endLine": 374,
+      "endColumn": 37,
+      "mutator": "EqualityOperator",
+      "original": "i < sorted.length",
+      "replacement": "i <= sorted.length",
+      "finalStatus": "Killed",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:39:00.863Z",
+          "endedIso": "2026-12-19T14:39:05.469Z",
+          "elapsedMs": 4606,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 17819,
+          "stderrBytes": 0,
+          "hints": [
+            "not ok 6 - all-low settled history cools to the 40/10 floor and never underflows",
+            "name: 'AssertionError'",
+            "not ok 11 - M-05 one 300k task survives 100 short 5k questions; only it is eligible",
+            "name: 'AssertionError'",
+            "not ok 12 - M-05 threshold is inclusive: exactly ell qualifies and ell-1 is low",
+            "name: 'AssertionError'",
+            "not ok 13 - M-05 empty and all-low histories have no measured mean",
+            "name: 'AssertionError'",
+            "not ok 14 - M-06 warm-up keeps 55/15 while small tasks cannot raise it; a sudden big task rises within the task",
+            "name: 'AssertionError'",
+            "not ok 18 - M-08 raising during a cancelled or failed task is rolled back under the cooling cap",
+            "name: 'AssertionError'"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "id": "287",
+      "line": 374,
+      "column": 20,
+      "endLine": 374,
+      "endColumn": 37,
+      "mutator": "EqualityOperator",
+      "original": "i < sorted.length",
+      "replacement": "i >= sorted.length",
+      "finalStatus": "Timeout",
+      "attemptCount": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:39:05.492Z",
+          "endedIso": "2026-12-19T14:39:22.595Z",
+          "elapsedMs": 17103,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": true,
+          "spawnError": null,
+          "stdoutBytes": 626,
+          "stderrBytes": 0,
+          "hints": []
+        },
+        {
+          "attempt": 2,
+          "startedIso": "2026-12-19T14:39:22.596Z",
+          "endedIso": "2026-12-19T14:39:39.792Z",
+          "elapsedMs": 17196,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": true,
+          "spawnError": null,
+          "stdoutBytes": 626,
+          "stderrBytes": 0,
+          "hints": []
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "id": "288",
+      "line": 374,
+      "column": 39,
+      "endLine": 374,
+      "endColumn": 45,
+      "mutator": "AssignmentOperator",
+      "original": "i += 1",
+      "replacement": "i -= 1",
+      "finalStatus": "Timeout",
+      "attemptCount": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:39:40.101Z",
+          "endedIso": "2026-12-19T14:39:54.580Z",
+          "elapsedMs": 14479,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": true,
+          "spawnError": null,
+          "stdoutBytes": 3038,
+          "stderrBytes": 0,
+          "hints": []
+        },
+        {
+          "attempt": 2,
+          "startedIso": "2026-12-19T14:39:54.581Z",
+          "endedIso": "2026-12-19T14:40:09.077Z",
+          "elapsedMs": 14496,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": true,
+          "spawnError": null,
+          "stdoutBytes": 3036,
+          "stderrBytes": 0,
+          "hints": []
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "id": "289",
+      "line": 374,
+      "column": 54,
+      "endLine": 374,
+      "endColumn": 59,
+      "mutator": "ArithmeticOperator",
+      "original": "i + 1",
+      "replacement": "i - 1",
+      "finalStatus": "Killed",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:40:09.109Z",
+          "endedIso": "2026-12-19T14:40:15.563Z",
+          "elapsedMs": 6454,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 12073,
+          "stderrBytes": 0,
+          "hints": [
+            "not ok 19 - M-08 ten thousand alternating settlements keep bounds and bounded per-task descent",
+            "name: 'AssertionError'",
+            "not ok 39 - hardening: median of even samples is the average of the two middle values",
+            "name: 'AssertionError'",
+            "# tests 47",
+            "# pass 45",
+            "# fail 2"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "id": "292",
+      "line": 391,
+      "column": 7,
+      "endLine": 391,
+      "endColumn": 23,
+      "mutator": "ConditionalExpression",
+      "original": "current === null",
+      "replacement": "false",
+      "finalStatus": "Killed",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:40:15.602Z",
+          "endedIso": "2026-12-19T14:40:19.371Z",
+          "elapsedMs": 3769,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 12942,
+          "stderrBytes": 0,
+          "hints": [
+            "not ok 30 - policy state rejects ambiguous task lifecycles and non-numeric accounting inputs",
+            "\"TypeError: Cannot read properties of null (reading 'modelCalls')\"",
+            "name: 'AssertionError'",
+            "name: 'TypeError'",
+            "not ok 33 - hardening: state error names and every public error message are stable contracts",
+            "name: 'AssertionError'",
+            "# tests 47",
+            "# pass 45",
+            "# fail 2"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "id": "293",
+      "line": 391,
+      "column": 7,
+      "endLine": 391,
+      "endColumn": 23,
+      "mutator": "EqualityOperator",
+      "original": "current === null",
+      "replacement": "current !== null",
+      "finalStatus": "Killed",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:40:19.403Z",
+          "endedIso": "2026-12-19T14:40:21.771Z",
+          "elapsedMs": 2368,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 30821,
+          "stderrBytes": 0,
+          "hints": [
+            "not ok 6 - all-low settled history cools to the 40/10 floor and never underflows",
+            "name: 'PolicyStateError'",
+            "not ok 11 - M-05 one 300k task survives 100 short 5k questions; only it is eligible",
+            "name: 'PolicyStateError'",
+            "not ok 12 - M-05 threshold is inclusive: exactly ell qualifies and ell-1 is low",
+            "name: 'PolicyStateError'",
+            "not ok 13 - M-05 empty and all-low histories have no measured mean",
+            "name: 'PolicyStateError'",
+            "not ok 14 - M-06 warm-up keeps 55/15 while small tasks cannot raise it; a sudden big task rises within the task",
+            "name: 'PolicyStateError'",
+            "not ok 15 - M-07 arithmetic mean stays an exact rational and anomalies never contaminate it",
+            "name: 'PolicyStateError'"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 30,
+      "id": "294",
+      "line": 391,
+      "column": 52,
+      "endLine": 391,
+      "endColumn": 68,
+      "mutator": "StringLiteral",
+      "original": "'NO_ACTIVE_TASK'",
+      "replacement": "\"\"",
+      "finalStatus": "Killed",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:40:21.806Z",
+          "endedIso": "2026-12-19T14:40:26.589Z",
+          "elapsedMs": 4783,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 11274,
+          "stderrBytes": 0,
+          "hints": [
+            "not ok 33 - hardening: state error names and every public error message are stable contracts",
+            "name: 'AssertionError'",
+            "# tests 47",
+            "# pass 46",
+            "# fail 1"
+          ]
+        }
+      ]
+    },
+    {
+      "index": 31,
+      "id": "295",
+      "line": 391,
+      "column": 70,
+      "endLine": 391,
+      "endColumn": 108,
+      "mutator": "StringLiteral",
+      "original": "'cannot settle without an active task'",
+      "replacement": "\"\"",
+      "finalStatus": "Killed",
+      "attemptCount": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "startedIso": "2026-12-19T14:40:26.623Z",
+          "endedIso": "2026-12-19T14:40:30.619Z",
+          "elapsedMs": 3996,
+          "exitCode": 1,
+          "signal": null,
+          "timedOut": false,
+          "spawnError": null,
+          "stdoutBytes": 12887,
+          "stderrBytes": 0,
+          "hints": [
+            "not ok 30 - policy state rejects ambiguous task lifecycles and non-numeric accounting inputs",
+            "'PolicyStateError'",
+            "name: 'AssertionError'",
+            "not ok 33 - hardening: state error names and every public error message are stable contracts",
+            "name: 'AssertionError'",
+            "# tests 47",
+            "# pass 45",
+            "# fail 2"
+          ]
+        }
+      ]
+    }
+  ]
+}
