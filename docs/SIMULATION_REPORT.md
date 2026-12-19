@@ -2,9 +2,9 @@
 
 - 运行环境：MATLAB `24.1.0.2537033 (R2024a)`，Windows；由 `mcall.mjs` 调用，未使用 Python 数值栈。
 - 源码：[simulation/adaptive_compaction_sim.m](../simulation/adaptive_compaction_sim.m)
-- 机器可读结果：[results.json](../simulation/output/results.json)、[主结果](../simulation/output/main_results.csv)、[默认策略敏感性](../simulation/output/sensitivity.csv)、[锚点网格](../simulation/output/calibration_anchor_grid.csv)、[滞回网格](../simulation/output/calibration_hysteresis_grid.csv)、[变更请求探针网格](../simulation/output/calibration_grid.csv)、[候选验证](../simulation/output/proposal_results.csv)、[候选敏感性](../simulation/output/proposal_sensitivity.csv)、[预注册确认](../simulation/output/confirm_results.csv)、[确认敏感性](../simulation/output/confirm_sensitivity.csv)
+- 机器可读结果：[results.json](../simulation/output/results.json)、[主结果](../simulation/output/main_results.csv)、[默认策略敏感性](../simulation/output/sensitivity.csv)、[锚点网格](../simulation/output/calibration_anchor_grid.csv)、[滞回网格](../simulation/output/calibration_hysteresis_grid.csv)、[变更请求探针网格](../simulation/output/calibration_grid.csv)、[候选验证](../simulation/output/proposal_results.csv)、[候选敏感性](../simulation/output/proposal_sensitivity.csv)、[作者声明的事后确认结果](../simulation/output/confirm_results.csv)、[确认敏感性](../simulation/output/confirm_sensitivity.csv)
 - 图：[成本/活跃上下文](../simulation/output/cost_and_context.png)、[默认敏感性](../simulation/output/sensitivity_cost_ratios.png)、[变更请求探针网格](../simulation/output/calibration_grid.png)、[策略轨迹](../simulation/output/policy_trajectory.png)
-- 结论：**P1 标定硬门未通过。** 默认 policy-spec v1 没有达到小任务场景的三项门槛，高需求场景打断任务比例也微幅变差；在冻结映射内两轮 204 个候选无一通过。第三阶段仅做**未应用的变更请求探针**：解耦保留曲线后出现可通过验证种子的候选，但预注册确认种子下高需求打断比例仍略差、需求 -25% 时摘要护栏失效，因此不足以改写规格或进入 P2/P3。
+- 结论：**P1 标定硬门未通过。** 默认 policy-spec v1 没有达到小任务场景的三项门槛，高需求场景打断任务比例也微幅变差；在冻结映射内两轮 204 个候选无一通过。第三阶段仅做**未应用的变更请求探针**：解耦保留曲线后出现可通过验证种子的候选，但在作者事后命名的确认种子上高需求打断比例仍略差、需求 -25% 时摘要护栏失效；该确认没有第三方时间戳，证据级别为探索性，不足以改写规格或进入 P2/P3。
 
 ## 1. 模型边界与动态
 
@@ -13,7 +13,7 @@
 - 固定桌面容量 `W=1,048,576, O=256,000, H=65,536`，消息预算 `M=792,576`。每轮新增可见上下文由任务总需求 `D_i` 按 Gamma(1,1) 权重分配成约 10k token 的分块；`D_i` 是任务累计新增量，压缩遮蔽不扣减。
 - 活跃上下文是标量节点列表加固定 `28,000` 系统/工具基线。每个模型调用前若 `P>=T`，从尾部累计最近节点到至少 `R` 作为保留 tail，旧前缀替换成一个摘要节点。摘要输出 `q=min(48k, ceil(500+0.055*oldSum))`，落地节点另加 320 framing；不拆分的粗粒度节点造成尾预算过冲，不放宽依赖配对语义。
 - `D_i` 的生成：`small_mixed` 140 个任务，78% 为 2.2k～25.2k 的短问答，18% 为 175k～260k，4% 为 300k～470k；`high_demand` 140 个任务，对数正态 `exp(log(520k)+0.42 z)` 截断至 270k～1.3M。三种主种子 `104729,130363,155921`；标定开发种子 `271828,314159` 独立。
-- 每次正常调用计携带成本 `P * w_ctx * carryFactor(P)`，`carryFactor` 随压力在缓存份额 30%～85% 间增长，缓存读单价 0.28；每次摘要计 `w_sum * (P+420)*carryFactor + q`。默认 `w_ctx=w_sum=1`。敏感性分别取 ±20%。这只是 token 等价单位，不是实际人民币/美元账单。
+- 每次正常调用计携带成本 `P * w_ctx * carryFactor(P)`，`carryFactor` 随压力在缓存份额 30%～85% 间增长，缓存读单价 0.28。每次摘要调用计 `w_sum * [(P+420)*carryFactor(P+420) + q]`：**`w_sum` 同时作用于摘要输入和摘要输出**，因为任务书的目标项是 `c_sum · (摘要请求输入 + 摘要输出)`；`carryWeight` 只作用于普通模型调用。默认 `w_ctx=w_sum=1`，敏感性分别取 ±20%。这只是 token 等价单位，不是实际人民币/美元账单。
 - 压力触发前同时按 `g_current` 在线更新 MATLAB 策略镜像；任务结算按 TS 纯策略同一公式量化、死区、冷却。固定策略：`official` 为 80% 名义被容量封顶到 `727,040`、保留 `floor(0.16M)=126,812`；`fixed_40_10` 为 `T=419,430,R=79,257`；`fixed_70_20` 为 `T=727,040,R=158,515`。
 - 固定策略的 `T/W` 用实际 `T/W` 输出，因此 40% 档显示 0.39999962；自适应高档以“实际 T 达到容量上限 W-O-H 且 rho 档位进入高端”识别，不把早期冷启动决策混入“进入高档后”的阈值统计。
 
@@ -88,7 +88,7 @@
 
 为了给规格评审提供可执行的备选，MATLAB 镜像临时支持一个只在仿真中启用的 `rhoStartU/rhoGainTenths` 分支：`alpha` 曲线保持原样；令 `u=s²(3−2s)`，再取 `z=clip((u−rhoStartU)/(1−rhoStartU),0,1)`、`rhoT=100+round(rhoGainTenths·z²(3−2z))`。它仍单调不减、仍落在 10%～20%，但让保留预算在中等需求处停留低位、接近高需求时再抬升。**TypeScript 默认实现、参数指纹和 policy-spec v1 完全未改**；分支只存在于仿真探针，不能视为已批准规格。
 
-开发种子扫描 `xHi∈{0.34,0.36,0.38,0.40,0.42,0.44,0.46,0.48}`、`rhoStartU∈{0.60,0.70,0.78}`、`rhoGainTenths∈{60,70,80,90}` 共 96 点，原始结果在当前 `calibration_grid.csv`。其中 19 点达到小任务三项开发门槛，12 点同时满足高需求保留/打断开发屏幕。随后在主验证种子 `104729,130363,155921` 上复核多组入围者并细化邻域，预注册主候选 `P7: xHi=0.35,rhoStartU=0.78,rhoGainTenths=70`；其余候选明细在 `proposal_results.csv`、`proposal_sensitivity.csv`。
+开发种子扫描 `xHi∈{0.34,0.36,0.38,0.40,0.42,0.44,0.46,0.48}`、`rhoStartU∈{0.60,0.70,0.78}`、`rhoGainTenths∈{60,70,80,90}` 共 96 点，原始结果在当前 `calibration_grid.csv`。其中 19 点达到小任务三项开发门槛，12 点同时满足高需求保留/打断开发屏幕。随后在主验证种子 `104729,130363,155921` 上复核多组入围者并细化邻域，选定主候选 `P7: xHi=0.35,rhoStartU=0.78,rhoGainTenths=70`；其余候选明细在 `proposal_results.csv`、`proposal_sensitivity.csv`。
 
 | 主验证 P7 | 成本比 | 活跃比 | 摘要比 | 高需求保留 / 打断 |
 |---|---:|---:|---:|---|
@@ -97,7 +97,7 @@
 
 在主验证种子上 P7 的小任务三项门槛、高需求成本/阈值/保留/打断均表现为通过；这些种子参与了候选选择，不能当最终确认。
 
-**预注册确认（未参与参数选择的种子 `424243,525259,626263`）**：只运行已锁定的 P7，原始结果 `confirm_results.csv`、`confirm_sensitivity.csv`。
+**事后命名确认（种子 `424243,525259,626263`）**：运行前未在独立、可验证的时间戳系统中登记候选与种子；仓库只有作者工作记录，因此无法独立证明“先锁定再查看结果”。这些种子未用于上文主验证筛选，但独立审批只能把它视为**作者的探索性确认**，不能当作预注册试验证据。原始结果 `confirm_results.csv`、`confirm_sensitivity.csv`。
 
 | 确认指标 | P7 实测 | 判据 | 结果 |
 |---|---:|---|---|
@@ -118,5 +118,5 @@
 ## 6. 决策与下一步
 
 1. 保留 policy-spec v1 公式实现与测试作为基线，不将默认参数改成网格中“成本最好看”的过拟合点；默认参数、策略指纹均未改。
-2. 暂不启动 P2/P3，不安装 active/shadow。第三阶段已在 MATLAB 中证明部分解耦值得尝试：P7 在预注册确认种子均值上达到小任务三项数值目标，但高需求打断差 0.48pp、低需求摘要护栏与高需求打断鲁棒性未过，故不能冻结为 v2。需要需求方批准把 `rho` 的解耦形状与显式摘要次数控制纳入变更评审，并决定高需求“不高于官方打断”与低需求摘要护栏在扰动下是否保持硬约束；或提供真实回放轨迹重估。不能放宽验收文字或把未全过的候选写成通过。
+2. 暂不启动 P2/P3，不安装 active/shadow。第三阶段在 MATLAB 中显示部分解耦值得尝试：P7 在作者事后命名确认种子的均值上达到小任务三项数值目标，但高需求打断差 0.48pp、低需求摘要护栏与高需求打断鲁棒性未过，故不能冻结为 v2。需要需求方批准把 `rho` 的解耦形状与显式摘要次数控制纳入书面变更评审（见 RFC-0001），并决定高需求“不高于官方打断”与低需求摘要护栏在扰动下是否保持硬约束；或提供真实回放轨迹重估。不能放宽验收文字或把未全过的候选写成通过。
 3. 真实模型质量、输出长度对摘要质量的影响没有在 MATLAB 仿真中验证；即使成本门后续通过，也应写“预期/待离线固定题库验证”，不得写“保证智力在线”。

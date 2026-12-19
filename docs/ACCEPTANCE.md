@@ -1,18 +1,18 @@
 # 验收证据索引（开发中，不是发布通过报告）
 
-基线：AC-TASKBOOK-001 v0.1；DSH `0.3.0-rc.2`；本机 MATLAB R2024a。当前版本 `0.1.0-dev.1`，**状态：开发中，P1 标定硬门失败，无插件安装**。
+基线：AC-TASKBOOK-001 v0.1；DSH `0.3.0-rc.2`；本机 MATLAB R2024a。当前版本 `0.1.0-dev.2`，**状态：首轮审批不予签收；Blocker 已整改待复验；P1 标定硬门失败，无插件安装**。旧版 `0.1.0-dev.1` / `794f1b1` 只归档。
 
 ## 1. 里程碑门
 
 | 门 | 状态 | 证据 |
 |---|---|---|
 | P0 包骨架、兼容声明、许可证 | 完成 | `package.json`：`engines.dsh ^0.3.0-rc.2`、MIT、无安装脚本；`THIRD_PARTY_NOTICES.md` |
-| P0 后端路线 ADR + 实机探针 | 完成 | `docs/adr/ADR-0001-backend-reuse.md`；`docs/probes/p0-result.json`：`activated:true, configAuto:false` |
+| P0 后端路线 ADR + 实机探针 | 完成，有限留档 | `docs/adr/ADR-0001-backend-reuse.md`；`docs/probes/p0-result.json`：`activated:true, configAuto:false`。独立审批只同意有限可行性归档，不代表集成通过 |
 | P0 policy-spec v1 冻结 | 完成 | `docs/policy-spec-v1.md`；参数指纹 `c6f540ce76772e4e` |
-| P1 纯策略 TDD | 完成 | `test/policy` 32 个测试全过；命令 `npm test` |
-| P1 覆盖率 ≥95% | 完成 | `npm run coverage`：statements 100%, branches 99.62%, functions 100%, lines 100%；`coverage/coverage-summary.json` |
-| P1 变异测试 | **仅部分完成** | StrykerJS 9.6.1 对 `mapping.ts` 78/78 killed，score 100%；证据 `docs/probes/mutation-mapping-summary.json`。`core.ts/route.ts/spec.ts` 未做完整 Stryker 扫描，不能宣称全核变异门已过 |
-| P1 MATLAB 数模标定 | **失败** | `docs/SIMULATION_REPORT.md`、`simulation/output/results.json`：默认策略小任务成本仅降 0.26%、活跃仅降 1.12%、摘要数增 15.22%；冻结映射下锚点 108 点 + 滞回 96 点共 204 个候选 0 个通过。未冻结的变更请求探针 P7 在预注册确认种子上均值达标小任务三项，但高需求打断高 0.48pp、扰动下摘要护栏与高需求打断不稳健，仍非通过解 |
+| P1 纯策略 TDD | 实现与测试完成，签收待复验 | `test/policy` **47 个测试全过**；命令 `npm test`。首轮审批基于 `794f1b1` 不予签收，`0.1.0-dev.2` 修复 Blocker 并补回归，待独立复审 |
+| P1 覆盖率 ≥95% | 通过 | `npm run coverage`：statements/lines/functions/branches 全部 **100%**（757/757 lines/statements、36/36 functions、284/284 branches）；`docs/probes/coverage-summary.json` 为归档摘要 |
+| P1 变异测试 | 全核扫描完成，分数 97.30% ≥95%；19 个残余 survivor | StrykerJS 9.6.1，concurrency 8，扫描 `core.ts/mapping.ts/route.ts/spec.ts`：705 mutants，661 killed，25 timeout（Stryker 计入检出），19 survived，score **97.30%**；mapping 100%、spec 100%、route 97.09%、core 95.85%。残余为冗余类型/边界/空消息类候选，不宣称100%全杀。证据 `docs/probes/mutation-full-summary.json`；首轮仅 mapping 的 `mutation-mapping-summary.json` 为历史记录，不能代表全核 |
+| P1 MATLAB 数模标定 | **失败** | `docs/SIMULATION_REPORT.md`、`simulation/output/results.json`：默认策略小任务成本仅降 0.26%、活跃仅降 1.12%、摘要数增 15.22%；冻结映射下锚点 108 点 + 滞回 96 点共 204 个候选 0 个通过。未冻结的变更请求探针 P7 在作者事后命名的确认种子上均值达标小任务三项，但仓库无第三方时间戳证明预注册；高需求打断高 0.48pp、扰动下摘要护栏与高需求打断不稳健，仍非通过解 |
 | P2 shadow | 未开始（被 P1 门阻止） | 无投影、无日志写入、无 client pill |
 | P3 active | 未开始 | 无 active 引擎文件，无 profile 安装/替换 |
 | P4 发布 | 不满足 | 仅源码/策略库开发包，不是可安装插件发行版 |
@@ -40,8 +40,8 @@
 
 | 历史节点 | evaluate p50 / p95 (ms) | settle p50 / p95 (ms) | 目标 |
 |---:|---:|---:|---|
-| 1,000 | 0.0037 / 0.0065 | 0.0207 / 0.0343 | 纯策略 p95 ≤1 ms：通过 |
-| 10,000 | 0.0029 / 0.0042 | 0.1180 / 0.2370 | 同上：通过 |
+| 1,000 | 0.0040 / 0.0068 | 0.0175 / 0.0290 | 纯策略 p95 ≤1 ms：通过 |
+| 10,000 | 0.0029 / 0.0036 | 0.0969 / 0.1120 | 同上：通过 |
 
 未测：Host 每 pre-step 额外耗时（目标 p95≤3ms）、投影增量（≤5ms）、真实 `tokenMeter.measure()` 成本、投影载荷。没有 Host 实现，不能用上表冒充这些门。
 
@@ -57,7 +57,7 @@
 | projection/日志泄漏扫描 | 纯策略只接受数值/任务 id；尚无日志或投影写入面 |
 | MATLAB 固定四组成本/摘要/活跃/保留预算 | 已报告，见仿真报告；默认策略小任务目标失败 |
 | 成本权重 ±20%、需求 ±25%、鲁棒性 | 已跑 48 行；默认策略小任务方向不稳健，失败 |
-| 变更请求探针（非规格） | MATLAB 镜像的 `rho` 解耦 P7：开发/主验证/预注册确认三阶段留痕；确认种子均值小任务成本 0.9024、活跃 0.8753、摘要 1.0800，但高需求打断 0.8262 > 官方 0.8214，最差扰动摘要比 1.3333、高需求打断存在反转；未写入 TS，不能算验收通过 |
+| 变更请求探针（非规格） | MATLAB 镜像的 `rho` 解耦 P7：开发/主验证/作者事后命名确认三阶段留痕，无独立时间戳，按探索性证据处理；确认种子均值小任务成本 0.9024、活跃 0.8753、摘要 1.0800，但高需求打断 0.8262 > 官方 0.8214，最差扰动摘要比 1.3333、高需求打断存在反转；未写入 TS，不能算验收通过 |
 | 真实模型质量 | 未测；不宣称提升智力 |
 
 ## 5. 隔离与可回滚现状

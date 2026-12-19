@@ -143,10 +143,10 @@ function safeAdd(a: number, b: number, what: string): number {
 
 function ledgerValue(value: unknown, name: string): number {
   if (value === undefined) return 0
-  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0) {
+  if (!Number.isSafeInteger(value) || (value as number) < 0) {
     throw new PolicyStateError('INVALID_DEMAND', `ledger.${name} must be a non-negative safe integer`)
   }
-  return value
+  return value as number
 }
 
 /** Start a direct-human task segment; an existing unsettled segment must settle first. */
@@ -169,7 +169,7 @@ export function beginTask(state: PolicyState, id = `task-${state.nextTaskId}`): 
 export function recordDemand(state: PolicyState, tokens: number, details: DemandDetails = {}): PolicyState {
   const current = state.current
   if (current === null) throw new PolicyStateError('NO_ACTIVE_TASK', 'cannot record demand without an active task')
-  if (typeof tokens !== 'number' || !Number.isSafeInteger(tokens) || tokens < 0) {
+  if (!Number.isSafeInteger(tokens) || tokens < 0) {
     throw new PolicyStateError('INVALID_DEMAND', 'tokens must be a non-negative safe integer')
   }
   const calls = details.modelCalls ?? 0
@@ -219,9 +219,21 @@ function isWindow(value: unknown): value is number {
   return typeof value === 'number' && Number.isSafeInteger(value) && value > 0
 }
 
-function routeBasis(route: RouteInput | null | undefined, params: PolicyParams): string | null {
-  if (!isWindow(route?.W) || typeof route.O !== 'number' || !Number.isSafeInteger(route.O) || route.O < 0) return null
-  return `${route.key ?? 'anonymous'}|${route.W}|${route.O}|${params.headroomTokens}`
+interface ParsedRoute {
+  readonly validRoute: ValidRoute
+  readonly basis: string
+}
+
+/** Parse both capacity fields once; a valid W with a malformed O is not a usable route. */
+function parseRoute(route: RouteInput | null | undefined, params: PolicyParams): ParsedRoute | null {
+  const W = route?.W
+  const O = route?.O
+  if (!isWindow(W) || typeof O !== 'number' || !Number.isSafeInteger(O) || O < 0) return null
+  const key = typeof route?.key === 'string' ? route.key : 'anonymous'
+  return {
+    validRoute: { key, W, O },
+    basis: `${key}|${W}|${O}|${params.headroomTokens}`,
+  }
 }
 
 interface HistoryView {
@@ -280,7 +292,7 @@ function makeDecision(
     ...state,
     alphaTenths: levels.alphaTenths,
     rhoTenths: levels.rhoTenths,
-    basis: routeBasis(route, params) ?? state.basis,
+    basis: parseRoute(route, params)?.basis ?? state.basis,
     temporaryRaised,
   }
   const decision: PolicyDecision = {
@@ -312,7 +324,8 @@ export function evaluatePolicy(state: PolicyState, route: RouteInput | null | un
   if (state.spec !== POLICY_SPEC || state.version !== POLICY_STATE_VERSION) {
     throw new PolicyStateError('INVALID_DEMAND', 'unsupported policy state')
   }
-  if (!isWindow(route?.W)) {
+  const parsed = parseRoute(route, params)
+  if (parsed === null) {
     const placeholder: HistoryView = {
       stats: computeStats(state),
       historicalTarget: { alphaTenths: state.alphaTenths, rhoTenths: state.rhoTenths },
@@ -322,8 +335,7 @@ export function evaluatePolicy(state: PolicyState, route: RouteInput | null | un
     // With no valid window there is no normalization basis; resolveRouteSpec returns an explicit fallback/unavailable.
     return makeDecision(state, params, route, { alphaTenths: state.alphaTenths, rhoTenths: state.rhoTenths }, placeholder, false)
   }
-  const basis = routeBasis(route, params)!
-  const validRoute: ValidRoute = { key: route.key ?? 'anonymous', W: route.W, O: route.O as number }
+  const { validRoute, basis } = parsed
   const history = historyView(state, validRoute, params)
   const sameBasis = state.basis === basis
   let alpha = sameBasis ? state.alphaTenths : history.historicalTarget.alphaTenths
@@ -332,13 +344,11 @@ export function evaluatePolicy(state: PolicyState, route: RouteInput | null | un
   const g = state.current?.g ?? 0
   const historical = history.stats.meanEligibleD
   let candidate = history.historicalTarget
-  const midpointDemand = ((params.xLo + params.xHi) / 2) * validRoute.W
   if (historical !== null) {
     if (g * historical.den > historical.num) candidate = mapDemandToTarget(g, validRoute.W, params)
-  } else if (history.coldStart) {
-    // In warm-up an observed value below the minimax midpoint does not move the prior.
-    if (g > midpointDemand) candidate = mapDemandToTarget(g, validRoute.W, params)
   } else if (g > 0) {
+    // A value below the warm-up midpoint maps below the prior, so the upward
+    // deadband naturally leaves the prior unchanged without a second threshold.
     candidate = mapDemandToTarget(g, validRoute.W, params)
   }
   const raisedAlpha = candidate.alphaTenths >= alpha + params.deltaUpTenths
@@ -384,14 +394,15 @@ export function settleTask(
 ): Settlement {
   const current = state.current
   if (current === null) throw new PolicyStateError('NO_ACTIVE_TASK', 'cannot settle without an active task')
-  if (!isWindow(route?.W)) throw new PolicyStateError('INVALID_DEMAND', 'settlement requires a valid current route window')
-  const validRoute: ValidRoute = { key: route.key ?? 'anonymous', W: route.W, O: route.O as number }
-  const basis = routeBasis(route, params)!
-  const before = evaluatePolicy({ ...state, current: { ...current, g: 0 } }, route, params)
-  // evaluatePolicy above is used only to normalize the route. Re-derive the
-  // history target from level state without online evidence.
-  let alpha = state.basis === basis ? state.alphaTenths : before.decision.historicalTarget.alphaTenths
-  let rho = state.basis === basis ? state.rhoTenths : before.decision.historicalTarget.rhoTenths
+  const parsed = parseRoute(route, params)
+  if (parsed === null) {
+    throw new PolicyStateError('INVALID_DEMAND', 'settlement requires a valid current route window and output reservation')
+  }
+  const { validRoute, basis } = parsed
+  // Normalize a changed route against settled history only (no online evidence).
+  const normalized = historyView({ ...state, current: null }, validRoute, params).historicalTarget
+  let alpha = state.basis === basis ? state.alphaTenths : normalized.alphaTenths
+  let rho = state.basis === basis ? state.rhoTenths : normalized.rhoTenths
 
   const valid = outcome === 'completed' && current.modelCalls > 0 && current.normalSettlement
   let low = false
@@ -435,10 +446,8 @@ export function settleTask(
   }
   const history = historyView(afterSamples, validRoute, params)
   const target = history.historicalTarget
-  alpha = target.alphaTenths >= alpha + params.deltaUpTenths ? target.alphaTenths
-    : target.alphaTenths < alpha ? Math.max(target.alphaTenths, alpha - params.maxAlphaDownTenths) : alpha
-  rho = target.rhoTenths >= rho + params.deltaUpTenths ? target.rhoTenths
-    : target.rhoTenths < rho ? Math.max(target.rhoTenths, rho - params.maxRhoDownTenths) : rho
+  alpha = adjustSettledLevel(alpha, target.alphaTenths, params.maxAlphaDownTenths, params.deltaUpTenths)
+  rho = adjustSettledLevel(rho, target.rhoTenths, params.maxRhoDownTenths, params.deltaUpTenths)
   const finalState: PolicyState = {
     ...afterSamples,
     alphaTenths: alpha,
@@ -446,4 +455,11 @@ export function settleTask(
     basis,
   }
   return { state: finalState, record, decision: evaluatePolicy(finalState, route, params).decision }
+}
+
+/** One-dimensional settlement rule: raise with deadband, cool by cap, otherwise hold. */
+function adjustSettledLevel(current: number, target: number, maxDown: number, deltaUp: number): number {
+  if (target >= current + deltaUp) return target
+  if (target < current) return Math.max(target, current - maxDown)
+  return current
 }

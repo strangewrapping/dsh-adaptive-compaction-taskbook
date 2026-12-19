@@ -27,8 +27,9 @@ configs = struct( ...
   'alphaTenths', {800, 400, 700, 550}, ...
   'rhoTenths', {160, 100, 200, 150});
 
-% Candidate calibration is selected from the pre-registered deterministic
-% grid below, not from the acceptance thresholds.
+% Development calibration uses the deterministic author-explored grids below.
+% These grids were iterated during exploration; no third-party timestamp
+% establishes that they preceded inspection of results.
 candidateGrid = buildCandidateGrid();
 mainSeeds = [104729 130363 155921];
 scenarios = {'small_mixed', 'high_demand'};
@@ -274,9 +275,10 @@ for pi = 1:numel(proposalDefs)
 end
 disp(proposalAudit);
 
-% ---------- Confirmatory run: pre-registered primary proposal P7 on fresh seeds ----------
-% Seeds below were not used for any parameter selection. P7 was selected from
-% the held-out validation table above before this block was executed.
+% ---------- Exploratory confirmation of author-selected primary proposal P7 ----------
+% The author records that these seeds were not used for parameter selection.
+% The repository has no external timestamp proving preregistration; treat this
+% block as author-claimed exploratory confirmation, not a registered trial.
 confirmSeeds = [424243 525259 626263];
 confirmDef = struct('label', 'P7_x35_s78_g70', 'xHi', 0.35, 'rhoStartU', 0.78, 'rhoGainTenths', 70);
 confirmParams = adaptiveParams;
@@ -332,7 +334,7 @@ confirmTbl = struct2table([confirmRows{:}]);
 writetable(confirmTbl, fullfile(outDir, 'confirm_results.csv'));
 confirmSensTbl = struct2table([confirmSensRows{:}]);
 writetable(confirmSensTbl, fullfile(outDir, 'confirm_sensitivity.csv'));
-fprintf('\n===== CONFIRMATORY SEEDS (P7 PRE-REGISTERED) =====\n');
+fprintf('\n===== EXPLORATORY CONFIRMATION (P7, AUTHOR-NAMED SEEDS, NO EXTERNAL TIMESTAMP) =====\n');
 disp(confirmTbl);
 cs = confirmTbl(strcmp(confirmTbl.scenario,'small_mixed'),:);
 ch = confirmTbl(strcmp(confirmTbl.scenario,'high_demand'),:);

@@ -1,0 +1,32 @@
+{
+  "tool": "StrykerJS 9.6.1",
+  "scope": [
+    "src/policy/core.ts",
+    "src/policy/mapping.ts",
+    "src/policy/route.ts",
+    "src/policy/spec.ts"
+  ],
+  "files": {
+    "src/policy/core.ts": {
+      "mutants": 417,
+      "Killed": 240,
+      "Survived": 61,
+      "Timeout": 116
+    },
+    "src/policy/mapping.ts": {
+      "mutants": 78,
+      "Killed": 78
+    },
+    "src/policy/route.ts": {
+      "mutants": 108,
+      "Killed": 89,
+      "Survived": 19
+    },
+    "src/policy/spec.ts": {
+      "mutants": 148,
+      "Killed": 124,
+      "Survived": 17,
+      "Timeout": 7
+    }
+  }
+}

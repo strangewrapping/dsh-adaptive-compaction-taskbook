@@ -18,7 +18,7 @@
 | `maxAlphaDownTenths` / `maxRhoDownTenths` | 20 / 10 | 每次结算最多降 2.0pp / 1.0pp |
 | `fallbackThresholdTenths` / `fallbackRetainTenths` | 800 / 160 | 不可用自适应时的官方固定安全值 80% / 16% |
 
-控制变量全部是整数十分位百分点：`550` 表示 55.0%。输出 token 预算一律 `floor`。`continuousTarget()` 仅用于解释，不参与控制。展示舍入必须从同一整数比例或精确分数计算，不能回写策略。
+控制变量全部是整数十分位百分点：`550` 表示 55.0%。输出 token 预算一律精确 `floor`：实现用 `BigInt(amount) * BigInt(tenths) / 1000n`，不得先做会超过 `Number.MAX_SAFE_INTEGER` 的浮点乘法；容量比较同样用 BigInt。`continuousTarget()` 仅用于解释，不参与控制。展示舍入必须从同一整数比例或精确分数计算，不能回写策略。
 
 ## 2. 纯函数数据流
 
@@ -38,12 +38,13 @@ beginTask(state, id)
 ```text
 不可解析 W / O，或 M<=0，或 B<=0 -> unavailable，T=R=null
 alpha_cap = B / W
-若 B*1000 < W*alphaMinTenths -> 固定回退
-否则 T = min(floor(W*alphaTenths/1000), B)
-     R = floor(M*rhoTenths/1000)
+若 B*1000 < W*alphaMinTenths（BigInt 精确比较）-> 固定回退
+否则 T = min(floor(W*alphaTenths/1000), B)（BigInt 精确取整）
+     R = floor(M*rhoTenths/1000)（BigInt 精确取整）
+若运行时 R >= T -> unavailable('RETENTION_NOT_BELOW_THRESHOLD')
 ```
 
-合法自适应域内 `R<T` 是数学不变量；固定回退重算 `T=floor(min(0.8W,B))`、`R=floor(0.16M)`，若仍不满足 `R<T` 或 `B<=0` 则为 `unavailable`。`alpha_eff` 展示必须用实际 `T/W`，不得拿名义 `alphaTenths` 代替。桌面路由 `W=1,048,576,O=256,000,H=65,536`：冷启动 550/150 → `T=576,716,R=118,886`；最大 700/200 → `T=727,040` 而非 `734,003`，`R=158,515`；最小 400/100 → `419,430/79,257`。
+一般合法模型上 `R<T` 是数学不变量，但 `H=0` 或极小整数窗口可使两个 floor 同时塌缩到 0；因此实现必须在 adaptive 与 fallback 两条路径都做运行时 `R<T` 守卫，不能只写注释。固定回退重算 `T=floor(min(0.8W,B))`、`R=floor(0.16M)`，若仍不满足 `R<T` 或 `B<=0` 则为 `unavailable`。`alpha_eff` 展示必须用实际 `T/W`，不得拿名义 `alphaTenths` 代替。桌面路由 `W=1,048,576,O=256,000,H=65,536`：冷启动 550/150 → `T=576,716,R=118,886`；最大 700/200 → `T=727,040` 而非 `734,003`，`R=158,515`；最小 400/100 → `419,430/79,257`。
 
 ## 4. 映射与横滞
 
@@ -84,7 +85,7 @@ low = D < ell        // 恰好等于 ell 合格
 | `PolicyConfigError: INVALID_POLICY_CONFIG` | 参数越界、类型错、锚点顺序错；启动时拒绝，不带病运行 |
 | `PolicyConfigError: UNKNOWN_POLICY_PARAM` | 未知配置键 |
 | `PolicyStateError: NO_ACTIVE_TASK` / `TASK_ALREADY_ACTIVE` | 任务生命周期误用 |
-| `PolicyStateError: INVALID_DEMAND` | 负数/非整数 token、账本、调用数或状态版本非法 |
+| `PolicyStateError: INVALID_DEMAND` | 负数/非整数 token、账本、调用数或状态版本非法；`settleTask` 的 W 与 O 任一缺失/非法时抛错且不追加样本、账本或改策略 |
 | `PolicyStateError: INTEGER_OVERFLOW` | 任何累计超出安全整数；拒绝静默舍入 |
 | `INVALID_WINDOW` / `INVALID_OUTPUT_RESERVATION` | 路由容量缺失或非法；不抛异常，返回 unavailable/固定回退 |
 | `PRESSURE_BUDGET_EXHAUSTED` | `W-O-H<=0`；不突破输出预留 |
@@ -95,4 +96,3 @@ low = D < ell        // 恰好等于 ell 合格
 ## 7. 变更规则
 
 本文件冻结的是代码与测试的基线，不代表标定验收通过。任何默认参数、锚点、死区、冷却步长、映射形式或状态字段变更都必须新增变更记录并重跑全部 P1 测试/覆盖率/MATLAB 固定种子；不得只改实现让测试变绿，也不得用 UI 展示舍入影响控制。
-

@@ -6,10 +6,13 @@
     "command": "node scripts/run-tests.mjs test/policy"
   },
   "mutate": [
-    "src/policy/mapping.ts"
+    "src/policy/core.ts",
+    "src/policy/mapping.ts",
+    "src/policy/route.ts",
+    "src/policy/spec.ts"
   ],
   "coverageAnalysis": "off",
-  "concurrency": 4,
+  "concurrency": 8,
   "timeoutMS": 12000,
   "reporters": ["progress", "clear-text", "json"],
   "jsonReporter": {
@@ -18,6 +21,6 @@
   "thresholds": {
     "high": 95,
     "low": 90,
-    "break": null
+    "break": 95
   }
 }

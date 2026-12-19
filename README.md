@@ -1,6 +1,6 @@
 # dsh-adaptive-compaction
 
-AC-TASKBOOK-001 的实现工作区。当前版本是 **0.1.0-dev.1：P0 完成、P1 纯策略核心完成、MATLAB 标定门未通过**。因此按任务书“未过门不进入下一阶段”，尚未注册 Host 服务、会话投影或 Client pill，也没有改动任何 DSH profile。
+AC-TASKBOOK-001 的实现工作区。当前版本是 **0.1.0-dev.2：P0 有限可行性留档完成；P1 首轮审批不予签收，审批发现的策略核心缺陷已整改待复验；MATLAB 标定门仍未通过**。因此按任务书“未过门不进入下一阶段”，尚未注册 Host 服务、会话投影或 Client pill，也没有改动任何 DSH profile。旧版 `0.1.0-dev.1` 对应被审批的提交 `794f1b1`，仅作归档。
 
 ## 现在能运行什么
 
@@ -12,7 +12,7 @@ npm test
 npm run coverage
 ```
 
-`npm test` 不启动 DSH、不访问网络。纯策略包从 [src/policy/index.ts](src/policy/index.ts) 导出，构建产物在 `dist/`。测试覆盖 M-01～M-10 及异常输入；`npm run coverage` 的硬阈值是 branches/lines/functions/statements 全部 ≥95%。本环境实测 statements/lines/functions 100%，branches 99.62%。
+`npm test` 不启动 DSH、不访问网络。纯策略包从 [src/policy/index.ts](src/policy/index.ts) 导出，构建产物在 `dist/`。测试覆盖 M-01～M-10、审批 Blocker 回归、变异加固与异常输入，共 **47 项**；`npm run coverage` 的硬阈值是 branches/lines/functions/statements 全部 ≥95%，当前四项均 **100%**。
 
 MATLAB R2024a 仿真位于 [simulation/adaptive_compaction_sim.m](simulation/adaptive_compaction_sim.m)，固定种子结果和图表在 [simulation/output](simulation/output)。复跑时先把工作目录置于工作区，再运行该脚本；不要用 Python 代替数值标定。
 
@@ -21,7 +21,7 @@ MATLAB R2024a 仿真位于 [simulation/adaptive_compaction_sim.m](simulation/ada
 | 里程碑 | 状态 | 产物 / 证据 |
 |---|---|---|
 | P0 规格与探针 | 完成 | [ADR-0001](docs/adr/ADR-0001-backend-reuse.md)、[policy-spec v1](docs/policy-spec-v1.md)、[探针脚本](docs/probes/p0-probe.mjs)、[探针结果](docs/probes/p0-result.json) |
-| P1 纯策略核心 | 代码完成，硬门通过 | [src/policy](src/policy)、[test/policy](test/policy)、`coverage/coverage-summary.json` |
+| P1 纯策略核心 | 审批 Blocker 已整改，待独立复验；不得自行签收 | [源码](src/policy)、[测试](test/policy)、[整改记录](docs/reviews/2026-12-19-approval-remediation.md)、[覆盖率摘要](docs/probes/coverage-summary.json)。修复 R<T 守卫、BigInt floor/容量比较、settleTask 的 O 校验；全核 Stryker 97.30%（≥95% 门，19 个残余等价/冗余候选未杀，非 100%）|
 | P1 MATLAB 标定 | **硬门失败** | [仿真报告](docs/SIMULATION_REPORT.md)：默认策略小任务场景成本只降 0.26%、活跃上下文只降 1.12%，摘要数反增 15.22%；锚点 108 点 + 滞回 96 点两轮标定均无一通过目标 1 |
 | P2 shadow 投影 / UI | 未开始 | P1 标定门未过；任务书禁止越门实现 |
 | P3 active 后端 | 未开始；未安装 | 需要 P2 证据及独立隔离环境；未触碰 desktop profile |
@@ -29,7 +29,11 @@ MATLAB R2024a 仿真位于 [simulation/adaptive_compaction_sim.m](simulation/ada
 
 完整硬门逐项状态见 [ACCEPTANCE.md](docs/ACCEPTANCE.md)。没有把“固定 40/10 更便宜”冒充自适应策略通过：固定档位摘要数增加 89.1%，且不满足动态性要求。
 
-第三阶段仅在 MATLAB 做了未写入规格的**变更请求探针**：解耦 `rho` 响应的候选 P7 在预注册确认种子的均值上让小任务成本降 9.76%、活跃降 12.47%、摘要增 8.00%，高需求成本仅增 0.52%、保留 132,096；但高需求打断比例 82.62% 仍高于官方 82.14%，需求 −25% 时摘要比升到 1.3333，鲁棒性未过。[报告 §5.1](docs/SIMULATION_REPORT.md) 已保留正反两面结果。它是可评审方向，不是通过解，TypeScript 默认策略未改。
+第三阶段仅在 MATLAB 做了未写入规格的**变更请求探针**：解耦 `rho` 响应的候选 P7 在作者事后称为确认种子的均值上让小任务成本降 9.76%、活跃降 12.47%、摘要增 8.00%，高需求成本仅增 0.52%、保留约 132,096；但高需求打断比例 82.62% 仍高于官方 82.14%，需求 −25% 时摘要比升到 1.3333，鲁棒性未过。仓库没有第三方时间戳证明“预注册”，它只能视为作者的探索性确认。[报告 §5.1](docs/SIMULATION_REPORT.md) 已保留正反两面结果和证据局限。它是可评审方向，不是通过解，TypeScript 默认策略未改。
+
+policy-spec v2 书面评审稿见 [RFC-0001](docs/rfc/RFC-0001-policy-spec-v2.md)；RFC 不改变 v1 默认值，也不授权启用。
+
+审批整改与复验命令/数字见 [审批整改记录](docs/reviews/2026-12-19-approval-remediation.md)。即使 P1 代码复验通过，MATLAB 标定硬门仍失败，P1 整体和 P2/P3 状态不变。
 
 ## 当前模型
 

@@ -64,17 +64,17 @@ function invalid(name: string, detail: string): never {
 }
 
 function finiteIn(name: string, value: unknown, lo: number, hi: number, loOpen = false): number {
-  if (typeof value !== 'number' || !Number.isFinite(value) || value > hi || (loOpen ? value <= lo : value < lo)) {
+  if (!Number.isFinite(value) || (value as number) > hi || (loOpen ? (value as number) <= lo : (value as number) < lo)) {
     invalid(name, `must be a finite number in ${loOpen ? '(' : '['}${lo}, ${hi}]`)
   }
-  return value
+  return value as number
 }
 
 function integerIn(name: string, value: unknown, lo: number, hi: number): number {
-  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < lo || value > hi) {
+  if (!Number.isSafeInteger(value) || (value as number) < lo || (value as number) > hi) {
     invalid(name, `must be an integer in [${lo}, ${hi}]`)
   }
-  return value
+  return value as number
 }
 
 /**
@@ -134,4 +134,3 @@ export function policyParamsHash(params: PolicyParams = DEFAULT_POLICY_PARAMS): 
   }
   return hash.toString(16).padStart(16, '0')
 }
-

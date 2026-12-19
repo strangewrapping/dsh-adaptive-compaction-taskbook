@@ -36,8 +36,15 @@ export interface ResolvedPolicySpec {
   readonly pressureBudgetTokens: number | null
 }
 
+const THOUSAND = 1000n
+
+/**
+ * Exact non-negative floor(amount * tenths / 1000). Inputs are safe integers
+ * and tenths is bounded; BigInt avoids losing one token when amount*tenths
+ * crosses Number.MAX_SAFE_INTEGER.
+ */
 function floorRatio(amount: number, tenths: number): number {
-  return Math.floor((amount * tenths) / 1000)
+  return Number((BigInt(amount) * BigInt(tenths)) / THOUSAND)
 }
 
 function unavailable(reason: PolicyReason, params: PolicyParams, W: number | null, O: number | null, budget: number | null): ResolvedPolicySpec {
@@ -72,19 +79,23 @@ export function resolveRouteSpec(
   const H = params.headroomTokens
   const messageBudget = W - O
   const pressureBudget = messageBudget - H
-  if (messageBudget <= 0 || pressureBudget <= 0) {
+  // H is non-negative, so pressureBudget <= 0 already covers messageBudget <= 0.
+  if (pressureBudget <= 0) {
     return unavailable('PRESSURE_BUDGET_EXHAUSTED', params, W, O, pressureBudget)
   }
-  const levelsInRange = alphaTenths >= params.alphaMinTenths && alphaTenths <= params.alphaMaxTenths
+  const levelsInRange = Number.isSafeInteger(alphaTenths) && Number.isSafeInteger(rhoTenths)
+    && alphaTenths >= params.alphaMinTenths && alphaTenths <= params.alphaMaxTenths
     && rhoTenths >= params.rhoMinTenths && rhoTenths <= params.rhoMaxTenths
-  const capacitySufficient = pressureBudget * 1000 >= W * params.alphaMinTenths
+  const capacitySufficient = BigInt(pressureBudget) * THOUSAND >= BigInt(W) * BigInt(params.alphaMinTenths)
   if (levelsInRange && capacitySufficient) {
-      const T = Math.min(floorRatio(W, alphaTenths), pressureBudget)
-      const R = floorRatio(messageBudget, rhoTenths)
-      // With alpha >= 0.40W and rho <= 0.20(W-O), R < T is a mathematical invariant.
-      return Object.freeze({
-        status: 'adaptive', alphaTenths, rhoTenths, T, R, W, O, H, pressureBudgetTokens: pressureBudget,
-      })
+    const T = Math.min(floorRatio(W, alphaTenths), pressureBudget)
+    const R = floorRatio(messageBudget, rhoTenths)
+    // Feasibility is checked at runtime for every route, including H=0 or
+    // tiny integer windows where both floors can collapse to the same token.
+    if (R >= T) return unavailable('RETENTION_NOT_BELOW_THRESHOLD', params, W, O, pressureBudget)
+    return Object.freeze({
+      status: 'adaptive', alphaTenths, rhoTenths, T, R, W, O, H, pressureBudgetTokens: pressureBudget,
+    })
   }
   const T = Math.min(floorRatio(W, params.fallbackThresholdTenths), pressureBudget)
   const R = floorRatio(messageBudget, params.fallbackRetainTenths)
