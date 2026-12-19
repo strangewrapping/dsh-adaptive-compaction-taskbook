@@ -33,7 +33,7 @@
 计分口径：
 
 - 工具：StrykerJS 9.6.1，command runner 对本仓 `node scripts/run-tests.mjs test/policy`，并发 8，timeout 12,000 ms。
-- 配置门 `break:95`；`score=(killed+timeout)/total` 是 Stryker 默认检出计分。timeout 表示变异体令测试进程非正常终止/超时而被检出，不等同于断言杀死，单独列出。
+- 配置门 `break:95`；`score=(killed+timeout)/total` 是 Stryker 默认 detected 计分。timeout 为工具报告测试命令超时，不等同于断言杀死，也不预先断定都是变异体导致的真实非终止；不计为严格口径通过。逐项复核见第三轮响应。
 - 不把高并发导致的假 timeout 当证据：12 并发试跑作废，已记录在首轮整改复验。只有 mapping 等正常测试也为 0 timeout 的 pass 才计入。
 - 残余 survivor 逐项给出“等价/冗余或已补杀”分类，不再笼统称全部等价。
 
@@ -49,7 +49,7 @@
 | spec.ts | 138 | 138 | 0 | 0 | 100% |
 | **合计** | **664** | **630** | **31** | **3** | **99.55%** |
 
-- Stryker 默认 `score=(killed+timeout)/total=99.55%`，配置 `break:95` 实测通过。mapping/route/spec 没有 timeout；31 个 timeout 全在 core，是变异体导致测试命令不终止/超时而被检出，不等于断言杀死。若只按断言杀死计，630/664=94.88%，低于95%；本记录明确披露这个口径差异，**不把 timeout 冒充断言杀死**，是否接受 timeout 检出为门由独立审批裁定。
+- Stryker 默认 `score=(killed+timeout)/total=99.55%`，这只是工具原始 detected 分数。mapping/route/spec 没有 timeout；31 个 timeout 全在 core，不等于断言杀死。只按断言杀死计 630/664=94.88%，低于95%；最新两份审批不接受将 timeout 等同 killed，**严格口径本门未通过**，需求方须明确门槛或逐项复跑 timeout 后再议。
 - 本轮 mapping 78/78 killed、0 timeout，无基础设施假超时。之前一次 full run 的 mapping 14 timeout 经单独即时复跑确认是资源竞争，已弃用，不混入最终统计。
 - 原始日志：`docs/probes/stryker-full-dev3.log`、JSON 摘要 `docs/probes/mutation-full-summary.json`。
 

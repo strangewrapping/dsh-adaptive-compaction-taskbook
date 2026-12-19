@@ -66,9 +66,19 @@
       "replacement": "target <= current"
     }
   ],
+  "strictAssertionKilledPct": 94.87951807228916,
+  "timeoutClassification": "Stryker-reported timeout; not assertion-killed. All 31 are in core. They are not all proven genuine nontermination: insertSorted loop region may hang, but error-name/array-init mutants are implausible hangs and suggest environment/resource delay. Full per-mutant list in mutation-dev3-timeouts.json.",
+  "timeoutsByRegion": {
+    "initialisationErrorHelper_112_140": 5,
+    "medianSorted_359": 3,
+    "insertSorted_363_375": 19,
+    "settleTaskEntry_391": 4
+  },
+  "denominatorPolicy": "Raw denominator 664 includes all killed, timeout and survived; no mutant excluded. No equivalence exclusion rule approved; three findings described as behaviorally equivalent remain counted as survived.",
   "notes": [
-    "No infrastructure timeouts: mapping, route, spec have zero timeout.",
-    "31 core timeouts are mutants that made the command non-terminating/timeout and are counted as detected by Stryker, not assertion kills.",
-    "Three residual survivors are behaviorally equivalent boundary guards: g=0 maps below the deadband; target==current returns current on both branches."
+    "Raw Stryker score (killed+timeout)/total = 99.55%.",
+    "Strict assertion-kill ratio killed/total = 94.88%, below 95%.",
+    "No infrastructure timeout observed in mapping/route/spec of this run; earlier false-timeout run discarded.",
+    "Timeout credit is NOT claimed as pass; demand side must decide gate and infra timeouts would need rerun."
   ]
 }

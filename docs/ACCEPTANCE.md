@@ -1,6 +1,6 @@
 # 验收证据索引（开发中，不是发布通过报告）
 
-基线：AC-TASKBOOK-001 v0.1；DSH `0.3.0-rc.2`；本机 MATLAB R2024a。当前版本 `0.1.0-dev.3`，**状态：两轮独立审批均不予签收；第二轮指出的 isWindow 非等价 survivor、过期文档与预注册时间证明已处理；等待独立环境复验；P1 标定硬门失败，无插件安装**。旧版 `0.1.0-dev.1` / `794f1b1`、`0.1.0-dev.2` / `57b23e8` 只归档。
+基线：AC-TASKBOOK-001 v0.1；DSH `0.3.0-rc.2`；本机 MATLAB R2024a。当前版本 `0.1.0-dev.3`，**状态：截至最新两份审批仍不予签收 P1；代码整改可进入复验归档，但严格断言杀死口径 94.88%<95%、外部可信时间凭证未取得、MATLAB 标定硬门失败；P2/P3 未启动，无插件安装**。旧版 `0.1.0-dev.1` / `794f1b1`、`0.1.0-dev.2` / `57b23e8` 只归档。
 
 ## 1. 里程碑门
 
@@ -11,7 +11,7 @@
 | P0 policy-spec v1 冻结 | 完成 | `docs/policy-spec-v1.md`；参数指纹 `c6f540ce76772e4e` |
 | P1 纯策略 TDD | 实现与测试完成，签收待独立复验 | `test/policy` **47 个测试全过**；命令 `npm test`。第二轮审批指出其环境无法执行到断言阶段，因此该数字仅为作者环境记录，不冒充独立复验结论。dev.3 新增小数 W 对 evaluate/settle 的无副作用断言与账本溢出断言；另提供干净工作区复现脚本及原始日志 |
 | P1 覆盖率 ≥95% | 作者环境与干净目录通过，待独立复验 | `npm run coverage`：statements/lines/functions/branches 全部 **100%**（754/754 lines/statements、36/36 functions、270/270 branches）；`docs/probes/coverage-summary.json` 为归档摘要，`cleanroom-391deb059e4e-*` 为从提交导出到工作区外干净目录的复现原始日志 |
-| P1 变异测试 | Stryker 默认门 99.55% ≥95%；仅断言杀死口径 94.88% 低于95%，均披露待审批裁定 | 最终 dev.3 源码/测试：StrykerJS 9.6.1，concurrency 8，扫描 `core.ts/mapping.ts/route.ts/spec.ts`：664 mutants，630 killed，31 timeout（全在 core，Stryker 计入检出，非断言杀死），3 survived；mapping/route/spec 均 **100%（0 timeout）**，core 99.17%。残余 3 个逐项判定为行为等价边界，`isWindow` 非等价 survivor 已消除。证据 `docs/probes/mutation-full-summary.json`、`stryker-full-dev3.log`；dev.2 的97.30%为历史，不再用于 dev.3 |
+| P1 变异测试 | **严格口径未通过；待需求方明确门槛** | 最终 dev.3：664 mutants 全计入分母，**630 assertion-killed（94.88%<95%）、31 timeout（全在 core，仅工具 detected，不等同杀死）、3 survived**；mapping/route/spec 断言杀死率100%，core 327/361=90.58% 断言杀死、另有31 timeout、3 survived。Stryker 原始 detected 分数99.55%仅透明报告。31 timeout 中非循环区错误名/数组/错误信息等12个不合理解释为死循环，疑含环境超时；insertSorted 区19个需单独复跑分类，未排除任何 mutant。残余3个虽解释为边界等价，也仍计入 survived。证据 `docs/probes/mutation-full-summary.json`、`mutation-dev3-timeouts.json`、`stryker-full-dev3.log` |
 | P1 MATLAB 数模标定 | **失败** | `docs/SIMULATION_REPORT.md`、`simulation/output/results.json`：默认策略小任务成本仅降 0.26%、活跃仅降 1.12%、摘要数增 15.22%；冻结映射下锚点 108 点 + 滞回 96 点共 204 个候选 0 个通过。未冻结的变更请求探针 P7 在作者事后命名的确认种子上均值达标小任务三项，但仓库无第三方时间戳证明预注册；高需求打断高 0.48pp、扰动下摘要护栏与高需求打断不稳健，仍非通过解 |
 | P2 shadow | 未开始（被 P1 门阻止） | 无投影、无日志写入、无 client pill |
 | P3 active | 未开始 | 无 active 引擎文件，无 profile 安装/替换 |

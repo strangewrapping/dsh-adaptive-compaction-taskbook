@@ -1,0 +1,223 @@
+{
+  "status": "Stryker-reported timeout; not assertion kills; infrastructure vs genuine hang not individually re-adjudicated",
+  "total": 31,
+  "items": [
+    {
+      "file": "src/policy/core.ts",
+      "line": 130,
+      "column": 33,
+      "mutator": "ArrayDeclaration",
+      "replacement": "[\"Stryker was here\"]"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 134,
+      "column": 22,
+      "mutator": "BooleanLiteral",
+      "replacement": "true"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 112,
+      "column": 28,
+      "mutator": "StringLiteral",
+      "replacement": "\"\""
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 124,
+      "column": 28,
+      "mutator": "ArrayDeclaration",
+      "replacement": "[\"Stryker was here\"]"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 140,
+      "column": 7,
+      "mutator": "ConditionalExpression",
+      "replacement": "false"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 359,
+      "column": 55,
+      "mutator": "ArithmeticOperator",
+      "replacement": "sorted[middle - 1]! - sorted[middle]!"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 359,
+      "column": 54,
+      "mutator": "ArithmeticOperator",
+      "replacement": "(sorted[middle - 1]! + sorted[middle]!) * 2"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 359,
+      "column": 62,
+      "mutator": "ArithmeticOperator",
+      "replacement": "middle + 1"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 366,
+      "column": 10,
+      "mutator": "ConditionalExpression",
+      "replacement": "false"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 366,
+      "column": 10,
+      "mutator": "EqualityOperator",
+      "replacement": "lo <= hi"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 366,
+      "column": 19,
+      "mutator": "BlockStatement",
+      "replacement": "{}"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 366,
+      "column": 10,
+      "mutator": "EqualityOperator",
+      "replacement": "lo >= hi"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 367,
+      "column": 18,
+      "mutator": "ArithmeticOperator",
+      "replacement": "lo - hi"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 368,
+      "column": 9,
+      "mutator": "ConditionalExpression",
+      "replacement": "true"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 368,
+      "column": 9,
+      "mutator": "ConditionalExpression",
+      "replacement": "false"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 368,
+      "column": 9,
+      "mutator": "EqualityOperator",
+      "replacement": "sorted[mid]! < value"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 368,
+      "column": 9,
+      "mutator": "EqualityOperator",
+      "replacement": "sorted[mid]! > value"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 368,
+      "column": 37,
+      "mutator": "ArithmeticOperator",
+      "replacement": "mid - 1"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 371,
+      "column": 18,
+      "mutator": "ArrayDeclaration",
+      "replacement": "new Array()"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 372,
+      "column": 19,
+      "mutator": "ConditionalExpression",
+      "replacement": "false"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 372,
+      "column": 19,
+      "mutator": "EqualityOperator",
+      "replacement": "i <= lo"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 372,
+      "column": 19,
+      "mutator": "EqualityOperator",
+      "replacement": "i >= lo"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 372,
+      "column": 27,
+      "mutator": "AssignmentOperator",
+      "replacement": "i -= 1"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 374,
+      "column": 20,
+      "mutator": "EqualityOperator",
+      "replacement": "i <= sorted.length"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 374,
+      "column": 20,
+      "mutator": "EqualityOperator",
+      "replacement": "i >= sorted.length"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 374,
+      "column": 39,
+      "mutator": "AssignmentOperator",
+      "replacement": "i -= 1"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 374,
+      "column": 54,
+      "mutator": "ArithmeticOperator",
+      "replacement": "i - 1"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 391,
+      "column": 7,
+      "mutator": "ConditionalExpression",
+      "replacement": "false"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 391,
+      "column": 7,
+      "mutator": "EqualityOperator",
+      "replacement": "current !== null"
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 391,
+      "column": 52,
+      "mutator": "StringLiteral",
+      "replacement": "\"\""
+    },
+    {
+      "file": "src/policy/core.ts",
+      "line": 391,
+      "column": 70,
+      "mutator": "StringLiteral",
+      "replacement": "\"\""
+    }
+  ]
+}
